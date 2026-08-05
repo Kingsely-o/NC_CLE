@@ -66,16 +66,35 @@ measured from the road graph alone and never from the congestion. Read by
 | `sig_mesh` | float | meshedness on the signature scale |
 | `sig_branch` | float | branchiness on the signature scale (recalibrated from `junc_per_km`) |
 | `substrate_length_km` | float | road length inside the window |
-| `centroid_x`, `centroid_y` | float | projected coordinates of the event, in metres; used for spatial clustering and block bootstraps |
+| `centroid_x`, `centroid_y` | float | projected coordinates of the event, in **kilometres**; standard errors are clustered on cells of `CLE_CELL_SIZE` in these units (default 2, so 2 km cells) |
 | `peak_ts` | str | timestamp of the event's peak, for the time-of-day covariates |
 | `peak_cov_km` | float | peak congested extent |
 | `duration_min` | float | event duration |
+| `dominant_substrate_type` | str | the substrate class; written by `analysis.classify_substrate` and merged into the state layer by `analysis.learn_states` |
+| `dominant_substrate_score`, `dominant_score_margin` | float | the winning template score and its margin over the runner-up |
+| `substrate_score_*` | float | one continuous score per class, six in all |
+| `rho_L`, `rho_N`, `H_theta`, `O`, `E_long`, `R_radial`, `C_b`, `tau_tree`, `kappa`, `n_snaps`, `n_links_life`, `low_support_type`, `start_ts`, `end_ts` | mixed | further substrate and bookkeeping fields, carried through to the recovery-outcome table; absent columns are simply not carried |
+
+The classification columns are produced by the analysis itself, not
+supplied: `classify_substrate` writes them from the seven signature
+axes, and `learn_states` copies the signatures into the state layer
+with them merged in, so that everything downstream reads one
+self-contained folder.
 
 Two window conventions appear. The main analysis reads the substrate in a
 buffer drawn around the event's footprint. The identification checks read
 it inside fixed-radius discs anchored at the event's first active frame,
-a window that cannot inherit the event's extent or shape; those tables
-carry the same columns and live in `<CLE_OUT>/onset_windows/`.
+a window that cannot inherit the event's extent or shape; those tables live
+in `<CLE_OUT>/onset_windows/onset_window_signatures.csv`, one row per
+event keyed by `event_id`, carrying `onset_x`, `onset_y` and, for each
+radius r in {0.3, 0.5, 0.8, 1.0} km, the prefixed columns `r<r>_alpha`,
+`r<r>_junc_per_km`, `r<r>_sig_elong`, `r<r>_sig_H_theta`,
+`r<r>_sig_single_dir`, `r<r>_sig_ortho`, `r<r>_sig_radiality` and
+`r<r>_substrate_length_km`. Scoring a disc requires the road graph, so
+this table is produced upstream, alongside the buffer signatures, and is
+an optional input here: without it `occupancy_control`,
+`dominance_on_discs` and `exogenous_window` cannot run, and nothing else
+is affected.
 
 ## 3. A further corpus — `<corpus>/frames.parquet`
 

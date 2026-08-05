@@ -28,12 +28,12 @@ import statsmodels.formula.api as smf
 from scipy.stats import mannwhitneyu
 
 from cle import paths
+from cle.config import CELL_SIZE
 
 STATE = paths.STATE_DIR
 OUT = paths.DYNAMICS_DIR
 
 DOMINANCE_THRESHOLD = 0.80
-CELL_KM = 2.0
 BOOTSTRAP_DRAWS = 400
 PERMUTATION_DRAWS = 200
 MIN_ROW_TRANSITIONS = 50
@@ -96,8 +96,8 @@ def build_events() -> pd.DataFrame:
     events["weekend"] = pd.to_datetime(
         events["day"]).dt.dayofweek.ge(5).astype(float)
     events["cell"] = (
-        (events["centroid_x"] // CELL_KM).astype(int).astype(str) + "_"
-        + (events["centroid_y"] // CELL_KM).astype(int).astype(str))
+        (events["centroid_x"] // CELL_SIZE).astype(int).astype(str) + "_"
+        + (events["centroid_y"] // CELL_SIZE).astype(int).astype(str))
     events["size_quartile"] = pd.qcut(events["peak_cov_km"], 4,
                                       labels=["Q1", "Q2", "Q3", "Q4"])
     events["klass"] = events["dominant_substrate_type"].map(CLASS_LABEL)
@@ -352,7 +352,7 @@ def main() -> None:
                          "the substrate window",
             "size_covariate": "log(1 + peak congested extent in km), the "
                               "Extent descriptor of main-text Table 1",
-            "inference": f"standard errors clustered on {CELL_KM:g} km spatial "
+            "inference": f"standard errors clustered on {CELL_SIZE:g} km spatial "
                          "cells unless stated",
             "n_events": int(len(events)),
         },

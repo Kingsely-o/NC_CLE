@@ -2,7 +2,7 @@
 
 The Discussion quotes the T2/T2b closedness-clearance coefficients with 95%
 intervals clustered on 2 km cells ("as throughout"), but the only artefact
-on disk (<CLE_OUT>/downstream/closedness_models.json) carries HC3 intervals, and the original
+on disk carries heteroskedasticity-robust intervals, and the original
 cell-clustered run left no artefact. This script re-derives the quoted
 numbers with full provenance:
 
@@ -41,7 +41,7 @@ def zscore(s: pd.Series) -> pd.Series:
 def main() -> None:
     paths.ensure(V8)
     ev = pd.read_csv(V8 / "event_dynamics_table.csv")
-    oc = pd.read_csv(DS / "constraint/recovery_event_outcomes.csv",
+    oc = pd.read_csv(DS / "recovery/recovery_event_outcomes.csv",
                      usecols=["event_id", TCOL])
     sig = pd.read_csv(paths.STATE_DIR /
                       "event_substrate_signatures.csv",
@@ -65,7 +65,7 @@ def main() -> None:
     out = {
         "n_events": int(len(m)),
         "n_cells": int(m["cell"].nunique()),
-        "censored_excluded": int(6003 - len(m)),
+        "censored_excluded": int(len(oc) - len(m)),
         "T2b_no_duration": fit(
             ["z_alpha", "z_log_cov", "sin_h", "cos_h", "weekend"]),
         "T2_with_duration": fit(
@@ -73,7 +73,7 @@ def main() -> None:
              "z_log_dur"]),
         "unconditional_spearman": {"rho": float(rho), "p": float(sp)},
     }
-    path = DS / "closedness/clearance_cell_clustered_refit.json"
+    path = paths.ensure(DS) / "clearance_cell_clustered_refit.json"
     path.write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

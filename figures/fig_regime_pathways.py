@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from cle import paths
+from cle.config import FRAME_MINUTES
 
 STATE = paths.STATE_DIR
 OUT = paths.FIG_DIR
@@ -59,7 +60,7 @@ def event_regimes(ft: pd.DataFrame) -> pd.Series:
     first = act.groupby("event_id").agg(t0=("frame_index", "min"),
                                         day=("day", "first"))
     dow = pd.to_datetime(first["day"]).dt.dayofweek
-    hh = first["t0"] * 5.0 / 60.0
+    hh = first["t0"] * FRAME_MINUTES / 60.0
     reg = pd.Series("offpeak", index=first.index)
     reg[(hh >= 6) & (hh < 10)] = "AM"
     reg[(hh >= 16.5) & (hh < 20.5)] = "PM"

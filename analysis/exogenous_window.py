@@ -23,6 +23,7 @@ import statsmodels.api as sm
 from scipy.stats import mannwhitneyu
 
 from cle import paths
+from cle.config import FRAME_MINUTES
 
 STATE = paths.STATE_DIR
 WIN = paths.WINDOW_DIR / "onset_window_signatures.csv"
@@ -117,7 +118,7 @@ def main() -> None:
     ev["repertoire"] = act.groupby("event_id")["state"].nunique() \
         .reindex(ev.index)
     pk = act.loc[act.groupby("event_id")["A"].idxmax()].set_index("event_id")
-    ev["peak_hour"] = pk["frame_index"] * 5 / 60
+    ev["peak_hour"] = pk["frame_index"] * FRAME_MINUTES / 60
     ev["weekend"] = pd.to_datetime(
         ft.groupby("event_id")["day"].first()).dt.dayofweek.reindex(
         ev.index) >= 5

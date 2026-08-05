@@ -48,6 +48,17 @@ export CLE_FIGURES=/path/to/figures          # rendered figures
 Unset, they default to folders inside the repository (`data/input`,
 `data/state_layer`, `outputs`, `figures_out`).
 
+Two properties of the corpus itself are read the same way, from
+`cle/config.py`:
+
+```bash
+export CLE_FRAME_MINUTES=5    # minutes between consecutive frames
+export CLE_CELL_SIZE=2        # spatial cell side, in coordinate units (km)
+```
+
+Only durations reported in minutes depend on the first; everything else is
+measured in frames.
+
 ## Run
 
 Scripts are modules, so run them with `-m` from the repository root.
@@ -66,6 +77,11 @@ python -m analysis.learn_states --k 5 \
 `--k` builds at a fixed resolution and records that the resolution was
 chosen; without it the selected K is used. When no K reaches the stability
 floor, the alphabet is a chosen resolution and must be reported as one.
+
+The state layer is built at whatever K you choose, but several downstream
+scripts and every figure assume the five-state alphabet the study adopted:
+they name S1 to S5 explicitly. Building at another resolution therefore
+needs those state lists widened; grep for `range(1, 6)` to find them.
 
 **2. Run the analyses.** `dynamics_contrasts` writes the event-level table
 the others read, so it goes first; the rest are independent.
@@ -142,12 +158,19 @@ docs/               the input schema
   connected component holds at least 80% of the congested length. It is
   computed from raw frame geometry, never from the learned states, so it
   does not depend on the resolution K.
+- **Active frames** are those with a congested footprint. The state
+  layer assigns the uncongested state S0 to frames below the shape gate;
+  the event-level outcomes select active frames as those with occupancy
+  above zero, which is the same set.
 - **Repertoire** is the count of distinct states an event visits. It grows
   with the number of frames observed, so `exposure_adjustment` refits every
   repertoire contrast with an exposure term.
-- **Transitions** are counted between strictly adjacent frames of the full
-  sequence, uncongested frames included, wherever a figure or table reports
-  a transition statistic.
+- **Transitions** come in two conventions, which must not be mixed. The
+  figures and tables that report a transition statistic count strictly
+  adjacent frame pairs of the full sequence, uncongested frames included.
+  The pooled `transition_probabilities.csv` written by `learn_states`
+  instead counts consecutive recorded frames, which may bridge a gap, and
+  is used where a recorded-observation count is wanted.
 - **Inference** clusters standard errors on 2 km spatial cells by default,
   with day-clustered and heteroskedasticity-robust variants alongside.
   Permutation and shuffle comparisons are one-sided against the upper tail

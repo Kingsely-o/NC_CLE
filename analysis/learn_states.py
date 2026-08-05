@@ -56,6 +56,20 @@ def attach_substrate(frames: pd.DataFrame,
     return out
 
 
+def write_signatures(signatures: pd.DataFrame,
+                     labels: pd.DataFrame | None) -> None:
+    """Copy the per-event signatures into the state layer, classification
+    included, so that everything downstream reads one self-contained
+    folder."""
+    out = signatures.copy()
+    if labels is not None:
+        indexed = labels.set_index("event_id")
+        for column in SUBSTRATE_COLUMNS:
+            if column in indexed.columns:
+                out[column] = out["event_id"].map(indexed[column])
+    out.to_csv(paths.STATE_DIR / paths.SIGNATURES, index=False)
+
+
 def write_state_layer(frames: pd.DataFrame, bounds: dict, k: int,
                       reason: str) -> None:
     out_dir = paths.ensure(paths.STATE_DIR)
@@ -103,6 +117,11 @@ def main() -> None:
                              f"{paths.FRAME_FEATURES})")
     parser.add_argument("--substrate-labels", default=None,
                         help="output of analysis.classify_substrate")
+    parser.add_argument("--signatures", default=None,
+                        help="per-event substrate signatures, copied into "
+                             "the state layer with the classification "
+                             f"merged in (default: <CLE_INPUT>/"
+                             f"{paths.SIGNATURES})")
     parser.add_argument("--k", type=int, default=None,
                         help="build at this resolution instead of the "
                              "selected one")
@@ -140,6 +159,16 @@ def main() -> None:
     labelled, bounds = fit_states(frames, k, bounds)
     labelled = assign_phase(labelled)
     write_state_layer(labelled, bounds, k, reason)
+
+    signature_path = (pathlib.Path(arguments.signatures)
+                      if arguments.signatures
+                      else paths.INPUT_DIR / paths.SIGNATURES)
+    if signature_path.exists():
+        write_signatures(pd.read_csv(signature_path), labels)
+        print(f"wrote {paths.STATE_DIR / paths.SIGNATURES}")
+    else:
+        print(f"note: {signature_path} not found, so the state layer holds "
+              "no substrate signatures; the event-level analyses need them")
 
 
 if __name__ == "__main__":

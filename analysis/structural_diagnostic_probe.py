@@ -13,7 +13,7 @@ Design, fixed before running:
   models   A: substrate class one-hots only
            B: class + early-window summaries + onset covariates
            C: early-window summaries + onset covariates (ablation)
-  fit      logistic regression, day-grouped CV (GroupKFold over 72 days),
+  fit      logistic regression, day-grouped CV (GroupKFold over the corpus days),
            pooled out-of-fold AUC; day-bootstrap CI for AUC(B) - AUC(C).
   banned   peak_cov_km / log_extent (future information), continuous alpha
            as the structural predictor (its coefficient fails the occupancy

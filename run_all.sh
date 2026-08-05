@@ -5,13 +5,15 @@ set -euo pipefail
 
 PY=${PYTHON:-python}
 
+LABELS="${CLE_OUT:-outputs}/substrate/event_substrate_labels.csv"
+
 echo "=== substrate classification ==="
 $PY -m analysis.classify_substrate
 
 echo "=== state layer ==="
 # Pass --k to build at a fixed resolution; without it the pre-registered
 # rule selects one.
-$PY -m analysis.learn_states "$@"
+$PY -m analysis.learn_states --substrate-labels "$LABELS" "$@"
 
 echo "=== main contrasts ==="
 $PY -m analysis.dynamics_contrasts        # writes the event-level table

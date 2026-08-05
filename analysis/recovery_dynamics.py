@@ -1,14 +1,12 @@
 """State-transition constraint, counterfactual matching, and recovery dynamics.
 
-This analysis uses the fixed state space learned by ``run_state_pipeline.py``.
+This analysis uses the fixed state space written by ``analysis.learn_states``.
 It does not rebuild CLEs or recluster frame states.  The goal is to test
 whether event-specific road substrates constrain reachable congestion states,
 whether those differences remain after matching events of similar scale, and
 how recovery differs after the peak.
 """
 from __future__ import annotations
-
-import os
 
 import argparse
 import json
@@ -27,11 +25,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from cle import paths
+from cle.config import FRAME_MINUTES
 
 
 TYPE_ORDER = ["grid_like", "linear_corridor", "radial", "tributary", "organic", "mixed_chaotic"]
-if os.environ.get("SUBSTRATE_SCHEME", "six") == "four":
-    TYPE_ORDER = ["grid_like", "linear_corridor", "organic", "mixed_chaotic"]
 TYPE_LABELS = {
     "grid_like": "Grid-like",
     "linear_corridor": "Linear corridor",
@@ -48,7 +45,6 @@ TYPE_COLORS = {
     "organic": "#8b5a2b",
     "mixed_chaotic": "#6b7280",
 }
-FRAME_MINUTES = 5.0
 PHASES = ["growth", "recovery", "all"]
 SEVERE_STATES: set = set()  # top-2 states by normalized load; assigned in main()
 
@@ -176,7 +172,8 @@ def compute_event_outcomes(frames: pd.DataFrame, signatures: pd.DataFrame, order
                 "tau_tree",
                 "kappa",
             ]:
-                row[col] = src[col]
+                if col in src.index:
+                    row[col] = src[col]
             for typ in TYPE_ORDER:
                 row[f"substrate_score_{typ}"] = float(src[f"substrate_score_{typ}"])
         rows.append(row)

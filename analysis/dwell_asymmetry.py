@@ -18,10 +18,11 @@ import numpy as np
 import pandas as pd
 
 from cle import paths
+from cle.config import FRAME_MINUTES
 
 STATE = paths.STATE_DIR
 OUT = paths.DOWNSTREAM_DIR
-FRAME_MIN = 5.0
+
 
 
 def resolution() -> list[str]:
@@ -80,7 +81,7 @@ def main() -> None:
         for s, grp in itertools.groupby(g["state"]):
             runs[s].append(len(list(grp)))
     dwell = {s: {"mean_frames": round(float(np.mean(v)), 2),
-                 "mean_minutes": round(float(np.mean(v)) * FRAME_MIN, 1),
+                 "mean_minutes": round(float(np.mean(v)) * FRAME_MINUTES, 1),
                  "n_runs": len(v)}
              for s, v in runs.items() if len(v) >= 50}
 

@@ -28,12 +28,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--signatures", default=None,
                         help="per-event substrate signatures "
-                             "(default: <CLE_STATE>/"
-                             f"{paths.SIGNATURES})")
+                             f"(default: <CLE_INPUT>/{paths.SIGNATURES})")
     arguments = parser.parse_args()
 
-    source = (paths.require(pathlib.Path(arguments.signatures))
-              if arguments.signatures else paths.state_file(paths.SIGNATURES))
+    default = paths.INPUT_DIR / paths.SIGNATURES
+    if not arguments.signatures and not default.exists():
+        default = paths.STATE_DIR / paths.SIGNATURES   # already-built layer
+    source = paths.require(pathlib.Path(arguments.signatures)
+                           if arguments.signatures else default)
     signatures = pd.read_csv(source)
     labels, bounds = classify(signatures)
 

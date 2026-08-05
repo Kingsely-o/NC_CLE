@@ -6,7 +6,7 @@ b  Expected recovery steps to free flow per state (L_rec ladder).
 c  Growth- and recovery-phase transition matrices over all events, with the
    row-averaged total-variation asymmetry printed.
 
-All quantities are substrate-blind, pooled over the 6,003 events.
+All quantities are substrate-blind, pooled over every event.
 """
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from cle import paths
+from cle.config import FRAME_MINUTES
 
 STATE = paths.STATE_DIR
 OUT = paths.FIG_DIR
@@ -42,7 +43,7 @@ SCOL = {"S1": matplotlib.colors.to_hex(plt.cm.viridis(0.88)),
         "S5": matplotlib.colors.to_hex(plt.cm.viridis(0.10))}
 # 200 draws: enough resolution for a
 # per-state one-sided permutation p at the 1/(B+1) floor, and the same
-# count as the dwell shuffle of the two-city replication (fig7_week).
+
 N_SHUFFLE = 200
 TEXT_W_IN = 162 / 25.4   # render at the printed width
 
@@ -74,7 +75,7 @@ def main():
     null_draws = []
     for _ in range(N_SHUFFLE):
         null_draws.append(run_means([rng.permutation(s) for s in seqs]))
-    null = {s: 5.0 * float(np.nanmean([d[s] for d in null_draws]))
+    null = {s: FRAME_MINUTES * float(np.nanmean([d[s] for d in null_draws]))
             for s in STATES}
     # per-state one-sided upper-tail permutation p (observed mean dwell
     # against the shuffle draws) and the number of observed dwell runs,
@@ -86,7 +87,7 @@ def main():
                 obs_runs[st] += 1
     dwell_p = {}
     for s in STATES:
-        draws_s = np.array([5.0 * d[s] for d in null_draws])
+        draws_s = np.array([FRAME_MINUTES * d[s] for d in null_draws])
         dwell_p[s] = float((1 + int((draws_s >= dwell[s]).sum()))
                            / (1 + len(draws_s)))
     shuffle_stats = {"n_shuffle_draws": N_SHUFFLE,

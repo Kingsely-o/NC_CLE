@@ -80,7 +80,10 @@ def main() -> None:
 
     # b: repertoire under the same window definitions
     ax = axes[1]
-    published_rep = {"linear_corridor": 1.801, "grid_like": 2.112}
+    published_rep = contrasts["class_models"]["repertoire"][
+        "unadjusted_means"]
+    published_rep = {"linear_corridor": published_rep["corridor"],
+                     "grid_like": published_rep["gridded"]}
     corridor = [published_rep["linear_corridor"]] + [
         windows[f"disc_{r}"]["repertoire"]["linear_corridor"] for r in RADII]
     gridded = [published_rep["grid_like"]] + [

@@ -24,6 +24,7 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
 from cle import paths
+from cle.config import CELL_SIZE
 
 STATE = paths.STATE_DIR
 OUT = paths.WINDOW_DIR
@@ -31,7 +32,6 @@ GROWTH_PHASES = {"onset", "growth", "peak_plateau"}
 ALL6 = [f"S{i}" for i in range(6)]
 CLASSES = ["linear_corridor", "radial", "grid_like", "organic",
            "mixed_chaotic"]
-CELL_KM = 2.0
 
 
 def iasym(sub: pd.DataFrame, min_row: int = 50) -> float:
@@ -78,8 +78,8 @@ def main() -> None:
         .groupby(act["event_id"]).any().reindex(ev.index).fillna(False)
     ev["rep"] = act.groupby("event_id")["state"].nunique().reindex(ev.index)
     ev["day"] = ft.groupby("event_id")["day"].first().reindex(ev.index)
-    ev["cell"] = (ev["centroid_x"] // CELL_KM).astype(int).astype(str) \
-        + "_" + (ev["centroid_y"] // CELL_KM).astype(int).astype(str)
+    ev["cell"] = (ev["centroid_x"] // CELL_SIZE).astype(int).astype(str) \
+        + "_" + (ev["centroid_y"] // CELL_SIZE).astype(int).astype(str)
     ev["log_size"] = np.log(ev["peak_cov_km"] + 1e-9)
     ev = ev.dropna(subset=["rep"])
     rep_out: dict = {}

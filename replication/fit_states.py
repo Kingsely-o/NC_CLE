@@ -44,6 +44,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", required=True)
     parser.add_argument("--frames", default=None)
+    parser.add_argument("--allow-partial-sweep", action="store_true",
+                        help="adopt a resolution from an incomplete "
+                             "sweep; the rule is then applied to the "
+                             "resolutions present only")
     arguments = parser.parse_args()
 
     out = paths.ensure(corpus_dir(arguments.corpus))
@@ -57,9 +61,11 @@ def main() -> None:
     scores = pd.concat([pd.read_csv(f) for f in files]).sort_values("k")
     scores.to_csv(out / "selection.csv", index=False)
     missing = sorted(set(C.K_RANGE) - set(scores.k))
-    if missing:
-        print(f"warning: no scores for K = {missing}; the rule is applied "
-              "to the resolutions present only")
+    if missing and not arguments.allow_partial_sweep:
+        raise SystemExit(
+            f"no selection scores for K = {missing}. Adopting a resolution "
+            "from a partial sweep can change K silently; finish the sweep, "
+            "or pass --allow-partial-sweep to accept the risk.")
     k, fell_back = adopt_k(scores)
     print(scores.to_string(index=False))
     print(f"K* = {k}   fell back = {fell_back}", flush=True)

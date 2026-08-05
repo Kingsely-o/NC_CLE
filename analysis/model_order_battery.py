@@ -109,7 +109,7 @@ def subsample_scores(x: np.ndarray, k: int, rng: np.random.Generator,
 
 
 def main() -> None:
-    OUTDIR.mkdir(exist_ok=True)
+    paths.ensure(OUTDIR)
     fr = pd.read_csv(FRAMES, usecols=NORM + ["A"])
     x = fr.loc[fr["A"] > 0, NORM].to_numpy(np.float64)
     print(f"active frames: {len(x)}", flush=True)
