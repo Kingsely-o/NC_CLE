@@ -131,7 +131,16 @@ processed on its own, and nothing is pooled or compared across corpora.
 python -m replication.select_k  --corpus NAME    # the whole sweep
 python -m replication.select_k  --corpus NAME --k 5   # or one K at a time
 python -m replication.fit_states --corpus NAME
+python -m replication.pathway_diagram --corpus NAME \
+    --classes substrate.csv --class-label CLASS --ground-sampling-m 6.0
 ```
+
+`pathway_diagram` draws the corpus's state pathway in the same cell
+convention as the main-analysis regime-pathway figure, optionally
+restricted to one substrate class, and reports the growth-walk terminus
+under both the absolute and the dwell-invariant stopping rule; a terminus
+that moves between the two is stopping-rule-sensitive and must not be
+read as a substrate property.
 
 `run_all.sh` runs steps 1 to 3.
 

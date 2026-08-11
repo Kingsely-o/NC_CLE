@@ -109,6 +109,7 @@ nothing else: the corpus is handled entirely on its own.
 | `frame_idx` | int | frame counter within the day; consecutive integers are one sampling step apart |
 | `ffp` | int | frames from the event's peak, negative before it; the phase of a frame follows from its sign |
 | `size`, `frag`, `solidity`, `elong`, `branchy`, `loops` | float | the six descriptors, **already on a common [0, 1] scale fit within this corpus alone** (`cle.states.robust_bounds` and `cle.states.normalise` produce exactly this) |
+| `area` | float | the frame's congested area in squared grid units; needed only by `replication.pathway_diagram`, whose peak statistic is the median over events of the square root of the peak area, converted with `--ground-sampling-m` |
 | `stratum` | str | optional demand-regime label, carried through untouched |
 
 The loader rejects a table whose descriptors fall outside [0, 1], because
@@ -119,6 +120,12 @@ transition and dwell machinery reads consecutive rows.
 The sampling cadence in minutes is a constant in
 `replication/config.py`; set it to the corpus's own cadence before the
 first run.
+
+`replication.pathway_diagram` optionally restricts a corpus to one
+substrate class before drawing its pathway. The class table
+(`--classes`) has one row per event: the two event key columns plus
+`class`, a string label. How the classes were produced is up to the
+supplier; the script only joins and filters on them.
 
 ## 4. Road graph (optional)
 
