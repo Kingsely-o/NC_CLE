@@ -2,6 +2,31 @@
 outputs/
 figures_out/
 data/
+!/singapore/data/
+!/singapore/data/**
+!/cle100_repro/data/
+!/cle100_repro/data/**
+!/paper_visuals/data/
+!/paper_visuals/data/**
+# Full study tables stay outside the repository, including plotting copies.
+/singapore/data/state/frame_state_table.csv*
+/singapore/data/state/frame_features.csv*
+/singapore/data/state/event_substrate_signatures.csv
+/singapore/data/onset_windows/
+/singapore/reference/dynamics/event_dynamics_table.csv
+/cle100_repro/data/frames/
+/cle100_repro/data/substrate/
+/cle100_repro/data/substrate_skel/
+/paper_visuals/data/event_substrate_signatures.csv
+/paper_external_figures/current_fig7/data/fig8a_events.csv
+/singapore/output/
+/paper_figures/output/
+/paper_visuals/output/
+/cle100_repro/work*/
+/cle100_repro/out*/
+/cle100_repro/figs/
+/cle100_repro/logs/
+/cle100_repro/data/states/
 
 __pycache__/
 *.py[cod]
@@ -10,4 +35,7 @@ venv/
 .env
 
 .DS_Store
+._*
 .ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/

@@ -1,203 +1,87 @@
-# Congestion life-cycle events: morphological state analysis
+# Congestion life-cycle events: code and example data
 
-Analysis code for the study of how urban congestion evolves in shape over
-its life cycle, and how those pathways relate to the local road network the
-congestion sits on.
+Analysis code for the Singapore study and its application to 100 additional cities in the current manuscript. **Only small example datasets are included. Full event/frame datasets, raw traffic observations and provider screenshots are not distributed in this repository.** Selected aggregate results and reference artwork are retained for comparison.
 
-A **congestion life-cycle event (CLE)** is one connected episode of
-congestion followed from emergence to dissolution. At every frame of its
-life the congested footprint is described by six graph-native morphological
-descriptors; recurrent morphologies are learned from those descriptors as a
-compact state alphabet, and each event's trajectory is read as a path over
-that alphabet. Separately, and from the road graph alone, the fixed road
-substrate under each event is characterised, both categorically (five
-street-pattern templates plus a mixed class) and continuously (closedness,
-the planar meshedness of the local road graph). The analyses then ask
-whether events on different substrates travel different paths.
+| Study | Included example data | Current Main figures |
+|---|---|---|
+| Singapore | 10 complete events (two per network class), 80 frames | Figs.1–5 and Table 2 |
+| External cities | Chicago and Paris: 10 complete events and 60 frames per city | Figs.6–7 and external-city SI analyses |
 
-## Scope
+The examples demonstrate schemas and event trajectories. They do not reproduce the paper's population estimates or establish its scientific conclusions. See [data scope](docs/data_scope.md).
 
-This repository covers **everything downstream of event extraction**: state
-learning and model-order selection, substrate characterisation, the
-statistical models, the robustness and identification checks, and the
-figures. Event extraction itself is not included, and no dataset ships
-here. The analysis starts from two tables, documented in
-[docs/input_schema.md](docs/input_schema.md), and is agnostic to how they
-were produced.
+The two analyses have separate configurations. External-city states are learned **independently within each city**. This is not a shared-state-space or held-out-city experiment. Singapore is a separate reference, excluded from external-city denominators.
 
 ## Install
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Python 3.10 or newer.
-
-## Configure
-
-Every path is an environment variable; nothing is hardcoded.
+Python 3.10 is used for release validation. Install the pinned scientific dependencies in an isolated environment:
 
 ```bash
-export CLE_INPUT=/path/to/extracted          # frame_features.csv.gz
-export CLE_STATE=/path/to/state_layer        # written by learn_states, read by all
-export CLE_OUT=/path/to/results              # analysis results
-export CLE_FIGURES=/path/to/figures          # rendered figures
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r cle100_repro/requirements.txt
 ```
 
-Unset, they default to folders inside the repository (`data/input`,
-`data/state_layer`, `outputs`, `figures_out`).
+Numerical analysis and Figs.3–7 use these packages. Raw-geometry routes for Figs.1–2 and Fig.S2 have additional dependencies in `paper_visuals/requirements.txt`.
 
-Two properties of the corpus itself are read the same way, from
-`cle/config.py`:
+## Try the examples
 
 ```bash
-export CLE_FRAME_MINUTES=5    # minutes between consecutive frames
-export CLE_CELL_SIZE=2        # spatial cell side, in coordinate units (km)
+python -m singapore.demo
+python cle100_repro/demo.py
 ```
 
-Only durations reported in minutes depend on the first; everything else is
-measured in frames.
+These commands read only the bundled examples. Full-analysis commands below require separately supplied, matching full datasets; examples are never substituted for them automatically.
 
-## Run
+**Validation status:** full analyses were previously run locally with private inputs. Strict acceptance retained NB-fit drift and historical undefined correlations; PNGs can also differ with fonts. These earlier checks do not mean that full study data are included. See [REPRODUCTION.md](REPRODUCTION.md).
 
-Scripts are modules, so run them with `-m` from the repository root.
+## Singapore
 
-**1. Build the state layer.** The substrate classification first, then the
-states, which carry the class labels onto every frame.
+With the matching full processed data available separately, run from the repository root:
 
 ```bash
-python -m analysis.classify_substrate
-python -m analysis.learn_states --sweep                       # model order only
-python -m analysis.learn_states --k 5 \
-    --substrate-labels "$CLE_OUT/substrate/event_substrate_labels.csv"
+export SINGAPORE_DATA_ROOT=/path/to/full/singapore-data
+bash singapore/run_all.sh
+python -m singapore.check_reproduction
+python paper_figures/verify_outputs.py
 ```
 
-`--sweep` runs the pre-registered model-order rule and stops. Passing
-`--k` builds at a fixed resolution and records that the resolution was
-chosen; without it the selected K is used. When no K reaches the stability
-floor, the alphabet is a chosen resolution and must be reported as one.
+The external root must contain `state/` and `onset_windows/` with the original full inputs. The runner uses frozen K=5 state assignments, reruns downstream analyses and exports Table 2. `--analysis-only` and `--figures-only` select one part. Results go to `singapore/output/` and `paper_figures/output/`. See the module README for the separate full event-level reference required by its strict checker.
 
-The state layer is built at whatever K you choose, but several downstream
-scripts and every figure assume the five-state alphabet the study adopted:
-they name S1 to S5 explicitly. Building at another resolution therefore
-needs those state lists widened; grep for `range(1, 6)` to find them.
+See [singapore/README.md](singapore/README.md) for schemas, conventions, optional refitting and the distinction between numerical analysis and frozen-summary redraws. The archived model-order sweep selects fallback K=5 (ARI 0.680); no K=3–11 reaches 0.75. Conflicting historical K=7 summary text is excluded.
 
-**2. Run the analyses.** `dynamics_contrasts` writes the event-level table
-the others read, so it goes first; the rest are independent.
+## 100 additional cities
 
 ```bash
-python -m analysis.dynamics_contrasts          # the main contrasts
-python -m analysis.dwell_asymmetry             # dwell times, I_asym, L_rec
-python -m analysis.recovery_dynamics           # recovery and clearance outcomes
-
-python -m analysis.occupancy_control           # is dominance an occupancy effect?
-python -m analysis.occupancy_matching          # matched, under both denominators
-python -m analysis.exposure_adjustment         # repertoire at equal exposure
-python -m analysis.spatial_and_size            # spatial and size robustness
-python -m analysis.exogenous_window            # outcome-independent windows
-python -m analysis.dominance_on_discs          # contrast under relabelling
-python -m analysis.structural_diagnostic_probe
-
-python -m analysis.asymmetry_class_contrasts   # direct between-class contrasts
-python -m analysis.glm_robustness              # bounded and count models
-python -m analysis.regime_dominance_tests      # by demand regime
-python -m analysis.clearance_models            # closedness and clearance time
-
-python -m analysis.k_sweep                     # resolutions side by side
-python -m analysis.model_order_battery         # model-order criteria
-python -m analysis.algorithm_robustness        # other clustering algorithms
+export CLE100_DATA_ROOT=/path/to/full/cle100-data
+NJOBS=4 bash cle100_repro/run_all.sh
+python cle100_repro/check_reproduction.py
 ```
 
-**3. Draw the figures.**
+With all matching external inputs, this runs the city analyses, main and skeleton-network variants, 100/90/80-city sensitivity summaries and both figures. The full input tables are absent from this repository. Schemas, input hashes, fixed seeds, eligibility rules and runtime options are in [cle100_repro/README.md](cle100_repro/README.md).
 
-```bash
-python -m figures.fig_state_dynamics
-python -m figures.fig_structural_contrast
-python -m figures.fig_regime_pathways
-python -m figures.fig_composition_and_regimes
-python -m figures.fig_state_separation
-python -m figures.fig_identification
-python -m figures.fig_occupancy
-python -m figures.table_irreversibility
-```
+Historical script names are retained: **`fig7.py` draws manuscript Fig.6; `fig8.py` draws manuscript Fig.7**. The checker requires the numerical reference set and sensitivity outputs. `--numerical-only` explicitly omits PNG comparison; `--skip-sensitivity` explicitly omits sensitivity validation. Neither certifies skipped checks. Fonts can affect raster output across platforms.
 
-**4. Re-apply the framework to a further corpus.** Optional, and entirely
-separate: given another corpus of already-extracted events, learn its
-alphabet from scratch and measure the process quantities. Each corpus is
-processed on its own, and nothing is pooled or compared across corpora.
+The supplied ZIP's plotting revision differs from the current manuscript's palette/layout. Current Fig.6 can be redrawn from bundled city aggregates with `python paper_external_figures/render_current_artwork.py --figure 6`. Current Fig.7 additionally requires the external full event table through `PAPER_FIG7_EVENTS`. This entry does not rerun the city models; see [provenance and verification](paper_external_figures/CURRENT_ARTWORK_README.md).
 
-```bash
-python -m replication.select_k  --corpus NAME    # the whole sweep
-python -m replication.select_k  --corpus NAME --k 5   # or one K at a time
-python -m replication.fit_states --corpus NAME
-python -m replication.pathway_diagram --corpus NAME \
-    --classes substrate.csv --class-label CLASS --ground-sampling-m 6.0
-```
+## Current figure and table map
 
-`pathway_diagram` draws the corpus's state pathway in the same cell
-convention as the main-analysis regime-pathway figure, optionally
-restricted to one substrate class, and reports the growth-walk terminus
-under both the absolute and the dwell-invariant stopping rule; a terminus
-that moves between the two is stopping-rule-sensitive and must not be
-read as a substrate property.
+| Manuscript item | Entry point | Reproduction scope |
+|---|---|---|
+| Fig.1 | `paper_visuals/figures/v9/make_fig1_v9.py` | Full event signatures via `PAPER_VISUALS_SIGNATURES`; full map/examples also require the matching road graph and free-flow vector. |
+| Fig.2 | `paper_visuals/figures/v9/make_fig2_chrono_v9.py`, `make_fig2_montage_v9.py` | Bundled sequence checks and assembly from frozen cards; raw-to-card reconstruction needs external observations. |
+| Fig.3 | `paper_figures/fig3_state_dynamics.py` | Requires external Singapore full state table; observed dwell means retain the frozen manuscript reference. |
+| Fig.4 | `paper_figures/fig4_network_configuration.py` | Five retained panels redrawn from four frozen plotting CSVs, with numeric QA. |
+| Fig.5 | `paper_figures/fig5_regime_pathways.py` | Requires external Singapore full state table; regime/cell pathways and current arrow routing. |
+| Fig.6 | `paper_external_figures/render_current_artwork.py --figure 6`; recomputation: `cle100_repro/fig7.py` | Current frozen artwork / supplied ZIP plotting revision, respectively. |
+| Fig.7 | `paper_external_figures/render_current_artwork.py --figure 7`; recomputation: `cle100_repro/fig8.py` | External full events required for current artwork; full city inputs required for recomputation. |
+| Table 2 | `python -m figures.table_irreversibility` | External Singapore full state table; all columns, common-source rows and permutation-adjusted estimates. |
+| Figs.S1, S3–S5 | `python -m singapore.supplementary_figures` | Full-input plots require external tables; S3 uses archived model-order summaries. |
+| Fig.S2 | `paper_visuals/figures/v5/make_state_gallery.py` | Source supplied; requires external geometry/observations. |
 
-`run_all.sh` runs steps 1 to 3.
+Provenance and validation: [paper_figures](paper_figures/README.md), [paper_visuals](paper_visuals/README.md), [REPRODUCTION.md](REPRODUCTION.md).
 
-## Layout
+## Layout and boundaries
 
-```
-cle/                the library
-  descriptors.py    the six morphological descriptors of a footprint
-  states.py         normalisation, model-order selection, clustering, naming
-  substrate.py      template scoring and the within-corpus calibration
-  phases.py         life-cycle phase from the occupancy curve
-  transitions.py    transition matrices and the asymmetry index
-  paths.py          locations, from environment variables
+`cle/` is the portable library; `analysis/` contains Singapore downstream models. `singapore/` supplies small examples, input metadata and aggregate references. `paper_figures/`, `paper_visuals/` and `paper_external_figures/` preserve current artwork sources. `cle100_repro/` contains external-city code, examples and aggregate references. Existing `replication/` and root `run_all.sh` are historical/general-purpose entry points; see [legacy usage](docs/legacy_usage.md). Their working figure numbers are not the current manuscript map.
 
-analysis/           one script per analysis, each writing a JSON result
-figures/            one script per figure
-replication/        the same framework on a further, independent corpus
-docs/               the input schema
-```
-
-## Conventions worth knowing before reading the code
-
-- **Dominance** is the share of an event's active frames in which one
-  connected component holds at least 80% of the congested length. It is
-  computed from raw frame geometry, never from the learned states, so it
-  does not depend on the resolution K.
-- **Active frames** are those with a congested footprint. The state
-  layer assigns the uncongested state S0 to frames below the shape gate;
-  the event-level outcomes select active frames as those with occupancy
-  above zero, which is the same set.
-- **Repertoire** is the count of distinct states an event visits. It grows
-  with the number of frames observed, so `exposure_adjustment` refits every
-  repertoire contrast with an exposure term.
-- **Transitions** come in two conventions, which must not be mixed. The
-  figures and tables that report a transition statistic count strictly
-  adjacent frame pairs of the full sequence, uncongested frames included.
-  The pooled `transition_probabilities.csv` written by `learn_states`
-  instead counts consecutive recorded frames, which may bridge a gap, and
-  is used where a recorded-observation count is wanted.
-- **Inference** clusters standard errors on 2 km spatial cells by default,
-  with day-clustered and heteroskedasticity-robust variants alongside.
-  Permutation and shuffle comparisons are one-sided against the upper tail
-  with `p = (1 + #{null ≥ observed}) / (1 + B)`, so the smallest attainable
-  value is `1 / (B + 1)`.
-- **The asymmetry index** has a positive floor that falls as more
-  transitions are observed. Values are never compared across groups without
-  a matched null; see `asymmetry_class_contrasts.py`.
-
-## Reproducibility
-
-Random seeds are fixed in the scripts. Clustering uses mini-batch k-means
-with 30 initialisations for the adopted fit, so a rerun reproduces the
-published partition; bootstrap and permutation counts are module-level
-constants. Results are written as JSON next to the tables they were
-computed from, one file per analysis, so every number in the paper can be
-traced to the script and the artefact that produced it.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Full study datasets are not redistributed. Frozen artwork is labelled reference. The repository MIT license covers software; the Natural Earth basemap retains its public-domain attribution.

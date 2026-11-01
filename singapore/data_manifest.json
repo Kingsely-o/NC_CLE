@@ -1,0 +1,71 @@
+{
+  "corpus": "Singapore, 103 days",
+  "start": "2026-04-20",
+  "end": "2026-07-31",
+  "days": 103,
+  "events": 8947,
+  "frames": 619197,
+  "active_frames": 337899,
+  "frame_minutes": 5,
+  "spatial_cell_km": 2,
+  "k": 5,
+  "k_selection": "No K=3..11 reaches ARI >= 0.75; fallback is maximum split-half ARI, K=5.",
+  "class_counts": {
+    "organic": 5163,
+    "grid_like": 2226,
+    "linear_corridor": 631,
+    "mixed_chaotic": 541,
+    "radial": 380,
+    "tributary": 6
+  },
+  "files": {
+    "onset_windows/onset_window_signatures.csv": {
+      "sha256": "3607e997ef815477a06db0a6a0aedaa60216bdb908d6141d0149e8c86c74634a",
+      "bytes": 6827753
+    },
+    "state/event_substrate_signatures.csv": {
+      "sha256": "994a9d93c048c2a73fc13bdc1293b1cc09d1a008d7c3a6d388ccad981dfc2260",
+      "bytes": 5354666
+    },
+    "state/frame_features.csv.gz": {
+      "sha256": "33777a70ca042a27bb8082fdf450cc8c498fdc38650508250274c31ef3bdcb5a",
+      "bytes": 21886121
+    },
+    "state/frame_state_table.csv.gz": {
+      "sha256": "59d3b028a8aef4424643e2f8a4294e4339e9e9fd2c838e8c8ebd1891d6c3706d",
+      "bytes": 36631340
+    },
+    "state/k_selection.csv": {
+      "sha256": "d7403f81d31f63328460be493c9ae10c349a47a056e2bae86a299be2e04fedaa",
+      "bytes": 569
+    },
+    "state/state_catalog.csv": {
+      "sha256": "80bf8f1d39cb1b2cc50b2a0bc212e351fa007d9f839d44644d65fb1fc204e363",
+      "bytes": 2060
+    },
+    "state/transition_probabilities.csv": {
+      "sha256": "249a38865cba1b26612adf7df4f6cc9404c9e2fa6445347ca52e94382e260712",
+      "bytes": 143258
+    }
+  },
+  "scope": "Full-data requirements for analysis from frozen descriptors and assignments, not raw observations. Archived state_pipeline_summary.json with conflicting K=7 wording remains excluded.",
+  "distribution": "The public repository contains ten complete example events and aggregate tables only. Full frame/event/onset measurements are supplied separately.",
+  "data_root": "Paths in files are relative to SINGAPORE_DATA_ROOT (or checker --data-root), which must contain state/ and onset_windows/.",
+  "required_external_measurements": [
+    "state/frame_state_table.csv.gz",
+    "state/frame_features.csv.gz",
+    "state/event_substrate_signatures.csv",
+    "onset_windows/onset_window_signatures.csv"
+  ],
+  "retained_aggregate_tables": [
+    "data/state/state_catalog.csv",
+    "data/state/k_selection.csv",
+    "data/state/transition_probabilities.csv"
+  ],
+  "external_event_reference": {
+    "bytes": 2539802,
+    "sha256": "ef66f6251af60bbb582904dc62a548d65ae57feeea5d3ee93c54851186a075c9",
+    "configured_by": "checker --event-reference or SINGAPORE_EVENT_REFERENCE; supplied separately, not in public reference/"
+  },
+  "examples": "examples/manifest.json separately describes only ten complete events; its hashes and sample counts do not validate the full corpus."
+}

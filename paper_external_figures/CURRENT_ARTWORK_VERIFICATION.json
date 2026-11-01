@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-01",
+  "environment": {
+    "python": "3.10.14",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "Pillow": "12.3.0"
+  },
+  "publication_scope": "Only small aggregates and five fixed exemplars are published; complete event tables remain external.",
+  "public_release_status": "partial",
+  "private_backup": "verified by SHA256 before removal; no private path embedded in published code or metadata",
+  "checks": {
+    "compileall": "pass",
+    "ruff_E9_F821_F822_F823": "pass",
+    "missing_complete_input_rejected": "pass",
+    "reduced_sample_rejected": "pass",
+    "default_verifier_status": "partial; complete event checks required",
+    "verifier_with_external_private_copy": "pass"
+  },
+  "public_aggregate_inputs": {
+    "files": 5,
+    "bytes": 942849,
+    "cities": 100,
+    "city_events_aggregated": 100737,
+    "local_state_models": 97,
+    "comparison_cities": 62,
+    "K_cells": 372
+  },
+  "fig6_render_using_public_aggregates": {
+    "status": "pass",
+    "native_png_sha256": "27d798aed06dc51717b8d23c03a94637096c6025ed662212022552ed1a02b4b8",
+    "pixel_identical_to_original_native": true
+  },
+  "external_complete_fig7_events": {
+    "included_in_repository": false,
+    "environment_variable": "PAPER_FIG7_EVENTS",
+    "expected_rows": 76894,
+    "sha256": "249fdd5908812db46bd91380f518cda2b525c0a83ea0a704ddb452d1846252ae",
+    "required_for": "Fig7 full rendering and full event-level hash/numerical checks",
+    "render_using_external_private_copy": "pass",
+    "events": 76894,
+    "distinct_positions": 31509,
+    "alpha_zero_events": 18757
+  },
+  "unchanged_original_functions": 25,
+  "source_vectors_match_current_frozen_vectors": true,
+  "limitations": [
+    "Fig7 source reference uses NimbusSans; source selects Arial on this Mac, causing a small font-dependent bounding-box difference. No exact pixel identity is claimed for Fig7.",
+    "Fig7 pooled intervals retain the source event-independence calculation.",
+    "This checks frozen-input plotting, not the separate ZIP scientific pipeline."
+  ]
+}

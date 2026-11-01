@@ -1,0 +1,101 @@
+city_dir,city_name,provider,lat,lng,res_m
+Abu_Dhabi,Abu Dhabi,google,24.4544,54.3819,2.174
+Amsterdam,Amsterdam,google,52.3676,4.9041,11.668
+Athens,Athens,google,37.9838,23.7275,15.062
+Auckland,Auckland,google,-36.8485,174.7633,15.292
+Bangalore,Bangalore,google,12.9739,77.6015,2.328
+Bangkok,Bangkok,google,13.7419,100.5657,9.281
+Barcelona,Barcelona,google,41.3851,2.1734,14.337
+Beijing,Beijing,amap,39.9042,116.4074,29.318
+Berlin,Berlin,google,52.5161,13.3999,2.907
+Birmingham,Birmingham,google,52.4862,-1.8904,11.637
+Bogot,Bogotá,google,4.711,-74.0721,19.045
+Boston,Boston,google,42.3601,-71.0589,14.12
+Bras_lia,Brasília,google,-15.8267,-47.9218,18.385
+Brussels,Brussels,google,50.8503,4.3517,12.065
+Buenos_Aires,Buenos Aires,google,-34.6019,-58.3965,1.966
+Busan,Busan,korea,35.1796,129.0756,16.6
+C_rdoba,Córdoba,google,-31.4199,-64.1874,2.038
+Cairo,Cairo,google,30.0425,31.2756,8.271
+Cape_Town,Cape Town,google,-33.9249,18.4241,15.856
+Chengdu,Chengdu,amap,30.5728,104.0665,32.906
+Chennai,Chennai,google,13.0855,80.2549,2.327
+Chicago,Chicago,google,41.8817,-87.6513,1.778
+Chongqing,Chongqing,amap,29.563,106.5516,33.243
+Colombo,Colombo,google,6.9283,79.8785,2.371
+Dallas,Dallas,google,32.7769,-96.7939,2.008
+Delhi,Delhi,google,28.695,77.1541,8.381
+Dhaka,Dhaka,google,23.7732,90.4529,17.488
+Doha,Doha,google,25.2782,51.5272,2.16
+Dubai,Dubai,google,25.2048,55.2708,17.29
+Guadalajara,Guadalajara,google,20.662,-103.3538,2.235
+Guangzhou,Guangzhou,amap,23.1291,113.2644,35.147
+Hamburg,Hamburg,google,53.5511,9.9937,11.353
+Hangzhou,Hangzhou,amap,30.2741,120.1551,33.006
+Hanoi,Hanoi,google,21.0304,105.8621,8.918
+Ho_Chi_Minh_City,Ho Chi Minh City,google,10.8265,106.6106,2.346
+Hong_Kong,Hong Kong,google,22.3222,114.1668,2.21
+Houston,Houston,google,29.7598,-95.371,2.074
+Hyderabad,Hyderabad,google,17.3873,78.4923,4.559
+Istanbul,Istanbul,google,41.0263,28.9817,3.604
+Jakarta,Jakarta,google,-6.1994,106.8455,9.499
+Jeddah,Jeddah,google,21.285,39.2614,2.226
+Jerusalem,Jerusalem,google,31.7683,35.2137,16.246
+Johannesburg,Johannesburg,google,-26.2023,28.0436,17.146
+Karachi,Karachi,google,24.9012,67.0816,8.666
+Kolkata,Kolkata,google,22.5729,88.3604,2.206
+Kuala_Lumpur,Kuala Lumpur,google,3.138,101.6843,2.385
+Lagos,Lagos,google,6.5244,3.3792,18.985
+Lahore,Lahore,google,31.5497,74.3436,4.071
+Lima,Lima,google,-12.0464,-77.0428,18.688
+London,London,google,51.5074,-0.1278,11.894
+Los_Angeles,Los Angeles,google,34.0522,-118.2437,15.833
+Lyon,Lyon,google,45.764,4.8357,13.331
+Madrid,Madrid,google,40.4168,-3.7038,14.549
+Manchester,Manchester,google,53.4808,-2.2426,11.372
+Manila,Manila,google,14.6023,121.0,2.312
+Marseille,Marseille,google,43.3049,5.397,3.477
+Medell_n,Medellín,google,6.252,-75.5856,2.374
+Melbourne,Melbourne,google,-37.8136,144.9631,15.096
+Mexico_City,Mexico City,google,19.4425,-99.105,9.01
+Miami,Miami,google,25.772,-80.2264,2.151
+Milan,Milan,google,45.4642,9.19,13.402
+Montreal,Montreal,google,45.5028,-73.5755,3.348
+Moscow,Moscow,google,55.7558,37.6173,10.753
+Mumbai,Mumbai,google,19.091,72.9732,9.029
+Munich,Munich,google,48.1351,11.582,12.753
+Nairobi,Nairobi,google,-1.2864,36.8172,19.104
+Nanjing,Nanjing,amap,32.0603,118.7969,32.39
+Naples,Naples,google,40.8518,14.2681,14.454
+New_York,New York,google,40.7128,-74.006,14.485
+Osaka,Osaka,google,34.6903,135.4892,3.928
+Paris,Paris,google,48.8601,2.3589,6.286
+Penang,Penang,google,5.4158,100.3292,2.378
+Philadelphia,Philadelphia,google,39.949,-75.1773,1.831
+Phoenix,Phoenix,google,33.4502,-112.0722,1.993
+Rio_de_Janeiro,Rio de Janeiro,google,-22.9079,-43.1918,2.2
+Riyadh,Riyadh,google,24.7136,46.6753,17.359
+Rome,Rome,google,41.9028,12.4964,14.223
+S_o_Paulo,São Paulo,google,-23.5532,-46.6208,8.759
+San_Antonio,San Antonio,google,29.4183,-98.4776,2.081
+San_Diego,San Diego,google,32.7194,-117.1346,2.01
+San_Francisco,San Francisco,google,37.7812,-122.4261,1.888
+San_Jose,San Jose,google,37.334,-121.8851,1.899
+Santiago,Santiago,google,-33.4489,-70.6693,15.944
+Seoul,Seoul,korea,37.5665,126.978,16.6
+Shanghai,Shanghai,amap,31.2304,121.4737,32.68
+Shenzhen,Shenzhen,amap,22.5431,114.0579,35.298
+Surabaya,Surabaya,google,-7.2575,112.7521,18.956
+Suzhou,Suzhou,amap,31.2989,120.5853,32.657
+Sydney,Sydney,google,-33.8688,151.2093,15.867
+Tehran,Tehran,google,35.69,51.389,15.52
+Tel_Aviv,Tel Aviv,google,32.0853,34.7818,16.19
+Tianjin,Tianjin,amap,39.1333,117.2,29.645
+Tokyo,Tokyo,google,35.6809,139.7586,7.761
+Toronto,Toronto,google,43.6567,-79.3866,1.728
+Vancouver,Vancouver,google,49.2792,-123.1081,1.558
+Vienna,Vienna,google,48.2082,16.3738,12.735
+Warsaw,Warsaw,google,52.2297,21.0122,11.704
+Wuhan,Wuhan,amap,30.5928,114.3055,32.899
+Xian,Xian,amap,34.3416,108.9398,31.557
+Zhengzhou,Zhengzhou,amap,34.7466,113.6254,31.403

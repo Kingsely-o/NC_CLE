@@ -4,9 +4,10 @@ Closes the transition-structure loop of the paper: state dwell times (are
 the states occupied regimes or instantaneous labels?), the growth-recovery
 path asymmetry I_asym (main-text Eq. 9), its residual against the
 time-reversed growth chain (Eq. 10), and the expected recovery path length
-L_rec (Eq. 8). All quantities are computed from the overall
-phase-conditioned transition matrices in transition_probabilities.csv and
-the frame table; results go to <CLE_OUT>/downstream/dwell_asymmetry.json.
+L_rec (Eq. 8). Transition matrices use strictly adjacent frames, including
+S0 and self-transitions, with the source frame defining the phase.
+The archived transition_probabilities.csv permits gaps and is not used for
+these current-paper results. Output: <CLE_OUT>/downstream/dwell_asymmetry.json.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import pandas as pd
 
 from cle import paths
 from cle.config import FRAME_MINUTES
+from cle.transitions import adjacent_steps, count_matrix, row_normalise, supported_rows
 
 STATE = paths.STATE_DIR
 OUT = paths.DOWNSTREAM_DIR
@@ -44,13 +46,25 @@ def matrices(trans: pd.DataFrame, phase: str,
     return prob, cnt
 
 
+def phase_matrices(frames: pd.DataFrame, states: list[str]):
+    """Formation/recovery probabilities and counts without bridging gaps."""
+    steps = adjacent_steps(frames)
+    index = {state: i for i, state in enumerate(states)}
+    source = steps["state"].map(index).to_numpy(dtype=int)
+    destination = steps["next_state"].map(index).to_numpy(dtype=int)
+    formation = steps["is_growth"].to_numpy(dtype=bool)
+    gc = count_matrix(source, destination, formation, len(states))
+    rc = count_matrix(source, destination, ~formation, len(states))
+    return row_normalise(gc), row_normalise(rc), gc, rc
+
+
 def main() -> None:
     STATES = resolution()
-    trans = pd.read_csv(STATE / "transition_probabilities.csv")
-    G, Gc = matrices(trans, "growth", STATES)
-    R, Rc = matrices(trans, "recovery", STATES)
+    fr = pd.read_csv(STATE / "frame_state_table.csv.gz",
+                     usecols=["event_id", "frame_index", "state", "A", "phase"])
+    G, R, Gc, Rc = phase_matrices(fr, STATES)
     N = len(STATES)
-    supported = [i for i in range(N) if Gc[i].sum() > 0 and Rc[i].sum() > 0]
+    supported = supported_rows(Gc, Rc)
 
     # I_asym (Eq. 9): row-averaged total variation over supported rows
     i_asym = float(np.mean([0.5 * np.abs(G[i] - R[i]).sum() for i in supported]))
@@ -73,8 +87,6 @@ def main() -> None:
     l_rec = {STATES[i + 1]: round(float(v), 2) for i, v in enumerate(lrec)}
 
     # dwell: mean consecutive-frame run length per state over active frames
-    fr = pd.read_csv(STATE / "frame_state_table.csv.gz",
-                     usecols=["event_id", "frame_index", "state", "A"])
     act = fr[fr["A"] > 0].sort_values(["event_id", "frame_index"])
     runs: dict[str, list[int]] = {s: [] for s in STATES}
     for _, g in act.groupby("event_id"):
@@ -87,6 +99,7 @@ def main() -> None:
 
     active_dwell = [d["mean_minutes"] for s, d in dwell.items() if s != "S0"]
     payload = {
+        "transition_convention": "strictly adjacent frames; source-frame phase; includes S0 and self-transitions",
         "I_asym_row_avg_tv": round(i_asym, 3),
         "reversal_residual_row_avg_tv": round(residual, 3),
         "supported_rows": [STATES[i] for i in supported],

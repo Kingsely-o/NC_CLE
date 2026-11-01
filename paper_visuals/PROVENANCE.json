@@ -1,0 +1,430 @@
+{
+  "manuscript": "manuscript_1028",
+  "figure1_vector_source_matches_frozen_manuscript": {
+    "sha256": "94ffc13d74edc0341d5c5a3ec936e2053a722171df343b3e4f9cfd8801da07ff",
+    "comparison": "v9/fig1_study_area.pdf and manuscript figure_originals/fig1_study_area.pdf are byte-identical"
+  },
+  "source_files": [
+    {
+      "published": "figures/v9/make_fig1_v9.py",
+      "origin": "sg_cle_full103/figures/v9/make_fig1_v9.py",
+      "origin_sha256": "892497ce9a72c2b615c84a63b07c612383cb5a729c45f3e60a24f9ef52139e97",
+      "published_sha256": "c89369d0ba8ae4770f4fa1db5f4b2af9d87f6e0adaf2311912d94dd7ebbfb4db",
+      "unchanged_functions": {
+        "load_segments": "17b777ea8768299a9612eb2f052b779cf13b8c7564eb60a808c77f4e1ce636a8",
+        "check_order": "baaa9513af0cbcf308c7526b1baa58c4d10bf47a7b9966341f114baf49987622",
+        "check_exemplars": "e4c141514a5f465595c414051b0151ec7f1eb8c3c0a712515524efc4fb684f09",
+        "draw_map": "b7dae537cc68308a1052d0089eaa0191362154404020d8882e56295c0f9415d4",
+        "draw_legend": "de54779676e72c5c8a2daec5b06d696ddc1c8464d24f9d3218719c1e319ee1f0",
+        "draw_examples": "932b7b51548ec9a40a03e864d8cbbcaadba4bc309ecc3be7fad854ab33ca6ed9",
+        "draw_distributions": "997836487630a321988b947dadf9e6be6e7789501ecab3d9d17b4de729c6efa0",
+        "main": "16dc88b530028fb70536d34d9e8842052caa58be38bebcc072c301b18971ed36"
+      },
+      "modified_or_omitted_original_functions": [],
+      "adapted_functions": {
+        "load_signatures": {
+          "original_ast_sha256": "ee75e4515e3ea7bb9444cf89dbde7c0c4fc77457534f13486abac841ee46ebb3",
+          "published_ast_sha256": "40851d09f05465af5e80696d8c95dc0ebdb769aa90b9ddce66e8498b93870d04",
+          "reason": "Require external complete signature input rather than bundling every event."
+        }
+      }
+    },
+    {
+      "published": "figures/v9/make_fig2_chrono_v9.py",
+      "origin": "sg_cle_full103/figures/v9/make_fig2_chrono_v9.py",
+      "origin_sha256": "b85e8085e751cb80b3b618f358f4da95244f05b336bcb69cbf0dec5f30523125",
+      "published_sha256": "1ecb29f588732dc0a04e8e96fea2939ff63198bd65685041ba62fb6c1b055160",
+      "unchanged_functions": {
+        "_names_from_catalog": "dbdc83e9fe0aec126a781ce4d55763351810b4531543cb5c97bbbf58b5ae24e3",
+        "tint": "0d46e5268fef9fdac52680d728f84078f109c9d03aa92130ff1aaeadf1ff0cf3",
+        "chrono_stages": "26b18c6b3a75ab8baf1794fbca138e99b9efbc982201f8c55aeeb5fc14bd7463",
+        "render_card": "a4d49c77375baf352c1b3bc0d751bdce9cea5e675921f2c42f739e381d6b4637"
+      },
+      "modified_or_omitted_original_functions": [
+        "main"
+      ]
+    },
+    {
+      "published": "figures/v9/make_fig2_montage_v9.py",
+      "origin": "sg_cle_full103/figures/v9/make_fig2_montage_v9.py",
+      "origin_sha256": "bce928ed6f64685f1a4433c884a90301a22f14f450f06083dbd9c425d6a38d3f",
+      "published_sha256": "bc196d5d314c37bb89feeac130bad868fe230f803ae41fe80cdae05aa664bb62",
+      "unchanged_functions": {},
+      "modified_or_omitted_original_functions": [
+        "main"
+      ]
+    },
+    {
+      "published": "figures/v8/make_fig1_anatomy_card_v8.py",
+      "origin": "sg_cle_full103/figures/v8/make_fig1_anatomy_card_v8.py",
+      "origin_sha256": "ab45b12a58aa0a3265a48e7214000935d9931ff98716ff764dc0a0b1c650649c",
+      "published_sha256": "bfe18fd6d5a28bc085fb128d3a2b071e081b4e70a3c7f3866def469c9f23c0ab",
+      "unchanged_functions": {
+        "_names_from_catalog": "dbdc83e9fe0aec126a781ce4d55763351810b4531543cb5c97bbbf58b5ae24e3",
+        "main": "dbb663182cccc6f81c1f41b93ade359c059c61e2d4a0f48a8784db886abd7a5e"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "figures/v6/make_fig1_candidates.py",
+      "origin": "sg_cle_full103/figures/v6/make_fig1_candidates.py",
+      "origin_sha256": "dafaf4670b69466141126e6fe6a0a49e2b961211918af55a9796bd1b8b9542cd",
+      "published_sha256": "75ef1f471a5a37e0ebac4bc579e4dbdb6b38b8ce90af66f5e47ebcc6b7976243",
+      "unchanged_functions": {
+        "load_graph": "c1d0eaf14fb53228dc57fc9c41b82fcc4afffc1f2ce98f6d264add20db89da26",
+        "run_sequence": "5cc68da65c58d31aa87d37df1be9c31d825a0ac24b4a0eec30dd0da465ac7921",
+        "pick_candidates": "519b47f1f3cec9baf8b0b01f10d388a0fd438f3fe8c028500e82cf10325d849d",
+        "lifecycle_stages": "a11e39680bbeea8cbd8677742e0db1c0020c0f3f8cd401e77ae36727d16c1eff",
+        "draw_panel": "1eefef7c6c833193fe54f1dc9517f3561da519500a70e1f889aba20c4f2bab6f",
+        "render_row": "4f187d1c482edc21afa0fabcc1e2326237b00540a184dcc4a14259e4462858cd",
+        "curved_edge": "e6e4d4ea805abf222e6fcf19d0fcb31b2bf172dd7078a2e5e2cbb9036e1ad4f0",
+        "render_pathway": "892475c5758df2c9605adde335827e56a8e4b7e6b47dfe9519fd04dc813a27ff",
+        "main": "cfe13a3550c7a2cb85a7ce90cefa2afba837066873bf1acb6fc9744e3a2523be"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "pipeline/state/run_state_pipeline.py",
+      "origin": "sg_cle_full103/pipeline/state/run_state_pipeline.py",
+      "origin_sha256": "77e650ababaaeea19d39c589b607899d8e91ba9c504aa9b18472bcdfe0524974",
+      "published_sha256": "0d5874159ac6889a896a5888d7a9c65b3ff71af9ca1be3a1fcd2e1798f9da3b1",
+      "unchanged_functions": {
+        "parse_args": "8e85720f9f671e737af049d8be0c4cd34fd17e5821be9eb964da3f232a8e1245",
+        "read_manifest": "cdcc84852dd010a6e4fc783e18f4934cc2f302b60834193ace2677ea9e5da870",
+        "processed_days": "6895c6ada1ce257d696252544621cf60745d859d15c39e464979af8de49dc043",
+        "choose_raw_root": "3c5711b66d08848ec2ec7ca2f0bd46886cbca3e632134d9a25e9cbc049e34d35",
+        "load_graph_vff": "6f98629b56dde4265a6683f34ae80a0ee5f06660a1415566bb645effc1cb18b8",
+        "projected_xy": "993054e2a7b9ed94c1a3b1fafe71009401bf1113383440f80878530100749f32",
+        "build_link_neighbors": "4105b54a3f21d17d63edf19ca6b0568187abea4ab5cc555cc535bbb833521fb2",
+        "load_cached_day": "a835001e5c1f2a5044ae0db1375cd260f049cad882a47267d6bb9e9e7e4ac8b6",
+        "raw_paths_for_day": "c9ed112d60d22e23f0b6e3dbd91dd381c90193228b2af066f94457cce59b4e02",
+        "load_day_components": "e4a1883d5a1147a938e33038d6fde19b51a97791120c61309cf60b34b56e548e",
+        "connected_components": "7357676dda6d4a621e5d241dc37bc9465e2dc09df00962b5581cdfa9a062b680",
+        "normalized_entropy": "d667e48e5237b69fcb3eca097cdca29c56ae8faebfa7ecc28ccd302dc2fcf49b",
+        "meshedness": "4b019848960e3adca1dbaa66c5e5f43ffaa0dade4de6d9dcf05ca3bf3346ce75",
+        "elongation_and_isotropy": "feab01bfc3268eb14f5c657107980da988a7043739e24242fd6c38839cfb97b5",
+        "component_diameter": "18154680816cd8c10c1d99aded0210144a77c4520df2aa8504e95e9f8b5e44fa",
+        "terminal_link_ratio": "0d667363b306d60ceb55d825313433d598f1e644334b536f070a5825b7e544e1",
+        "substrate_for_footprint": "cc6dcb29cbecab3c16e9c819bcf3ce109a76136ebf7bdf10f0cb8fd6f46ea87b",
+        "component_candidate": "31cd08686397fa130a18aea5536313174a45e71a499060d033a231c82ca2ef5b",
+        "jaccard": "9a8da353e73b5a3445ce9d04ad698b4a9214a75f669aebb5e31655685faea4f1",
+        "merge_candidates": "118ced1c9e411191b1a68bb78b2715f4b9089271dfcf147e4c11c81c265efd9c",
+        "make_episode": "2381a414843aadefaef0f2c0d29be915fc45f707945c82d394a3831f9b2130c6",
+        "reconstruct_episodes": "9524c0c47eb75faeb7341f3a89c838aed0500bf933a13a52340d13a4869d41cf",
+        "node_degree_stats": "1d425621a2c23df8075acab69816155cf46b9d657b9324c9b0deba75781caf37",
+        "orientation_entropy_orthogonality_radiality": "a53a3591a919cc43bdd40b40d5d5646184060ae26887d269551743c8340005bf",
+        "betweenness_centralization_proxy": "d34b8c945f52808dc4112f06845b6e3c00d78e4fe8377d8c723d0727c4a9185d",
+        "circuity_proxy": "74d9cbbb6711019513ca2f0627f592eb7a20d9d95d0cca35a0979864316b58c0",
+        "substrate_signature": "3a8fa99522f4d28a10efbe5726c6a2ba81c465bf8390377642e3541031f742e5",
+        "robust_rank": "d9829ab5eef8abb6db0bcb4ad1d10e585e3006a60917f01cfffaac63d747a86d",
+        "add_substrate_scores": "ba4b9008638e24788241fb649c7dca3191676bc2928c426c8a99ae5010f967bb",
+        "event_substrates_and_signatures": "3c7ea665478ff0246c82a573914fce4e941f1bbc87a14f7c7bb53f379b901bc5",
+        "dynamic_features_for_links": "b0fc01ea5404ab528f5b748635ed5a0a44bdb5b6faaa58262ca3f864037b94bf",
+        "build_frame_table": "f77211e324e1f79aa64c663547b5fbb469b39356da610c8c373809a74d2256e2",
+        "normalize_state_features": "08422ef9eb5db7f7cd9e7f35356fe0dbf9a5a7daa1d74aaffa9b42b492d62b9d",
+        "fit_sample": "b98448583106e57841b7315781027ca97ea980b3d87b2a092e84bfc30fac8fcc",
+        "transition_entropy": "487a46c48bd45c16d39bc53143d1976efd03bd290ee9037e26dc8bd8323ee22f",
+        "occupancy_predictive_score": "5adb2dcd85214df86043c9764251de9d86e9b12ddf4b2a0ffe7a12e4d53e76a6",
+        "evaluate_k": "53fe439828c6e9c38349a50e26365c1cd7802f13c0a6e92c60cefdd5a88770c6",
+        "state_tags": "ca11e18589468355ce591de0f04e15ed74ab3b620564470a490284128aadfa44",
+        "assign_states": "1f1dcfd4689239932942f170f2aee8c1ad0fee875349f60555e1fb687e55c31a",
+        "assign_phase": "f78bb576cb4a713f7fe04e461092bfe507dcb5a99593c623f92763a53881aa6d",
+        "transition_probabilities": "99de931cb88603988bf5c4f82b9c6b49ab0a85619f5c61414cbc9e189c5e47ef",
+        "transition_matrix": "b17d540c4930863d40fb92343ab9ec6b546c10e006d16dcb38cb343ced1eef2f",
+        "substrate_summary": "b4bd65cd051b694ad54ed3c5eebbf39aa55aec60c86477a827809e5ec21a368b",
+        "sample_links": "f171ad0994a358080b8a59b419568117e61aa1233063e0f131d4ca19b329abb9",
+        "add_lines": "521732b684d0fdd3abecc96762f3e8c05f7ac053d60eccce78efddbe79e62371",
+        "style_local_map": "4739f7863a1727877dc8499653c2be3fdd235fc131017dd9ece540b2ddd5a3e7",
+        "plot_k_selection": "84aba173d91afc06c1268d72079ebb94bbb30669d151ce540bea1587e02d4134",
+        "plot_signature_atlas": "55de58a1b56377349ed4ca4ccb0eee2c7b75481f0b524288f9843386dc3e53a8",
+        "plot_state_atlas": "7116cad5d9151bca3683dbe18d76717599e8849260741d3a66c5d7d1ea45dfc9",
+        "draw_transition_network": "49f79e5ee9655dbb3cd872db5c52f227b8a5b4b55e7b0f1e433e5ba3b9ae0f9b",
+        "plot_transition_figures": "cb8fe122c739e7cfaeb8e5df91c80b2b74ac643ac5b6e5137d1e4e468124fd9e",
+        "plot_substrate_modulation": "688329081269792646c62337ebe0823606072f2ac944956aa7db5f2044aeef46",
+        "plot_event_lifecycles": "c77c9eaf501e3ce8eab0ef2eee16d411787d188b884a776f6a9c13248ced98af",
+        "plot_substrate_type_map": "8360613ac49ba4fde24d60ffadbef17df7e992514efda2e6afcac52ff0bb812c",
+        "write_outputs": "42314a6a80f723155501e85c5a34a73efca9aefaa43d8a1445abc36be30b7a3e",
+        "main": "049499250c702389cc2a50c242b0822c94b2b2c8c7c60402c7e70ef61e96e58c"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "_vendor/legacy_cle/__init__.py",
+      "origin": "LTA_CLE/src/cle/__init__.py",
+      "origin_sha256": "4b9fdf8dbe6d35a52ed61445c160cb91a3d2b6fd34c7a607cca8b27a7545da6f",
+      "published_sha256": "4b9fdf8dbe6d35a52ed61445c160cb91a3d2b6fd34c7a607cca8b27a7545da6f",
+      "unchanged_functions": {},
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "_vendor/legacy_cle/road_graph.py",
+      "origin": "LTA_CLE/src/cle/road_graph.py",
+      "origin_sha256": "06366d12cba29fedd71bf66347a9cab1ab6a01bd5dc5e053b418ec9ccc951f49",
+      "published_sha256": "06366d12cba29fedd71bf66347a9cab1ab6a01bd5dc5e053b418ec9ccc951f49",
+      "unchanged_functions": {
+        "_haversine_km": "fcde060d10c466003cccc40aeef93843ee458f6c18c3e8c0921eeba0d75c7a54",
+        "build": "15b980c057deee1664537004d4747d8689f2ae64a5e65acc7b3a8fe55b873d76",
+        "save": "ae643107ab92590cf1d83835347533cdfad7233d70306109316a532c5fc59653",
+        "load": "1c835532876d75623d32b174798148f359a5a7588271b1919fb080ed0b4f8436",
+        "stats": "fcb2bd0ed8c55ef0a867e95ad23caeb665fdaea48ba1c6313921bbb14597677e"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "_vendor/legacy_cle/detect.py",
+      "origin": "LTA_CLE/src/cle/detect.py",
+      "origin_sha256": "bab71ae8f208c678afba6fe04ebcc3962a226ed459321328bbf5976b2bc5b091",
+      "published_sha256": "bab71ae8f208c678afba6fe04ebcc3962a226ed459321328bbf5976b2bc5b091",
+      "unchanged_functions": {
+        "congested_frames": "d997e1123ea9155b81197e19a184045ce872b442fcebd001bec341ca601f4836",
+        "spacetime_components": "c3e33b885f6f551ef919064554eb4a99d3a36926070c78819bd891328c305fab",
+        "cle_attributes": "ce91a00d380500178d8ede6411632793879e7d02993073bce17ab1346f54f9f5",
+        "build_cles": "a97fb58750b0b8608d5daf36281d1c92974a35f2c7c9e6f398bcae536b558151"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "_vendor/legacy_cle/congestion.py",
+      "origin": "LTA_CLE/src/cle/congestion.py",
+      "origin_sha256": "c77f4dee6313b317c1fb93874bf8ed16f2a73ea9438510f26b83d923f574ead8",
+      "published_sha256": "c77f4dee6313b317c1fb93874bf8ed16f2a73ea9438510f26b83d923f574ead8",
+      "unchanged_functions": {
+        "speed_mid": "b1289402f8fe80119638bcc16b46077397d85b493fd1738906c3fc353245b19f",
+        "snapshot_speeds": "02d99dd11cf9ab1c60e297479eaa8fc6282a7cbd6d5187f80d77d2e2a982e508",
+        "freeflow_from_samples": "cccac5ee2c100220908ac3fa935c6e430f847f9da466c45fabc7b2d9e92f184e",
+        "congested_mask": "2075ce78e53febaceca06a027cad84d692e11b1e866cb05b385fa077b8aef24e"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "_vendor/legacy_cle/io_min.py",
+      "origin": "LTA_CLE/src/cle/io_min.py",
+      "origin_sha256": "c76ed9b4343e41ffa7c556e374634cc6fc4637194d04976ab862dd9ed83bf222",
+      "published_sha256": "c76ed9b4343e41ffa7c556e374634cc6fc4637194d04976ab862dd9ed83bf222",
+      "unchanged_functions": {
+        "load_json": "001a10b0356e94ad4d807d9a48de1cf623ed8b646ad16f65080283f80a43e48f",
+        "values": "58154aa55561609ff15bc1e6ba441f43663a7598cadf450d359528c649b4d27f",
+        "parse_ts": "7e26ccd1c843cb65c8be1d516394d5294ee000db03c0ba2ed975b9c22fcd2181",
+        "date_range": "57f97c20f3e4792dd93d9d827246ff8cfcdc814b3516be0d13e5c4d030979bcc",
+        "iter_files": "3e13e7a047ffca4d526a3b91860789c3e072f9384884c8bc9d35af496084b78c"
+      },
+      "modified_or_omitted_original_functions": []
+    },
+    {
+      "published": "figures/v5/make_state_gallery.py",
+      "origin": "sg_cle_full103/figures/v5/make_state_gallery.py",
+      "origin_sha256": "be8e43d6bb1e3426308dc33b351bc03e8601a19654f527abc03fe42f877c9bdb",
+      "published_sha256": "3a67f466c40e42e3df0e3593a567668ab7a783744686468d5eb3d36971b8caaf",
+      "unchanged_functions": {},
+      "modified_or_omitted_original_functions": [
+        "main"
+      ]
+    },
+    {
+      "published": "pipeline/state/v5_six_descriptor_states.py",
+      "origin": "sg_cle_full103/pipeline/state/v5_six_descriptor_states.py",
+      "origin_sha256": "c07e6ae5fb28a3809995a7ec13b3dbef023dbc5ce7a36927c8ea98847e6c3dc1",
+      "published_sha256": "c1f9b979266836a897433b548a7dba63be96f062b666913b4c76640aa2e035d2",
+      "unchanged_functions": {
+        "six_descriptors": "9daec0a38c76e373ae4f020f379d9dcde508e3b5b1e6bb07d5cd46d760997055"
+      },
+      "modified_or_omitted_original_functions": [
+        "stage_features",
+        "robust_bounds",
+        "normalize",
+        "select_k",
+        "order_and_tag",
+        "stage_cluster",
+        "build_state_out",
+        "tag_states",
+        "family_of",
+        "main"
+      ]
+    }
+  ],
+  "released_data": [
+    {
+      "path": "data/frame_state_table.csv.gz",
+      "origin": "outputs/v6_singapore_k5/frame_state_table.csv.gz",
+      "origin_sha256": "59d3b028a8aef4424643e2f8a4294e4339e9e9fd2c838e8c8ebd1891d6c3706d",
+      "sha256": "c9c8140f98c4c2bd7d6ab37a33423dc8dc1117865f3d1f698ae26b547edc51f4",
+      "rows": 203,
+      "columns": [
+        "event_id",
+        "frame_index",
+        "state",
+        "A",
+        "size",
+        "phase",
+        "is_anchor_zero",
+        "dominant_substrate_type"
+      ],
+      "event_ids": [
+        "2026-06-05_00040",
+        "2026-06-17_00070",
+        "2026-05-09_00048",
+        "2026-05-06_00009",
+        "2026-04-30_00105"
+      ],
+      "transformation": "selected event-level frame summaries for five fixed exemplars; no road IDs, link-level speeds, or per-road observations"
+    },
+    {
+      "path": "data/state_catalog.csv",
+      "origin": "outputs/v6_singapore_k5/state_catalog.csv",
+      "sha256": "80bf8f1d39cb1b2cc50b2a0bc212e351fa007d9f839d44644d65fb1fc204e363",
+      "transformation": "copied unchanged"
+    },
+    {
+      "path": "data/state_pipeline_summary.json",
+      "origin": "outputs/v6_singapore_k5/state_pipeline_summary.json",
+      "origin_sha256": "665fcda2fedf26932a79b6453e939ed9e095f8486eec3932f228b5e8d8bb66f0",
+      "sha256": "898b600b23d19c7f7c0873c8879ff2e8c1fa5ab56b4f4657ba8817dca7e7dbb8",
+      "transformation": "only normalization_bounds retained verbatim; no k_selection metadata or prose"
+    }
+  ],
+  "reference_artwork": [
+    {
+      "path": "reference/cards/anatomy_card.png",
+      "sha256": "ad026c11dfa94f2992aba0597e2fb5d7aa24f6f852cb72f927aeaba566775ec6",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/cards/grid_like_card.png",
+      "sha256": "67dcaa389fa766f514703ee4d58b919199462a7100a2a77445f488fd3941d359",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/cards/linear_corridor_card.png",
+      "sha256": "4bf59ff073fab1914102552e29940e75c62092b029f93854251b0eff930678fc",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/cards/mixed_chaotic_card.png",
+      "sha256": "20ffa8a99638dd92a74ab481cb42b31b519b7637bbc3b4aae50974d27bbf8c97",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/cards/organic_card.png",
+      "sha256": "2e072ef2011203a296467f4a353db00ea114b8ad9dddd3beb4b5ac2b1d087b54",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/cards/radial_card.png",
+      "sha256": "376d5ad4ef176622487cd6cce340b080bbe9228f90f4ad20c70e5f7529f05fa9",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/fig1_study_area.png",
+      "sha256": "16335d07bece4fc9f80986a754e6ddc2ce3b96ae219b56632310960bc3a4313f",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    },
+    {
+      "path": "reference/fig2_lifecycle_cards.png",
+      "sha256": "7e2266265cf3f3fcc64a5f2cb2f72f3a80c6f5b9063de4836a38f94b7300265f",
+      "status": "frozen rendered artwork; not rebuilt from raw in this release"
+    }
+  ],
+  "adaptations": [
+    "private fixed paths replaced with script-relative defaults and environment configuration",
+    "upstream cle imports isolated as vendored legacy_cle",
+    "standalone panel-c and sequences-only entry points added; original plotting functions retained",
+    "anatomy card writes to common v9/cards output; montage creates its output directory",
+    "old Fig.1 docstring event-count typo corrected to 8,947; data unchanged",
+    "gallery uses fitted catalog rather than stale K=8 docstring; frame-table/schema-check CLI added",
+    "gallery dependency retains only the unchanged six_descriptors function and required constants/imports; unrelated historical state-fitting/K-selection stages omitted",
+    "Complete signature table withheld from GitHub; explicit external loader rejects absent or reduced inputs; verification reports partial/required when absent."
+  ],
+  "external_inputs_not_included": [
+    "graph.pkl and v_ff.npz",
+    "five original traffic observation days or exact corresponding upstream congestion caches",
+    "full-corpus frame table and its state-ranked observation days required for Supplementary Fig.2; also required for the historical candidate-search/state-fitting entry points",
+    "complete 8,947-event signature CSV required by PAPER_VISUALS_SIGNATURES for Fig.1"
+  ],
+  "gallery_vector_source_matches_frozen_manuscript": {
+    "sha256": "17fe9e3387e9957a475ddc1f73dfe28d12c5aaf9882c72c3b137e49fd47d0441",
+    "comparison": "v5/fig2b_state_gallery.pdf and manuscript figure_originals/figS2_state_gallery.pdf are byte-identical"
+  },
+  "external_event_inputs": [
+    {
+      "origin": "outputs/v6_singapore_k5/event_substrate_signatures.csv",
+      "origin_sha256": "994a9d93c048c2a73fc13bdc1293b1cc09d1a008d7c3a6d388ccad981dfc2260",
+      "rows": 8947,
+      "columns": [
+        "event_id",
+        "centroid_x",
+        "centroid_y",
+        "alpha",
+        "dominant_substrate_type"
+      ],
+      "transformation": "selected five columns, all events; source numeric text retained",
+      "expected_filename": "event_substrate_signatures.csv",
+      "environment_variable": "PAPER_VISUALS_SIGNATURES",
+      "included_in_repository": false,
+      "private_backup_verified_before_removal": true,
+      "frozen_input_sha256": "8e687fd69789b9eb2246ae15206130f58f2c5ec104392d242130fa22efceaba9"
+    }
+  ],
+  "publication_scope": "Five fixed exemplars and small state summaries only; complete event signatures are external.",
+  "data_scope_audit": {
+    "complete_event_records_in_working_tree": false,
+    "retained_public_inputs": [
+      {
+        "path": "data/frame_state_table.csv.gz",
+        "bytes": 2873,
+        "sha256": "c9c8140f98c4c2bd7d6ab37a33423dc8dc1117865f3d1f698ae26b547edc51f4",
+        "columns": [
+          "event_id",
+          "frame_index",
+          "is_anchor_zero",
+          "dominant_substrate_type",
+          "size",
+          "A",
+          "state",
+          "phase"
+        ],
+        "rows": 203,
+        "scope": "five fixed event exemplars only"
+      },
+      {
+        "path": "data/state_catalog.csv",
+        "bytes": 2060,
+        "sha256": "80bf8f1d39cb1b2cc50b2a0bc212e351fa007d9f839d44644d65fb1fc204e363",
+        "columns": [
+          "state",
+          "size",
+          "frag",
+          "solidity",
+          "elong",
+          "branchy",
+          "loops",
+          "size_norm",
+          "frag_norm",
+          "solidity_norm",
+          "elong_norm",
+          "branchy_norm",
+          "loops_norm",
+          "A",
+          "Rmax",
+          "severity",
+          "A_norm",
+          "severity_norm",
+          "state_index",
+          "support_n",
+          "support_fraction",
+          "state_tag",
+          "morphological_family"
+        ],
+        "rows": 6,
+        "scope": "small aggregate summary"
+      },
+      {
+        "path": "data/state_pipeline_summary.json",
+        "bytes": 428,
+        "sha256": "898b600b23d19c7f7c0873c8879ff2e8c1fa5ab56b4f4657ba8817dca7e7dbb8",
+        "scope": "small aggregate summary or normalization bounds"
+      }
+    ],
+    "no_full_event_file_renamed_as_sample": true,
+    "private_backups_verified_before_removal": true
+  }
+}

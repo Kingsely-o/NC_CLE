@@ -1,0 +1,150 @@
+{
+ "conventions": {
+  "steps": "strictly adjacent frames, 6x6 including S0, source-frame phase collapse",
+  "common_rows": [
+   "S0",
+   "S1",
+   "S3",
+   "S4"
+  ],
+  "row_rule": "rows with no transitions in a resample are skipped by row_average_tv",
+  "bootstrap": "day-blocked joint resample, 500 draws, same day draw applied to both classes",
+  "permutation": "event-level class-label permutation preserving each class's event count, 1000 draws, one-sided upper tail, smallest attainable p = 1/1001; does NOT hold the index floor fixed (see delta_excess)",
+  "stratification": "pooled-pair quartiles of peak congested extent",
+  "delta_excess": "difference of I_common_minus_null values from dynamics_contrasts.json, each class's floor estimated at its true transition count"
+ },
+ "pairs": {
+  "corridor_vs_gridded": {
+   "I_common_open": 0.1613,
+   "I_common_closed": 0.0766,
+   "delta_obs": 0.0847,
+   "ci95_day_bootstrap": [
+    0.0568,
+    0.1275
+   ],
+   "share_draws_at_or_below_zero": 0.0,
+   "p_permutation_onesided": 0.000999000999000999,
+   "p_permutation_size_stratified": 0.000999000999000999,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "corridor": 631,
+    "gridded": 2226
+   },
+   "n_transitions": {
+    "corridor": 18686,
+    "gridded": 159595
+   },
+   "delta_excess": 0.0618
+  },
+  "corridor_vs_organic": {
+   "I_common_open": 0.1613,
+   "I_common_closed": 0.0729,
+   "delta_obs": 0.0885,
+   "ci95_day_bootstrap": [
+    0.0587,
+    0.1351
+   ],
+   "share_draws_at_or_below_zero": 0.0,
+   "p_permutation_onesided": 0.000999000999000999,
+   "p_permutation_size_stratified": 0.000999000999000999,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "corridor": 631,
+    "organic": 5163
+   },
+   "n_transitions": {
+    "corridor": 18686,
+    "organic": 370374
+   },
+   "delta_excess": 0.0625
+  },
+  "corridor_vs_mixed": {
+   "I_common_open": 0.1613,
+   "I_common_closed": 0.095,
+   "delta_obs": 0.0663,
+   "ci95_day_bootstrap": [
+    0.0199,
+    0.1073
+   ],
+   "share_draws_at_or_below_zero": 0.002,
+   "p_permutation_onesided": 0.000999000999000999,
+   "p_permutation_size_stratified": 0.000999000999000999,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "corridor": 631,
+    "mixed": 541
+   },
+   "n_transitions": {
+    "corridor": 18686,
+    "mixed": 32703
+   },
+   "delta_excess": 0.0533
+  },
+  "radial_vs_gridded": {
+   "I_common_open": 0.1426,
+   "I_common_closed": 0.0766,
+   "delta_obs": 0.066,
+   "ci95_day_bootstrap": [
+    0.0402,
+    0.0955
+   ],
+   "share_draws_at_or_below_zero": 0.0,
+   "p_permutation_onesided": 0.000999000999000999,
+   "p_permutation_size_stratified": 0.000999000999000999,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "radial": 380,
+    "gridded": 2226
+   },
+   "n_transitions": {
+    "radial": 17154,
+    "gridded": 159595
+   },
+   "delta_excess": 0.0519
+  },
+  "radial_vs_organic": {
+   "I_common_open": 0.1426,
+   "I_common_closed": 0.0729,
+   "delta_obs": 0.0698,
+   "ci95_day_bootstrap": [
+    0.0476,
+    0.098
+   ],
+   "share_draws_at_or_below_zero": 0.0,
+   "p_permutation_onesided": 0.000999000999000999,
+   "p_permutation_size_stratified": 0.000999000999000999,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "radial": 380,
+    "organic": 5163
+   },
+   "n_transitions": {
+    "radial": 17154,
+    "organic": 370374
+   },
+   "delta_excess": 0.0526
+  },
+  "radial_vs_mixed": {
+   "I_common_open": 0.1426,
+   "I_common_closed": 0.095,
+   "delta_obs": 0.0476,
+   "ci95_day_bootstrap": [
+    0.0109,
+    0.0741
+   ],
+   "share_draws_at_or_below_zero": 0.0,
+   "p_permutation_onesided": 0.005994005994005994,
+   "p_permutation_size_stratified": 0.007992007992007992,
+   "n_permutation_draws": 1000,
+   "n_events": {
+    "radial": 380,
+    "mixed": 541
+   },
+   "n_transitions": {
+    "radial": 17154,
+    "mixed": 32703
+   },
+   "delta_excess": 0.0434
+  }
+ }
+}

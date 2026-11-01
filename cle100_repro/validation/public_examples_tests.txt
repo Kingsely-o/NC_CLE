@@ -1,0 +1,26 @@
+test_complete_matching_outputs_pass (test_check_reproduction.ReproductionCheckTests) ... ok
+test_default_check_rejects_png_difference (test_check_reproduction.ReproductionCheckTests) ... ok
+test_empty_reference_directory_fails (test_check_reproduction.ReproductionCheckTests) ... ok
+test_explicit_skip_does_not_require_skeleton_reference (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_main_reference_directory_fails (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_named_reference_baseline_fails (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_reference_root_fails_in_numerical_mode (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_sensitivity_comparison_fails_by_default (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_skeleton_reference_directory_fails (test_check_reproduction.ReproductionCheckTests) ... ok
+test_missing_skeleton_result_fails_by_default (test_check_reproduction.ReproductionCheckTests) ... ok
+test_numerical_only_explicitly_reports_omitted_png_comparison (test_check_reproduction.ReproductionCheckTests) ... ok
+test_numerical_only_still_rejects_numeric_difference (test_check_reproduction.ReproductionCheckTests) ... ok
+test_numerical_only_still_requires_sensitivity (test_check_reproduction.ReproductionCheckTests) ... ok
+test_sensitivity_is_excluded_only_with_explicit_flag (test_check_reproduction.ReproductionCheckTests) ... ok
+test_inherited_variant_is_cleared_before_every_stage (test_check_reproduction.RunAllEnvironmentTests) ... ok
+test_demo_explicitly_limits_its_claim (test_public_examples.PublicExamplesTests) ... ok
+test_every_example_event_is_complete_and_has_two_network_tables (test_public_examples.PublicExamplesTests) ... ok
+test_external_data_root_is_used_by_scientific_configuration (test_public_examples.PublicExamplesTests) ... ok
+test_full_runner_refuses_subset_before_scheduling (test_public_examples.PublicExamplesTests) ... ok
+test_only_six_small_example_parquets_remain_public (test_public_examples.PublicExamplesTests) ... ok
+test_preflight_rejects_examples_as_complete_data (test_public_examples.PublicExamplesTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 9.373s
+
+OK

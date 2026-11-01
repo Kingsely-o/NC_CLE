@@ -1,0 +1,15 @@
+#!/bin/bash
+# Example PBS array (one job per city). Edit queue, project and environment for
+# your cluster, submit from the package root with: qsub pbs/percity_array.pbs
+# then run `bash aggregate.sh` when all jobs have finished.
+#PBS -J 1-100
+#PBS -l walltime=02:00:00
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -N cle100_percity
+#PBS -j oe
+cd "$PBS_O_WORKDIR"
+# module load / conda activate here
+PY=${PY:-python}
+CITIES_CSV=$("$PY" data_requirements.py --city-list) || exit 2
+CITY=$(sed -n "$((PBS_ARRAY_INDEX+1))p" "$CITIES_CSV" | cut -d, -f1)
+bash percity.sh "$CITY"

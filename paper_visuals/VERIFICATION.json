@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-01",
+  "environment": {
+    "python": "3.10.14",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "Pillow": "12.3.0"
+  },
+  "publication_scope": "Only small aggregates and five fixed exemplars are published; complete event tables remain external.",
+  "public_release_status": "partial",
+  "private_backup": "verified by SHA256 before removal; no private path embedded in published code or metadata",
+  "checks": {
+    "compileall": "pass",
+    "ruff_E9_F821_F822_F823": "pass",
+    "missing_complete_input_rejected": "pass",
+    "reduced_sample_rejected": "pass",
+    "default_verifier_status": "partial; complete event checks required",
+    "verifier_with_external_private_copy": "pass"
+  },
+  "external_complete_signatures": {
+    "included_in_repository": false,
+    "environment_variable": "PAPER_VISUALS_SIGNATURES",
+    "expected_rows": 8947,
+    "sha256": "8e687fd69789b9eb2246ae15206130f58f2c5ec104392d242130fa22efceaba9",
+    "validation_using_external_private_copy": "pass: 8,947 unique events, six tributary excluded; original five class counts and 3dp medians verified",
+    "fig1c_render_using_external_private_copy": "pass"
+  },
+  "fig1_full_map": "Not rerun in this publication-scope change; requires external complete signatures, original graph and free-flow vector.",
+  "fig2_public_exemplars": {
+    "frames": 203,
+    "events": 5,
+    "integrity_checks": "pass"
+  },
+  "fig2_reference_assembly": "verified pixel-identical to frozen manuscript by verify_release.py; assembly only",
+  "figS2_gallery": "Full gallery needs external full-corpus frame table and original raw observation days; not regenerated.",
+  "unchanged_function_count": 98,
+  "full_raw_to_cards": "requires external raw inputs; not claimed"
+}

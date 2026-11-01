@@ -1,0 +1,185 @@
+{
+ "n_cities": 62,
+ "k_star_counts": {
+  "3": 12,
+  "4": 14,
+  "5": 12,
+  "6": 7,
+  "7": 8,
+  "8": 9
+ },
+ "diversity": {
+  "cells_by_K": {
+   "3": {
+    "exp": 20,
+    "opp": 3,
+    "unc": 39,
+    "na": 0
+   },
+   "4": {
+    "exp": 20,
+    "opp": 0,
+    "unc": 42,
+    "na": 0
+   },
+   "5": {
+    "exp": 15,
+    "opp": 2,
+    "unc": 45,
+    "na": 0
+   },
+   "6": {
+    "exp": 16,
+    "opp": 1,
+    "unc": 45,
+    "na": 0
+   },
+   "7": {
+    "exp": 14,
+    "opp": 2,
+    "unc": 46,
+    "na": 0
+   },
+   "8": {
+    "exp": 17,
+    "opp": 1,
+    "unc": 44,
+    "na": 0
+   }
+  },
+  "point_side_by_K": {
+   "3": {
+    "n_supported": 62,
+    "n_expected_side": 47
+   },
+   "4": {
+    "n_supported": 62,
+    "n_expected_side": 50
+   },
+   "5": {
+    "n_supported": 62,
+    "n_expected_side": 43
+   },
+   "6": {
+    "n_supported": 62,
+    "n_expected_side": 43
+   },
+   "7": {
+    "n_supported": 62,
+    "n_expected_side": 45
+   },
+   "8": {
+    "n_supported": 62,
+    "n_expected_side": 47
+   }
+  },
+  "selected_K": {
+   "exp": 15,
+   "opp": 2,
+   "unc": 45,
+   "na": 0
+  },
+  "cities_exp_all_K": [
+   "Jakarta",
+   "Cairo",
+   "Tokyo",
+   "Tianjin",
+   "Hamburg",
+   "Melbourne",
+   "Hanoi",
+   "Delhi",
+   "Moscow"
+  ],
+  "n_cities_side_all_K": 31,
+  "n_cities_any_opp": 7,
+  "n_cities_any_exp": 30,
+  "cells_total": {
+   "exp": 102,
+   "opp": 9,
+   "unc": 261,
+   "na": 0
+  }
+ },
+ "phase": {
+  "cells_by_K": {
+   "3": {
+    "exp": 1,
+    "opp": 2,
+    "unc": 59,
+    "na": 0
+   },
+   "4": {
+    "exp": 1,
+    "opp": 2,
+    "unc": 58,
+    "na": 1
+   },
+   "5": {
+    "exp": 4,
+    "opp": 2,
+    "unc": 55,
+    "na": 1
+   },
+   "6": {
+    "exp": 2,
+    "opp": 3,
+    "unc": 56,
+    "na": 1
+   },
+   "7": {
+    "exp": 0,
+    "opp": 4,
+    "unc": 57,
+    "na": 1
+   },
+   "8": {
+    "exp": 2,
+    "opp": 1,
+    "unc": 57,
+    "na": 2
+   }
+  },
+  "point_side_by_K": {
+   "3": {
+    "n_supported": 62,
+    "n_expected_side": 30
+   },
+   "4": {
+    "n_supported": 61,
+    "n_expected_side": 28
+   },
+   "5": {
+    "n_supported": 61,
+    "n_expected_side": 28
+   },
+   "6": {
+    "n_supported": 61,
+    "n_expected_side": 28
+   },
+   "7": {
+    "n_supported": 61,
+    "n_expected_side": 29
+   },
+   "8": {
+    "n_supported": 60,
+    "n_expected_side": 29
+   }
+  },
+  "selected_K": {
+   "exp": 2,
+   "opp": 1,
+   "unc": 58,
+   "na": 1
+  },
+  "cities_exp_all_K": [],
+  "n_cities_side_all_K": 8,
+  "n_cities_any_opp": 6,
+  "n_cities_any_exp": 5,
+  "cells_total": {
+   "exp": 10,
+   "opp": 14,
+   "unc": 342,
+   "na": 6
+  }
+ }
+}

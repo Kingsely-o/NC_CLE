@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "purpose": "Current-manuscript frozen-input plotting entry points, separate from the original ZIP scientific pipeline.",
+  "created_on": "2026-11-01",
+  "data_bytes": 942849,
+  "source_files": [
+    {
+      "published_file": "current_fig6/fig7.py",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/fig7.py",
+      "original_sha256": "e2935529ec5bb9e351f4c2141dd9b9a0454deb4c804557a6a2f1cbb69b8af983",
+      "published_sha256": "b094398b225d2c10637799b69d90734b8a575392599613ff044f7d35a09f22fb"
+    },
+    {
+      "published_file": "current_fig6/config.py",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/config.py",
+      "original_sha256": "02b7456824a3f2464d92bded707e13b7a169165170f0696fce3ba64b05d09c00",
+      "published_sha256": "02b7456824a3f2464d92bded707e13b7a169165170f0696fce3ba64b05d09c00"
+    },
+    {
+      "published_file": "current_fig6/figstyle.py",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/figstyle.py",
+      "original_sha256": "79fedc3bd7f638bcd9fd156a24f81db4ac4c3d3917e6c49b395af558138a3c21",
+      "published_sha256": "fd215a3cac3cd4188d95fefc1d4fbf026a4ac3d12d7c066f9f83e04a575c52f6"
+    },
+    {
+      "published_file": "current_fig6/singapore_ref.py",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/singapore_ref.py",
+      "original_sha256": "16f359eecb8d9ec6d40a9a92a9b02e53e9a08c0b08fa693befd4f5c6babd295d",
+      "published_sha256": "1b47e51fcf42daa462def0a9b928b9584a98d427165e484cd858e8195243f4b5"
+    },
+    {
+      "published_file": "current_fig6/data/cities_summary.csv",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/data/cities_summary.csv",
+      "original_sha256": "08176fe2b674c83cf6994efa1635128b1a3fd9406dda0456df31c58ba55f280f",
+      "published_sha256": "08176fe2b674c83cf6994efa1635128b1a3fd9406dda0456df31c58ba55f280f"
+    },
+    {
+      "published_file": "current_fig6/data/ne_110m_countries.geojson",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/data/ne_110m_countries.geojson",
+      "original_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "published_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+    },
+    {
+      "published_file": "current_fig6/data/singapore_reference.json",
+      "original_source": "manuscript_1028/revision_support/figures_20261030/fig6/data/singapore_reference.json",
+      "original_sha256": "3be5248125098ba30c5577f6613286bd49fa4196743bb0f29e7279211bd8eb81",
+      "published_sha256": "faf43e100f8997b0604a2bbf1d9090d736560a74073aa33845de739fa9af750d"
+    },
+    {
+      "published_file": "current_fig7/fig8.py",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/fig8.py",
+      "original_sha256": "0ba9b65f4d809fc2b6c596159319deaae4d5ba62cceece485ca87017baa5c4c3",
+      "published_sha256": "e5a3052aecfec8445d9c5496836b2c27a70611826421065e65e3097d26342955"
+    },
+    {
+      "published_file": "current_fig7/config.py",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/config.py",
+      "original_sha256": "097e9bf70b81ebc30c92d7eae0910c09d44d32e866c466a8f4598317f7bc52bc",
+      "published_sha256": "90557ddfeb3eb01621de58b501c9f583bf8db042176661efdd10f534e4a584f8"
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/figstyle.py",
+      "original_sha256": "62e59075716724b42b6a0b431dea8b0bc7156166842edd1aedae59b01a4513b2",
+      "published_sha256": "2c5ec369827f33a14feefd15a6880f2f048ec76a77657ffc1e2c297bfc47006d"
+    },
+    {
+      "published_file": "current_fig7/singapore_ref.py",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/singapore_ref.py",
+      "original_sha256": "06063a632a5fab5944f9e6966826d3d64b7379f741f00ad1d5a324a96ad20f3c",
+      "published_sha256": "06063a632a5fab5944f9e6966826d3d64b7379f741f00ad1d5a324a96ad20f3c"
+    },
+    {
+      "published_file": "current_fig7/data/cities_summary.csv",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/data/cities_summary.csv",
+      "original_sha256": "e09c74e494af307f252e038e938499c4d6e0aa5c546f818699dd96c81373128b",
+      "published_sha256": "e09c74e494af307f252e038e938499c4d6e0aa5c546f818699dd96c81373128b"
+    },
+    {
+      "published_file": "current_fig7/data/fig8b_by_K.csv",
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/data/fig8b_by_K.csv",
+      "original_sha256": "5b7286ab750e24bf931cdeedd5afbdcad772227c828a5a783bdca4168ee2baec",
+      "published_sha256": "5b7286ab750e24bf931cdeedd5afbdcad772227c828a5a783bdca4168ee2baec"
+    }
+  ],
+  "adaptations": [
+    "Separate relative-import Python packages; remove caller-CWD sys.path insertion.",
+    "Canonical current-manuscript Fig6/Fig7 output names; wrapper runs isolated subprocesses from its own directory.",
+    "Six Singapore provenance path strings made relative; all numbers and upstream source hashes unchanged.",
+    "Original scientific computations and panel drawing functions preserved; main() output filenames/print text adapted.",
+    "No changes to original ZIP scientific pipeline or its reference artwork.",
+    "Complete Fig7 event table withheld from GitHub; explicit external-input loader rejects absent or reduced inputs; verifier reports partial/required when absent."
+  ],
+  "singapore_metadata_path_keys_sanitized": [
+    "sources.events.path",
+    "sources.models.path",
+    "sources.phase_pair.path",
+    "sources.phase_class.path",
+    "sources.k_selection.path",
+    "sources.model_builder.path"
+  ],
+  "frozen_source_identity": [
+    {
+      "figure": 6,
+      "source_reference": "manuscript_1028/revision_support/figures_20261030/fig6/output/fig7.pdf",
+      "manuscript_frozen_vector": "manuscript_1028/revision_support/figure_originals/fig6_city_coverage.pdf",
+      "source_and_frozen_sha256": "dc570ac5c58c17f1c6bacb85457c93d37c6f39a17c64cd82cb10b5be41602e57"
+    },
+    {
+      "figure": 7,
+      "source_reference": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/reference/fig8.pdf",
+      "manuscript_frozen_vector": "manuscript_1028/revision_support/figure_originals/fig7_city_comparisons.pdf",
+      "source_and_frozen_sha256": "599f6a25c1d4d0af925a7b30c84bd7adb20e37d9966e51c07743202ed2a5f903"
+    }
+  ],
+  "original_functions": [
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "ax_mm",
+      "original_ast_sha256": "c7a7df51c299a065793f6171b575581c44dd0b8a540b9647e4963dfac1176d5b",
+      "published_ast_sha256": "c7a7df51c299a065793f6171b575581c44dd0b8a540b9647e4963dfac1176d5b",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "map_xy",
+      "original_ast_sha256": "8ccef5cac503e8f62e355b9d4f3a2a985b34341c2a0e074078f2646671ea9477",
+      "published_ast_sha256": "8ccef5cac503e8f62e355b9d4f3a2a985b34341c2a0e074078f2646671ea9477",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "radius_deg",
+      "original_ast_sha256": "e91ab7fe5c686d467ce90f89132be950fc7e26b2ca1803931f35731e9de659d3",
+      "published_ast_sha256": "e91ab7fe5c686d467ce90f89132be950fc7e26b2ca1803931f35731e9de659d3",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "clean",
+      "original_ast_sha256": "c557b99e9d005cdb926a0c0943121111b8bee44985f4f05d9330e2b0cfc5cf1d",
+      "published_ast_sha256": "c557b99e9d005cdb926a0c0943121111b8bee44985f4f05d9330e2b0cfc5cf1d",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "draw_base",
+      "original_ast_sha256": "33e05f63b7c56cfcf503801bbf82fde6a8d82a6b1ac6c8193a95cb95ea574104",
+      "published_ast_sha256": "33e05f63b7c56cfcf503801bbf82fde6a8d82a6b1ac6c8193a95cb95ea574104",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "draw_pies",
+      "original_ast_sha256": "6d0cd24c4077223f340ecc85dc663724eae438668836bf620811bf3263693a8c",
+      "published_ast_sha256": "6d0cd24c4077223f340ecc85dc663724eae438668836bf620811bf3263693a8c",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "sg_star",
+      "original_ast_sha256": "37ab551f55115bc102ac49a908df54c571753560e81379cdd75751d10e0607e7",
+      "published_ast_sha256": "37ab551f55115bc102ac49a908df54c571753560e81379cdd75751d10e0607e7",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "panel_a",
+      "original_ast_sha256": "1e149333eb942d6b51d6133f9068e5b0236cc2e32afc82a2751dd30855d6550f",
+      "published_ast_sha256": "1e149333eb942d6b51d6133f9068e5b0236cc2e32afc82a2751dd30855d6550f",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "check_insets",
+      "original_ast_sha256": "8e1d8592796aecd3617f6a1bbcedfe23115f92f601c96939e55960eedb3bef36",
+      "published_ast_sha256": "8e1d8592796aecd3617f6a1bbcedfe23115f92f601c96939e55960eedb3bef36",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "legend_strip",
+      "original_ast_sha256": "6d84d48673941768b39ca92fc062eb597679aef7d13d5a2e7aebca6b8f342a7b",
+      "published_ast_sha256": "6d84d48673941768b39ca92fc062eb597679aef7d13d5a2e7aebca6b8f342a7b",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "rank_axis",
+      "original_ast_sha256": "bbee5b92e6a7177d80dd76fdbf97c9efb41749268ac39eacb25b8bb910587bae",
+      "published_ast_sha256": "bbee5b92e6a7177d80dd76fdbf97c9efb41749268ac39eacb25b8bb910587bae",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "panel_b",
+      "original_ast_sha256": "a53875631cf88f897d9b7febf5eba69e0f0695002ff36f482fd2b7be562f995b",
+      "published_ast_sha256": "a53875631cf88f897d9b7febf5eba69e0f0695002ff36f482fd2b7be562f995b",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "strips",
+      "original_ast_sha256": "bf122d27852516672e72255ed204331accf52accc8da3b890aaab69b65281a32",
+      "published_ast_sha256": "bf122d27852516672e72255ed204331accf52accc8da3b890aaab69b65281a32",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "panel_c",
+      "original_ast_sha256": "0288f2ea3d65f395acd07ad0c0ec214357547d23f77e36c2a13b8057827d9527",
+      "published_ast_sha256": "0288f2ea3d65f395acd07ad0c0ec214357547d23f77e36c2a13b8057827d9527",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/fig7.py",
+      "name": "main",
+      "original_ast_sha256": "3a7b8145461151946ea2ec9f8c10ee80d4db8ec121f8284f3cbf703d4e298e66",
+      "published_ast_sha256": "d8eb9f1376855ba09ba0e2b23dcc54493ae4c283754c0b2d9deae72323b626a0",
+      "preserved": false
+    },
+    {
+      "published_file": "current_fig6/figstyle.py",
+      "name": "panel_label",
+      "original_ast_sha256": "a1d9e14e87eada75323368f4736ceb06104d010e59836f66a26328d36ce62aa9",
+      "published_ast_sha256": "a1d9e14e87eada75323368f4736ceb06104d010e59836f66a26328d36ce62aa9",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/figstyle.py",
+      "name": "panel_label_fig",
+      "original_ast_sha256": "b34dd2d95af5d9f7390d9b0482bd3325892e17e68c733b1f13cfa769e0c59446",
+      "published_ast_sha256": "b34dd2d95af5d9f7390d9b0482bd3325892e17e68c733b1f13cfa769e0c59446",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig6/figstyle.py",
+      "name": "load_world",
+      "original_ast_sha256": "6537286e290aaad9ad3599e6e699ac28853efc26c2bcfc52dd26c25663b4c55b",
+      "published_ast_sha256": "6537286e290aaad9ad3599e6e699ac28853efc26c2bcfc52dd26c25663b4c55b",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/fig8.py",
+      "name": "cell_colour",
+      "original_ast_sha256": "5174100da5b4702bf4921b1c03c6fd973977a564bb87698b4a6c6c651e32e65c",
+      "published_ast_sha256": "5174100da5b4702bf4921b1c03c6fd973977a564bb87698b4a6c6c651e32e65c",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/fig8.py",
+      "name": "panel_b",
+      "original_ast_sha256": "d3b0b546b06c5acb6d0219a665ecd75f0805786e530916e3f8377b806d935558",
+      "published_ast_sha256": "d3b0b546b06c5acb6d0219a665ecd75f0805786e530916e3f8377b806d935558",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/fig8.py",
+      "name": "panel_a",
+      "original_ast_sha256": "8f44a80ed9abfb922b6b6fa43a142f211db1278246b227c96366d689faf3c3b5",
+      "published_ast_sha256": "8f44a80ed9abfb922b6b6fa43a142f211db1278246b227c96366d689faf3c3b5",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/fig8.py",
+      "name": "main",
+      "original_ast_sha256": "4034134bccc040d941dbc467032ee4baa1644e0a8e9005ca7dc61b63f307873f",
+      "published_ast_sha256": "36fe7cb081a6047948755fc4c2e04d566e6a29c3766de2e129aa2963cbc1e0c1",
+      "preserved": false
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "name": "panel_label",
+      "original_ast_sha256": "a1d9e14e87eada75323368f4736ceb06104d010e59836f66a26328d36ce62aa9",
+      "published_ast_sha256": "a1d9e14e87eada75323368f4736ceb06104d010e59836f66a26328d36ce62aa9",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "name": "panel_label_fig",
+      "original_ast_sha256": "a36aeebe29399d61a7ffe708adb98591876ea99111cdb42c5e00b2edde41f590",
+      "published_ast_sha256": "a36aeebe29399d61a7ffe708adb98591876ea99111cdb42c5e00b2edde41f590",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "name": "load_metrics",
+      "original_ast_sha256": "6d29c9a252cb40b67a99354d02a6b7567aff83ca324c5ab75a2d577adbdb06ab",
+      "published_ast_sha256": "6d29c9a252cb40b67a99354d02a6b7567aff83ca324c5ab75a2d577adbdb06ab",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "name": "load_event_iasym",
+      "original_ast_sha256": "fe3f57aecdabfd519b1ce01b913f51e7ab7e242d8adf2645c7ce8eaba4457619",
+      "published_ast_sha256": "645c1763ccd6d951757145bae44169462b69b9cfad048e02f3e6597c0f6c6d3e",
+      "preserved": false
+    },
+    {
+      "published_file": "current_fig7/figstyle.py",
+      "name": "load_world",
+      "original_ast_sha256": "6537286e290aaad9ad3599e6e699ac28853efc26c2bcfc52dd26c25663b4c55b",
+      "published_ast_sha256": "6537286e290aaad9ad3599e6e699ac28853efc26c2bcfc52dd26c25663b4c55b",
+      "preserved": true
+    },
+    {
+      "published_file": "current_fig7/singapore_ref.py",
+      "name": "ame_ci_scaled",
+      "original_ast_sha256": "83d4c290011492a7058fec5be0243ec637bf189826020b4903ab8ef40bd6a865",
+      "published_ast_sha256": "83d4c290011492a7058fec5be0243ec637bf189826020b4903ab8ef40bd6a865",
+      "preserved": true
+    }
+  ],
+  "release_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 373,
+      "sha256": "50b796fb18ca4576093c276d96f280e9905b44527468b247867137006f16c5a4"
+    },
+    {
+      "path": "CURRENT_ARTWORK_README.md",
+      "bytes": 6593,
+      "sha256": "f30319c50a1c63e57324be75acf3eb74cfb31e7ff0070d8f95c6d69beb446b4a"
+    },
+    {
+      "path": "current_artwork_requirements.txt",
+      "bytes": 113,
+      "sha256": "12bb55a790d88aa20c80264deed0d10d865154a5746148282f62f6a3462c481d"
+    },
+    {
+      "path": "current_fig6/.gitignore",
+      "bytes": 21,
+      "sha256": "7e2f65c80bddb76631f05a448b09378247e7f14af4ade18127925c07a6538dbf"
+    },
+    {
+      "path": "current_fig6/__init__.py",
+      "bytes": 74,
+      "sha256": "7a8941ef46111f5ce065633b06bb0596c1d429e927f02bd5415f34c4690fdb92"
+    },
+    {
+      "path": "current_fig6/config.py",
+      "bytes": 747,
+      "sha256": "02b7456824a3f2464d92bded707e13b7a169165170f0696fce3ba64b05d09c00"
+    },
+    {
+      "path": "current_fig6/data/cities_summary.csv",
+      "bytes": 30864,
+      "sha256": "08176fe2b674c83cf6994efa1635128b1a3fd9406dda0456df31c58ba55f280f"
+    },
+    {
+      "path": "current_fig6/data/ne_110m_countries.geojson",
+      "bytes": 838726,
+      "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+    },
+    {
+      "path": "current_fig6/data/singapore_reference.json",
+      "bytes": 5859,
+      "sha256": "faf43e100f8997b0604a2bbf1d9090d736560a74073aa33845de739fa9af750d"
+    },
+    {
+      "path": "current_fig6/fig7.py",
+      "bytes": 14127,
+      "sha256": "b094398b225d2c10637799b69d90734b8a575392599613ff044f7d35a09f22fb"
+    },
+    {
+      "path": "current_fig6/figstyle.py",
+      "bytes": 2430,
+      "sha256": "fd215a3cac3cd4188d95fefc1d4fbf026a4ac3d12d7c066f9f83e04a575c52f6"
+    },
+    {
+      "path": "current_fig6/singapore_ref.py",
+      "bytes": 187,
+      "sha256": "1b47e51fcf42daa462def0a9b928b9584a98d427165e484cd858e8195243f4b5"
+    },
+    {
+      "path": "current_fig7/.gitignore",
+      "bytes": 21,
+      "sha256": "7e2f65c80bddb76631f05a448b09378247e7f14af4ade18127925c07a6538dbf"
+    },
+    {
+      "path": "current_fig7/__init__.py",
+      "bytes": 74,
+      "sha256": "ffe483098bc029aa13a5bf895cecf8069be78b5f05dc6642a49d8219258c0f24"
+    },
+    {
+      "path": "current_fig7/config.py",
+      "bytes": 830,
+      "sha256": "90557ddfeb3eb01621de58b501c9f583bf8db042176661efdd10f534e4a584f8"
+    },
+    {
+      "path": "current_fig7/data/cities_summary.csv",
+      "bytes": 15961,
+      "sha256": "e09c74e494af307f252e038e938499c4d6e0aa5c546f818699dd96c81373128b"
+    },
+    {
+      "path": "current_fig7/data/fig8b_by_K.csv",
+      "bytes": 51439,
+      "sha256": "5b7286ab750e24bf931cdeedd5afbdcad772227c828a5a783bdca4168ee2baec"
+    },
+    {
+      "path": "current_fig7/fig8.py",
+      "bytes": 7565,
+      "sha256": "e5a3052aecfec8445d9c5496836b2c27a70611826421065e65e3097d26342955"
+    },
+    {
+      "path": "current_fig7/figstyle.py",
+      "bytes": 3838,
+      "sha256": "2c5ec369827f33a14feefd15a6880f2f048ec76a77657ffc1e2c297bfc47006d"
+    },
+    {
+      "path": "current_fig7/singapore_ref.py",
+      "bytes": 3080,
+      "sha256": "06063a632a5fab5944f9e6966826d3d64b7379f741f00ad1d5a324a96ad20f3c"
+    },
+    {
+      "path": "render_current_artwork.py",
+      "bytes": 847,
+      "sha256": "718e49522a3fcfce36c4e32b24184b6cf513c8aba0e8715e9bc6f11d646dc485"
+    },
+    {
+      "path": "verify_current_artwork.py",
+      "bytes": 6330,
+      "sha256": "431ce45a04d337cabac691a04b1ae81bc3276fba3a3426fd4cedd9e32e33ff57"
+    }
+  ],
+  "external_event_inputs": [
+    {
+      "original_source": "manuscript_1028/revision_support/figure_update_v2_20261030/fig7_plot_bundle/data/fig8a_events.csv",
+      "original_sha256": "249fdd5908812db46bd91380f518cda2b525c0a83ea0a704ddb452d1846252ae",
+      "environment_variable": "PAPER_FIG7_EVENTS",
+      "included_in_repository": false,
+      "expected_rows": 76894,
+      "expected_columns": [
+        "alpha",
+        "I",
+        "base"
+      ],
+      "private_backup_verified_before_removal": true,
+      "expected_filename": "fig8a_events.csv",
+      "frozen_input_sha256": "249fdd5908812db46bd91380f518cda2b525c0a83ea0a704ddb452d1846252ae"
+    }
+  ],
+  "publication_scope": "Small aggregate inputs only; complete event records are external and not renamed as samples.",
+  "data_scope_audit": {
+    "complete_event_records_in_working_tree": false,
+    "retained_public_inputs": [
+      {
+        "path": "current_fig6/data/cities_summary.csv",
+        "bytes": 30864,
+        "sha256": "08176fe2b674c83cf6994efa1635128b1a3fd9406dda0456df31c58ba55f280f",
+        "columns": [
+          "city",
+          "city_name",
+          "status",
+          "rank_events",
+          "lat",
+          "lng",
+          "n_events",
+          "n_classified",
+          "n_Corridor",
+          "n_Radial",
+          "n_Tributary",
+          "n_Mixed",
+          "n_Gridded",
+          "n_Organic",
+          "alpha_n",
+          "alpha_med",
+          "alpha_q25",
+          "alpha_q75",
+          "alpha_zero",
+          "alpha_elig",
+          "k_star",
+          "k_fallback",
+          "eligible_cg",
+          "ame_ok",
+          "ame_sd",
+          "ame_sd_lo",
+          "ame_sd_hi",
+          "Q_ok",
+          "Q",
+          "Q_lo",
+          "Q_hi",
+          "delta_ok",
+          "delta",
+          "delta_lo",
+          "delta_hi",
+          "n_rows"
+        ],
+        "rows": 100,
+        "scope": "small aggregate summary"
+      },
+      {
+        "path": "current_fig6/data/ne_110m_countries.geojson",
+        "bytes": 838726,
+        "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+        "scope": "public coarse world map"
+      },
+      {
+        "path": "current_fig6/data/singapore_reference.json",
+        "bytes": 5859,
+        "sha256": "faf43e100f8997b0604a2bbf1d9090d736560a74073aa33845de739fa9af750d",
+        "scope": "small aggregate summary or normalization bounds"
+      },
+      {
+        "path": "current_fig7/data/cities_summary.csv",
+        "bytes": 15961,
+        "sha256": "e09c74e494af307f252e038e938499c4d6e0aa5c546f818699dd96c81373128b",
+        "columns": [
+          "city",
+          "city_name",
+          "status",
+          "rank_events",
+          "lat",
+          "lng",
+          "n_events",
+          "n_Corridor",
+          "n_Radial",
+          "n_Tributary",
+          "n_Mixed",
+          "n_Gridded",
+          "n_Organic",
+          "alpha_med",
+          "alpha_q25",
+          "alpha_q75",
+          "alpha_zero",
+          "k_star",
+          "k_fallback",
+          "eligible_cg",
+          "delta"
+        ],
+        "rows": 100,
+        "scope": "small aggregate summary"
+      },
+      {
+        "path": "current_fig7/data/fig8b_by_K.csv",
+        "bytes": 51439,
+        "sha256": "5b7286ab750e24bf931cdeedd5afbdcad772227c828a5a783bdca4168ee2baec",
+        "columns": [
+          "city",
+          "K",
+          "div_ok",
+          "Q",
+          "Q_lo",
+          "Q_hi",
+          "phase_ok",
+          "delta",
+          "delta_lo",
+          "delta_hi"
+        ],
+        "rows": 372,
+        "scope": "small aggregate summary"
+      }
+    ],
+    "no_full_event_file_renamed_as_sample": true,
+    "private_backups_verified_before_removal": true
+  }
+}

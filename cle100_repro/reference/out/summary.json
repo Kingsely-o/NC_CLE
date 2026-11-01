@@ -1,0 +1,56 @@
+{
+ "n_cities": 100,
+ "n_missing": 0,
+ "min_events_in_set": 7,
+ "n_with_states": 97,
+ "class_share_pooled": {
+  "n_Corridor": 0.1593,
+  "n_Radial": 0.0119,
+  "n_Tributary": 0.1566,
+  "n_Mixed": 0.1156,
+  "n_Gridded": 0.3772,
+  "n_Organic": 0.1794
+ },
+ "k_counts": {
+  "3.0": 15,
+  "4.0": 25,
+  "5.0": 16,
+  "6.0": 16,
+  "7.0": 12,
+  "8.0": 13
+ },
+ "n_eligible_cg": 62,
+ "n_alpha_elig": 68,
+ "ame": {
+  "n": 68,
+  "n_negative": 41,
+  "n_ci_excl0_neg": 9,
+  "n_ci_excl0_pos": 3,
+  "pooled_per_sd": {
+   "mean": -0.10790834643383004,
+   "ci": [
+    -0.3307331819018515,
+    0.11491648903419147
+   ],
+   "tau2": 0.3303767666727639,
+   "I2": 0.46667212977036776,
+   "k": 68,
+   "sd_between": 0.5747841044016126
+  }
+ },
+ "diversity": {
+  "n": 62,
+  "n_gt1": 43,
+  "n_ci_excl1_gt": 15,
+  "n_ci_excl1_lt": 2,
+  "median_Q": 1.0513332423401427
+ },
+ "phase": {
+  "n": 61,
+  "n_positive": 31,
+  "n_ci_excl0_pos": 2,
+  "n_ci_excl0_neg": 1,
+  "median_delta": 2.7406552669514972e-05
+ },
+ "events_total": 100737
+}

@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-01",
+  "python": "3.10.14",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.8",
+    "Pillow": "12.3.0"
+  },
+  "freetype": "2.6.1",
+  "font": "Arial.ttf",
+  "reference_pdf_font": "NimbusSans",
+  "run": {
+    "NJOBS": 4,
+    "numeric_library_threads": 1,
+    "sensitivity_included": true,
+    "percity_seconds": 575.89,
+    "aggregate_seconds": 71.46,
+    "combined_seconds": 647.35,
+    "resumed_aggregation": true,
+    "resume_reason": "run_all.sh header was patched while Bash was reading it; all 100 per-city jobs completed before wrapper EOF; unchanged scientific aggregation resumed directly"
+  },
+  "checker": {
+    "strict_exit_code": 1,
+    "strict_difference_entries": 16,
+    "numerical_only_exit_code": 1,
+    "numerical_only_difference_entries": 14,
+    "rtol": 1e-06,
+    "atol": 1e-09
+  },
+  "csv_differences": {
+    "out": {
+      "Q": {
+        "rows_outside_tolerance": 60,
+        "max_absolute_difference": 0.0009688662150337812,
+        "max_relative_difference": 0.0008620755025666651
+      },
+      "Q_lo": {
+        "rows_outside_tolerance": 59,
+        "max_absolute_difference": 0.0006186344439645941,
+        "max_relative_difference": 0.0006599063638904815
+      },
+      "Q_hi": {
+        "rows_outside_tolerance": 58,
+        "max_absolute_difference": 0.0014338707897068037,
+        "max_relative_difference": 0.0010642037418925974
+      }
+    },
+    "out_skel": {
+      "Q": {
+        "rows_outside_tolerance": 62,
+        "max_absolute_difference": 0.004420131588216636,
+        "max_relative_difference": 0.003038284714765922
+      },
+      "Q_lo": {
+        "rows_outside_tolerance": 63,
+        "max_absolute_difference": 0.003447421701243236,
+        "max_relative_difference": 0.002799715581969205
+      },
+      "Q_hi": {
+        "rows_outside_tolerance": 63,
+        "max_absolute_difference": 0.005632257086099379,
+        "max_relative_difference": 0.003276796772537514
+      }
+    }
+  },
+  "png_differences": {
+    "fig7": {
+      "actual_size": [
+        4322,
+        4263
+      ],
+      "reference_size": [
+        4322,
+        4263
+      ],
+      "same_size": true,
+      "differing_pixels": 121461,
+      "fraction_differing": 0.006592296878220882,
+      "max_channel_difference_255": 255
+    },
+    "fig8": {
+      "actual_size": [
+        4402,
+        2156
+      ],
+      "reference_size": [
+        4400,
+        2159
+      ],
+      "same_size": false
+    }
+  },
+  "artifact_counts": {
+    "state_selection_json": 100,
+    "state_parquets": 97,
+    "out/metrics": 100,
+    "out_skel/metrics": 100,
+    "out/event_iasym": 100,
+    "out/tercile_matrix": 68
+  },
+  "all_reference_outputs_present": true,
+  "changed_original_package_files": [
+    "aggregate.sh",
+    "README.md",
+    "check_reproduction.py",
+    "run_all.sh"
+  ],
+  "scientific_scripts_inputs_and_references_unchanged": true,
+  "markdown_difference": "One raw JSON line in ALPHA_IASYM_FIGURE_FACTS.md differs by about 1e-16; corresponding structured JSON passes tolerance.",
+  "NB_interpretation_comparison": {
+    "out": {
+      "Q_compared_cities": 62,
+      "Q_direction_changes": [],
+      "CI_coverage_category_changes": [],
+      "CI_counts_actual": {
+        "uncertain": 45,
+        "greater": 15,
+        "less": 2
+      },
+      "CI_counts_reference": {
+        "uncertain": 45,
+        "greater": 15,
+        "less": 2
+      },
+      "flags_equal": {
+        "n_events": true,
+        "n_classified": true,
+        "n_tributary": true,
+        "n_Corridor": true,
+        "n_Radial": true,
+        "n_Tributary": true,
+        "n_Mixed": true,
+        "n_Gridded": true,
+        "n_Organic": true,
+        "alpha_elig": true,
+        "k_star": true,
+        "k_fallback": true,
+        "eligible_cg": true,
+        "n_rows": true
+      },
+      "medians": [
+        {
+          "file": "summary.json",
+          "set": "all",
+          "actual": 1.051397853420926,
+          "reference": 1.0513332423401427,
+          "rounded_3_equal": true,
+          "rounded_4_equal": false
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "100",
+          "actual": 1.051397853420926,
+          "reference": 1.0513332423401427,
+          "rounded_3_equal": true,
+          "rounded_4_equal": false
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "90",
+          "actual": 1.051397853420926,
+          "reference": 1.0513332423401427,
+          "rounded_3_equal": true,
+          "rounded_4_equal": false
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "80",
+          "actual": 1.050704840202257,
+          "reference": 1.0506962440966154,
+          "rounded_3_equal": true,
+          "rounded_4_equal": true
+        }
+      ]
+    },
+    "out_skel": {
+      "Q_compared_cities": 64,
+      "Q_direction_changes": [],
+      "CI_coverage_category_changes": [],
+      "CI_counts_actual": {
+        "uncertain": 48,
+        "greater": 14,
+        "less": 2
+      },
+      "CI_counts_reference": {
+        "uncertain": 48,
+        "greater": 14,
+        "less": 2
+      },
+      "flags_equal": {
+        "n_events": true,
+        "n_classified": true,
+        "n_tributary": true,
+        "n_Corridor": true,
+        "n_Radial": true,
+        "n_Tributary": true,
+        "n_Mixed": true,
+        "n_Gridded": true,
+        "n_Organic": true,
+        "alpha_elig": true,
+        "k_star": true,
+        "k_fallback": true,
+        "eligible_cg": true,
+        "n_rows": true
+      },
+      "medians": [
+        {
+          "file": "summary.json",
+          "set": "all",
+          "actual": 1.0481039328925008,
+          "reference": 1.0481020670006949,
+          "rounded_3_equal": true,
+          "rounded_4_equal": true
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "100",
+          "actual": 1.0481039328925008,
+          "reference": 1.0481020670006949,
+          "rounded_3_equal": true,
+          "rounded_4_equal": true
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "90",
+          "actual": 1.0481039328925008,
+          "reference": 1.0481020670006949,
+          "rounded_3_equal": true,
+          "rounded_4_equal": true
+        },
+        {
+          "file": "summary_sets.json",
+          "set": "80",
+          "actual": 1.0473588587407447,
+          "reference": 1.0473585087616684,
+          "rounded_3_equal": true,
+          "rounded_4_equal": true
+        }
+      ]
+    }
+  },
+  "markdown_byte_identical": {
+    "ALPHA_IASYM_FIGURE_FACTS.md": false,
+    "EVENT_IASYM.md": true,
+    "FIG7B_FACTS.md": true,
+    "COMPARISON.md": true
+  },
+  "independent_fig8_grid_review": {
+    "sampled_cells": 744,
+    "category_color_mismatches": 0,
+    "method": "Heatmap cell-center sampling using each PNG heatmap boundary; two grids, 62 cities, six K values",
+    "scope": "Category colors only; not pixel equality"
+  },
+  "verification": {
+    "checker_regression_tests": 15,
+    "tests_passed": true,
+    "ruff_critical_and_E702_passed": true,
+    "shell_syntax_passed": true,
+    "generated_pngs_visually_inspected": true
+  },
+  "record_scope": "Historical full-input run made before public data minimization; the public two-city example was not used for these 100-city results.",
+  "scientific_scripts_inputs_and_references_unchanged_scope": "At the time of the recorded full-data run. Subsequent IO routing, input preflight, demo, documentation, and public data minimization do not alter scientific formulas or settings.",
+  "public_distribution": {
+    "complete_event_tables_included": false,
+    "complete_state_tables_included": false,
+    "complete_event_index_tables_included": false,
+    "example_cities": [
+      "Chicago",
+      "Paris"
+    ],
+    "example_events_per_city": 10,
+    "example_frames_per_city": 60,
+    "example_parquet_files": 6,
+    "example_parquet_bytes": 33800,
+    "full_input_manifest_files": 301,
+    "full_input_preflight_with_external_inputs_passed": true,
+    "default_full_entry_refused_missing_inputs_exit_code": 2,
+    "regression_tests": 21,
+    "tests_passed": true,
+    "scope": "The example demonstrates schema and canonical descriptors only; no city state fitting or 100-city reproduction."
+  }
+}

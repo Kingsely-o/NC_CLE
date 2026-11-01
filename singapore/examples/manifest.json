@@ -1,0 +1,90 @@
+{
+  "scope": "ten complete events for a descriptive example; not a statistical or representative sample",
+  "selection": "Two shortest eligible complete events per supported network class, ties by event_id; 8-30 recorded frames and at least four active frames. All recorded frame rows retained.",
+  "n_events": 10,
+  "n_frames": 80,
+  "n_active_frames": 47,
+  "class_counts": {
+    "linear_corridor": 2,
+    "radial": 2,
+    "mixed_chaotic": 2,
+    "organic": 2,
+    "grid_like": 2
+  },
+  "events": [
+    {
+      "event_id": "2026-04-28_00049",
+      "class": "linear_corridor",
+      "n_frames": 8,
+      "n_active_frames": 4
+    },
+    {
+      "event_id": "2026-04-30_00014",
+      "class": "linear_corridor",
+      "n_frames": 8,
+      "n_active_frames": 4
+    },
+    {
+      "event_id": "2026-04-28_00076",
+      "class": "radial",
+      "n_frames": 8,
+      "n_active_frames": 5
+    },
+    {
+      "event_id": "2026-04-29_00102",
+      "class": "radial",
+      "n_frames": 8,
+      "n_active_frames": 5
+    },
+    {
+      "event_id": "2026-04-20_00004",
+      "class": "mixed_chaotic",
+      "n_frames": 8,
+      "n_active_frames": 6
+    },
+    {
+      "event_id": "2026-05-18_00056",
+      "class": "mixed_chaotic",
+      "n_frames": 8,
+      "n_active_frames": 4
+    },
+    {
+      "event_id": "2026-04-24_00001",
+      "class": "organic",
+      "n_frames": 8,
+      "n_active_frames": 5
+    },
+    {
+      "event_id": "2026-04-25_00048",
+      "class": "organic",
+      "n_frames": 8,
+      "n_active_frames": 5
+    },
+    {
+      "event_id": "2026-04-23_00009",
+      "class": "grid_like",
+      "n_frames": 8,
+      "n_active_frames": 4
+    },
+    {
+      "event_id": "2026-05-01_00031",
+      "class": "grid_like",
+      "n_frames": 8,
+      "n_active_frames": 5
+    }
+  ],
+  "files": {
+    "event_substrate_signatures.csv": {
+      "bytes": 6751,
+      "sha256": "304df9cdc74f02707a289fb4980d19ca9fab4360641458f7adbf79f81cf42644"
+    },
+    "frame_state_table.csv.gz": {
+      "bytes": 5344,
+      "sha256": "085f819a05f159a14d0f25572564f1b59880110ee4267159f3123456574fbf14"
+    },
+    "onset_window_signatures.csv": {
+      "bytes": 8280,
+      "sha256": "eec50b6bbc4d5efb3c7744ac4b4a4889e5f87d796cd6bf97f979f0fc9efe965d"
+    }
+  }
+}

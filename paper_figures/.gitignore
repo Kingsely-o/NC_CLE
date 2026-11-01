@@ -1,0 +1,7 @@
+# These small, derived plotting inputs are part of the release.
+!data/
+!data/**
+
+__pycache__/
+*.py[cod]
+.omx/
