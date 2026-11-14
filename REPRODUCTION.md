@@ -1,68 +1,99 @@
-# Validation record: 1 November 2026
+# Validation: 14 November 2026
 
-**Distribution scope:** this repository now contains code and small example datasets only. Full study tables used in the earlier local runs below remain outside Git. A fresh clone can run the example demos and aggregate-only redraws; complete analysis and full event-level comparisons require separately supplied private inputs. This record distinguishes those earlier full-input checks from the distributed examples.
+This release targets the **13 November manuscript**, with Main Figs.1–6,
+Supplementary Figs.S1–S5, and external-city Note 8 / Table 6. Source-file and
+delivery-archive hashes are recorded in
+[`validation/manuscript_sources_20261114.json`](validation/manuscript_sources_20261114.json).
 
-The code was assembled against the current manuscript and the supplied `cle100_repro_20261101.zip`; full derived inputs were used privately for validation. Scientific formulas and original reference values were preserved. **Full strict numerical/pixel reproduction did not pass on the local macOS arm64 environment.** The differences below are retained rather than hidden by wider tolerances or replaced references.
+The complete processed inputs used for local checks remain outside Git.
+The repository contains small examples and aggregate references. A clean clone
+can run both example demos; full analyses require matching external inputs.
+See [data scope](docs/data_scope.md), including the outstanding difference
+between this distribution and the manuscript's data-availability wording.
 
-## Completed checks
+## Current scope
 
-### Example-only distribution checks
+The 100-city default fits the local states, calculates descriptive city
+summaries and event-level phase indices, and renders four-panel Fig.6.
+Old Fig.7, regression / scatter facts and optional cross-K comparisons are
+outside that default. Missing full inputs, city outputs, reference baselines
+or required sensitivity products fail explicitly.
 
-The revised distribution passed 63 targeted tests: 31 Singapore, 21 external-city,
-7 Main-figure external-input tests and 4 release-scope tests. Both example demos
-ran successfully (Singapore: 10 events / 80 frames; Chicago and Paris: 10 events /
-60 frames each). Missing full inputs and reduced examples are rejected by the
-full runner and formal full-data figure routes. Aggregate-only Fig.4 and Fig.6
-remain usable with bundled summaries. The full-data-only figure verifiers report
-an explicit partial scope when their external inputs are unavailable.
+Singapore's current route retains descriptive class / size / timing / occupancy
+summaries, Table 2, bootstrap intervals, phase-label baselines and the adjacent
+transition calculations. Event matching and dedicated significance tests are
+excluded. Fig.S3 retains its frozen model-order curves without P-value labels.
+Fig.3b remains the model-based expected sampling steps to first reach S0.
 
-These checks establish example execution and input boundaries, not a new run of
-the full statistical study. The full-data validation below predates the scope
-change and retains its original numerical limitations.
+## Evidence
 
-### Earlier local checks with private full inputs
+Current numerical and image results are recorded in the dated machine-readable
+validation files below and in [Singapore's revision record](singapore/REVISION_20261114.md).
+The external-city [module notes](cle100_repro/VALIDATION.md) distinguish the
+new reference projection from the original supplied references.
 
-- Singapore downstream analysis completed from all 8,947 events / 619,197 frames. All current Table 2 columns agree with the manuscript, including support rows, strictly adjacent transitions, day-blocked intervals and common-row permutation adjustment.
-- Independently recomputed pooled I_asym = 0.0683971545 and empirical time-reversal distance = 0.0294037006; these give the paper's 0.068 and 0.029.
-- All 23 Singapore unit tests, 15 external-city acceptance/entry-point tests and 9 frozen-route identity/failure checks passed. Independent Python reviews found no remaining critical/high implementation issues.
-- Main Figs.3–5 passed source/numeric/routing checks. Fig.4 retains all supplied curves without imposing monotonicity. Fig.5 uses the frozen manuscript arrow geometry by default, with a separate `--recompute-routes` candidate output: later local routing source differs from the frozen geometry at a few arrows, while all 20 cell statistics/pathways agree.
-- Fig.1 was regenerated using the external matching local road graph and its native PNG matched exactly. Fig.2 montage assembly from frozen rendered cards matched exactly. Raw-speed-to-card reconstruction was not rerun or claimed. SI figures supported by the derived tables were generated; Fig.S2 remains a source/input-check delivery requiring external geometry/observations.
-- The complete 100-city baseline and skeleton-network calculations ran, followed by aggregation and sensitivity analyses. All required outputs are present. City stages and aggregation were executed in two segments; combined measured runtime was about 10 min 47 s with four city jobs and one numerical-library thread per process.
+- [Fresh 100-city results](validation/cle100_20261114.json): all 301 input hashes
+  checked, all 100 city stages finished, all eight current numerical artifacts
+  agree at the retained tolerances, including all six distributions and the
+  98,011-event / 97-city total. Main and skeleton descriptions were both checked.
+- [Singapore strict acceptance](singapore/validation/current_reproduction_20261114.json):
+  seven input hashes and all six current outputs passed. Main Figs.3–5 passed
+  the numerical / source / routing verifier.
+- [Bootstrap preservation and source discrepancies](singapore/validation/phase_bootstrap_20261114.json):
+  all six contrast intervals retain the historical bootstrap stream and agree
+  at four decimal places. Table 2 retains its original random stream too.
 
-## Differences that remain
+All **87 targeted tests passed**: 34 external-city, 38 Singapore, seven
+Singapore figure-input and eight data-scope/current-entrypoint tests. Both
+example demos ran successfully. Compilation, shell syntax and staged-diff
+checks passed; the tracked-data audit checked 32 tables with zero violations.
+An independent Python review found no remaining blocking issues.
 
-| Area | Actual result | Interpretation / retained limit |
-|---|---|---|
-| Singapore numerical references | 7/9 downstream artifacts pass strict comparison. Eight finite fields differ in the categorical negative-binomial fit (e.g. radial p 0.0144643120 → 0.0144907326). | Old and new NB fits both report non-convergence at the zero-dispersion boundary. No global tolerance was relaxed. |
-| Singapore 0.3-km occupancy correlation | Historical and regenerated Spearman rho/p are both NaN because three event window denominators are missing. | The new strict checker rejects undefined statistics. This is disclosed rather than silently accepted as matching finite results. |
-| External-city diversity fits | Small NB Q/CI differences: maximum Q difference about 0.000969 for the main network and 0.004420 for the skeleton variant. | Strict numerical-only validation also fails. Direction and CI-coverage classifications are recorded in the detailed report. |
-| External-city figures | Local Arial fallback differs from reference NimbusSans; one PNG also has different dimensions. | Pixel-identical reproduction is not certified. Numerical agreement and raster agreement are separate checks. |
-| Current-artwork redraws | Current Fig.6 matches its native source PNG exactly; Fig.7 retains the supplied data/layout but has a small font-dependent raster-boundary difference. | `paper_external_figures/` is a frozen-data redraw, separate from the ZIP's scientific recomputation. |
+The fresh 100-city run used Python 3.10.19 and every version pinned in
+`cle100_repro/requirements.txt`. The strict combined check exited 1 solely
+because Fig.6 differed at 135,796 pixels from the ZIP PNG; the explicit
+numerical-only check exited 0. The local figure uses Arial; the supplied
+reference documents Nimbus Sans. Its layout passed visual inspection, but
+pixel-identical reproduction is not certified. The generated image also
+differs from the manuscript PNG at 299,070 pixels.
 
-The external-city event-level I_asym outputs, SI sensitivity comparison text and K-comparison counts match their references. See the detailed report for the full finite-value and image comparisons, including the tiny machine-precision text difference in the alpha-summary facts.
+The ZIP Fig.6 reference and the November 13 manuscript PNG have identical
+dimensions (4,322 × 3,687) but differ at 172,003 pixels. Neither is silently
+substituted for the other. The strict checker compares a new render with the
+ZIP reference; `--numerical-only` explicitly omits pixel certification.
 
-## Evidence and commands
+Two source details require author review: the smallest peak-size quartile
+contains 24 corridor events (below the historical 25-event reporting gate),
+and the third occupancy-quartile difference rounds to 19.0 percentage points
+directly from its raw value but to 19.1 after the historical intermediate
+rounding. The code preserves the values and support counts; the manuscript
+was not edited by this release.
 
-- [Singapore machine-readable comparison](validation/singapore_20261101.json)
-- [External-city machine-readable comparison](cle100_repro/validation/local_macos_arm64_20261101.json)
-- [External-city validation notes](cle100_repro/VALIDATION.md)
-- [Current-artwork provenance and boundaries](paper_external_figures/CURRENT_ARTWORK_README.md)
-- [Main Figs.3–5 validation design](paper_figures/README.md)
-- [Fig.1/2/S2 source and raw-input requirements](paper_visuals/README.md)
-
-After configuring the external full input/reference locations and running the analysis, strict checks are:
+## Commands
 
 ```bash
-python -m singapore.check_reproduction
-python cle100_repro/check_reproduction.py
-```
+python -m unittest discover -s cle100_repro/tests -v
+python -m unittest discover -s singapore/tests -v
+python -m unittest paper_figures.test_external_singapore_input \
+  scripts.test_data_scope scripts.test_manuscript_entrypoints -v
+python scripts/check_data_scope.py
 
-These checks intentionally return a nonzero status for the recorded differences. `python cle100_repro/check_reproduction.py --numerical-only` omits PNG comparison but still rejects the NB drift; it does not constitute a full numerical pass. Main-artwork/source checks are run separately:
-
-```bash
+python -m singapore.check_reproduction --data-root /path/to/singapore-data \
+  --event-reference /path/to/event_dynamics_table.csv
 python paper_figures/verify_outputs.py
-python paper_visuals/verify_release.py
-python paper_external_figures/verify_current_artwork.py
+python cle100_repro/check_reproduction.py --numerical-only
 ```
 
-The release does not certify a fresh clustering fit, original-observation event reconstruction, shared cross-city states or held-out-city validation.
+The numerical-only command still requires all current main and skeleton-network
+references and outputs; it does not certify skipped image checks.
+
+## Historical evidence
+
+The [1 November record](docs/validation_20261101.md) retains its old numerical
+limitations, including legacy negative-binomial fits and undefined
+correlations. Those obsolete model outputs are not current acceptance targets.
+The former external artwork and its provenance are preserved under
+[`paper_external_figures/legacy_20261101/`](paper_external_figures/legacy_20261101/).
+
+These checks do not certify raw-observation event reconstruction, a new
+Singapore clustering fit, shared cross-city states or held-out-city prediction.

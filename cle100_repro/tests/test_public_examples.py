@@ -63,7 +63,12 @@ class PublicExamplesTests(unittest.TestCase):
                 self.assertEqual(set(zip(table.day, table.cles_id)), keys)
 
     def test_only_six_small_example_parquets_remain_public(self):
-        paths = list(ROOT.rglob("*.parquet"))
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "--cached", "--others",
+             "--exclude-standard", "--", "*.parquet"],
+            capture_output=True, text=True, check=True, timeout=30,
+        )
+        paths = [ROOT / name for name in result.stdout.splitlines()]
         self.assertEqual(len(paths), 6)
         self.assertTrue(all(p.is_relative_to(ROOT / "examples") for p in paths))
 

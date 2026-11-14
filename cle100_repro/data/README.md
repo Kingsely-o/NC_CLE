@@ -25,7 +25,7 @@ scripts check the supplied files against those hashes before running the scienti
 The two-city examples are deliberately insufficient and cannot pass this full-data check.
 The scientific parameters, seeds, and support thresholds remain those in `config.py`.
 
-State tables are generated under `<CLE100_DATA_ROOT>/states/`. Aggregated results and
+State tables are generated under the module's `work/states/`; frozen external inputs are not modified. Aggregated results and
 event-index intermediates are generated under the module's `out/` and `out_skel/` directories.
 Full input, state, and event-index tables are local analysis material, not public-release data.
 The basemap is always read from this bundled `data/` directory, independent of the external

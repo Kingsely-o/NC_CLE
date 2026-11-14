@@ -2,7 +2,8 @@
 Figures: number of differing pixels. Tables and JSON: every numeric value,
 relative tolerance 1e-6 (absolute 1e-9). Prints a summary and exits 1 on any
 difference. Usage: python check_reproduction.py [--numerical-only]
-[--skip-sensitivity]. Sensitivity outputs are required unless explicitly skipped.
+[--skip-sensitivity] [--with-k-sensitivity]. Sensitivity outputs are required unless
+explicitly skipped. Optional K outputs are compared only when requested.
 """
 import argparse
 import json
@@ -19,10 +20,8 @@ REF = ROOT / "reference"
 bad = []
 REFERENCE_FILES = {
     "out": (
-        "ALPHA_IASYM_FIGURE_FACTS.md", "COMPARISON.md", "EVENT_IASYM.md",
-        "FIG7B_FACTS.md", "alpha_iasym_figure_facts.json", "cities_summary.csv",
-        "event_iasym_cities.csv", "event_iasym_deciles.csv", "event_iasym_summary.json",
-        "fig7b_facts.json", "summary.json", "summary_sets.json",
+        "COMPARISON.md", "cities_summary.csv", "fig6d_class_summary.csv",
+        "summary.json", "summary_sets.json",
     ),
     "out_skel": ("cities_summary.csv", "summary.json", "summary_sets.json"),
 }
@@ -72,6 +71,8 @@ def main(argv=None):
                         help="compare tables, JSON and text only; do not certify PNG equality")
     parser.add_argument("--skip-sensitivity", action="store_true",
                         help="exclude out_skel and COMPARISON.md from this check")
+    parser.add_argument("--with-k-sensitivity", action="store_true",
+                        help="also validate the optional K comparison outputs")
     args = parser.parse_args(argv)
     bad.clear()
     if not REF.is_dir():
@@ -88,7 +89,7 @@ def main(argv=None):
             if not (REF / sub / name).is_file():
                 bad.append(f"reference/{sub}/{name}: missing baseline")
     if not args.numerical_only:
-        for name in ("fig7.png", "fig8.png"):
+        for name in ("fig6.png",):
             if not (REF / "figs" / name).is_file():
                 bad.append(f"reference/figs/{name}: missing baseline")
     if bad:
@@ -97,8 +98,12 @@ def main(argv=None):
     if args.numerical_only:
         print("PNG comparison not performed (--numerical-only)")
     else:
-        for f in ("fig7", "fig8"):
-            a, b = imread(ROOT / "figs" / f"{f}.png"), imread(REF / "figs" / f"{f}.png")
+        for f in ("fig6",):
+            output_png = ROOT / "figs" / f"{f}.png"
+            if not output_png.is_file():
+                bad.append(f"figs/{f}.png: missing")
+                continue
+            a, b = imread(output_png), imread(REF / "figs" / f"{f}.png")
             n = int((np.abs(a - b) > 0).any(-1).sum()) if a.shape == b.shape else -1
             print(f"figs/{f}.png: {'identical' if n == 0 else ('size differs' if n < 0 else f'{n} pixels differ')}")
             if n:
@@ -108,7 +113,8 @@ def main(argv=None):
     for sub in ("out", "out_skel"):
         if args.skip_sensitivity and sub == "out_skel":
             continue
-        for p in sorted((REF / sub).glob("*")):
+        for name in REFERENCE_FILES[sub]:
+            p = REF / sub / name
             if args.skip_sensitivity and p.name == "COMPARISON.md":
                 continue
             new = ROOT / sub / p.name
@@ -123,6 +129,25 @@ def main(argv=None):
             elif new.read_text() != p.read_text():
                 bad.append(f"{sub}/{p.name}: text differs")
             print(f"{sub}/{p.name}: {'identical' if len(bad) == n0 else 'DIFFERS'}")
+    if args.with_k_sensitivity:
+        for name in ("K_SENSITIVITY_FACTS.md", "k_sensitivity_facts.json"):
+            reference = REF / "diagnostics" / "out" / name
+            output = ROOT / "out" / name
+            if not reference.is_file() or not output.is_file():
+                bad.append(f"optional K sensitivity {name}: missing output/reference")
+            elif name.endswith(".json"):
+                walk(json.loads(output.read_text()), json.loads(reference.read_text()), name)
+            elif output.read_text() != reference.read_text():
+                bad.append(f"optional K sensitivity {name}: differs")
+        if not args.numerical_only:
+            output = ROOT / "figs" / "figS_k_sensitivity.png"
+            reference = REF / "diagnostics" / "figs" / output.name
+            if not output.is_file() or not reference.is_file():
+                bad.append("optional K sensitivity PNG: missing output/reference")
+            else:
+                a, b = imread(output), imread(reference)
+                if a.shape != b.shape or not np.array_equal(a, b):
+                    bad.append("optional K sensitivity PNG: differs")
     if bad:
         print(f"\n{len(bad)} differences:\n  " + "\n  ".join(bad[:50]))
     else:

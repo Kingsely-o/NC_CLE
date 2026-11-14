@@ -18,9 +18,17 @@ External input locations are documented in the module READMEs:
 - `SINGAPORE_DATA_ROOT`: Singapore processed data with `state/` and `onset_windows/`.
 - `CLE100_DATA_ROOT`: complete external-city processed data.
 - `PAPER_VISUALS_SIGNATURES`: full Singapore event signatures for Fig.1.
-- `PAPER_FIG7_EVENTS`: full plotting-event table for current Fig.7.
+- `PAPER_FIG7_EVENTS`: historical November 1 Fig.7 input, used only by the
+  archived renderer under `paper_external_figures/legacy_20261101/`.
 
 The strict Singapore checker additionally needs its full event-level reference supplied outside the repository. No commitment to distribute that private material is made here.
+
+The November 14 ZIP's complete external-city tables are used as local
+validation inputs through `CLE100_DATA_ROOT`; they are not added to Git.
+The November 13 manuscript's data-availability statement describes a broader
+derived-data release than this repository supplies. Authors need to reconcile
+that statement with their intended release policy; this update does not change
+the manuscript or publish those full tables.
 
 Before committing release changes, run `python scripts/check_data_scope.py`. It checks tracked table locations and row budgets as a regression guard; it complements manual content review rather than establishing a general privacy guarantee.
 

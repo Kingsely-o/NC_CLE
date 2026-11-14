@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-14",
+  "target_manuscript": "2026-11-13",
+  "sources": {
+    "archive": {
+      "filename": "cle100_repro_20261114.zip",
+      "sha256": "1ffc063a1c0d02db4d726d9bc3556f48773d0363dbaceef3555da9cfc4f99133"
+    },
+    "main": {
+      "filename": "main.tex",
+      "sha256": "1e2db15eb086894cd0ce19bb28040701f7695ec2f4829994541d9961071277c0"
+    },
+    "supplement": {
+      "filename": "si.tex",
+      "sha256": "106feccd944bb07cfbe09524590eee707c831db877de75dfaa6a65fd51dc5b41"
+    }
+  },
+  "distribution": "Code, small examples and aggregate references; full tables remain external."
+}

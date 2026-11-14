@@ -1,3 +1,36 @@
+# Current update verification: 14 November 2026
+
+The active module now targets the 13 November manuscript: four-panel Main Fig.6,
+Supplementary Note 8 and the complete city inventory in Supplementary Table 6.
+The earlier Fig.7, between-class regression endpoints and meshedness/index reports
+are outside the default current-paper run. Optional diagnostics retain separate references.
+The supplied source reference and the descriptive projection are recorded in
+`reference/provenance_20261114.json`; importing/projecting a reference is not a fresh run.
+
+Checks completed for this update:
+
+- All 34 module regression tests passed with Python 3.10.19 and the pinned scientific
+  dependency versions. This includes the strict checker's missing-input/reference/sensitivity
+  failures, current Fig.6 naming and distribution table, explicit optional K validation,
+  both actual optional K entry points, complete-city event population checks and the public
+  example/external-input boundary.
+- Three independent miniature-trajectory checks verify dense S0 gaps, birth/dissolution,
+  self-transitions, peak-boundary phase assignment and the per-event one-transition-per-phase
+  row rule. These do not substitute for the class-level Singapore convention.
+- The new input manifest verified all 301 complete-input files delivered in the 14 November
+  archive. Chicago completed state fitting, city descriptions, event indices and both network
+  representations with exit code zero.
+- The two-city demo, Python compilation, Bash syntax checks and `git diff --check` passed.
+  Generated full intermediates remain ignored; the public-file test audits Git's tracked
+  plus non-ignored candidate paths, rather than mistaking local run products for published data.
+
+The fresh 100-city numerical/PNG comparison is reported separately in the dated current-update
+section of the repository's [REPRODUCTION.md](../REPRODUCTION.md). The tests and single-city
+smoke check above alone do not establish full-study numerical equality. The 1 November
+results below are historical and must not be read as the outcome of the new run.
+
+---
+
 # Historical full-data reproduction validation: 1 November 2026
 
 This records a run made with the complete derived inputs held locally, before the public
@@ -107,3 +140,15 @@ See [the public-distribution test log](validation/public_examples_tests.txt).
 The analysis starts from derived event descriptors and measured local networks. Event
 reconstruction from the original traffic observations and construction of these local-network
 tables are outside the reproduced portion of the workflow.
+
+## Update plan: 14 November 2026
+
+Align the active workflow with the 13 November manuscript: Fig. 6 and Supplementary
+Note 8 / Table 6. Preserve external complete-input routing and small public examples.
+Import the new four-panel artwork and event-index implementation, retain frozen source
+references with explicit provenance, and keep withdrawn regression / K comparison outputs
+behind explicit optional diagnostic switches. Strict validation must still reject absent
+main, reference and sensitivity outputs. Run checker/input regression tests and examples;
+a separate fresh full-data run will establish numerical validation independently.
+
+Baseline before changes: all 21 existing module tests passed on 14 November 2026.

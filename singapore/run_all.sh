@@ -31,14 +31,9 @@ esac
 mkdir -p "$CLE_OUT/onset_windows" "$CLE_FIGURES"
 cp "$DATA_ROOT/onset_windows/onset_window_signatures.csv" "$CLE_OUT/onset_windows/"
 if [[ "$MODE" != --figures-only ]]; then
-    for module in dynamics_contrasts dwell_asymmetry recovery_dynamics \
-        spatial_and_size exogenous_window occupancy_control occupancy_matching \
-        dominance_on_discs structural_diagnostic_probe asymmetry_class_contrasts \
-        glm_robustness exposure_adjustment regime_dominance_tests clearance_models; do
-        echo "Running analysis.$module"
-        "$PY" -m "analysis.$module"
-    done
     "$PY" -m figures.table_irreversibility
+    "$PY" -m analysis.current_manuscript
+    "$PY" -m analysis.dwell_asymmetry
 fi
 if [[ "$MODE" != --analysis-only ]]; then
     "$PY" paper_figures/fig3_state_dynamics.py

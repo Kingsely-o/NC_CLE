@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-14",
+  "test_suites": [
+    {
+      "suite": "cle100_repro/tests",
+      "tests": 34,
+      "passed": true
+    },
+    {
+      "suite": "singapore/tests",
+      "tests": 38,
+      "passed": true
+    },
+    {
+      "suite": "paper_figures.test_external_singapore_input",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "scripts.test_data_scope + scripts.test_manuscript_entrypoints",
+      "tests": 8,
+      "passed": true
+    }
+  ],
+  "tests_total": 87,
+  "staged_table_scope": {
+    "tables_checked": 32,
+    "violations": 0
+  },
+  "python_review": "No remaining blocking issues after fixes and regression tests.",
+  "example_demos": {
+    "singapore": {
+      "exit_code": 0,
+      "output_is_valid_json": true
+    },
+    "external_cities": {
+      "exit_code": 0,
+      "output_is_valid_json": true
+    }
+  }
+}

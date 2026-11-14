@@ -4,7 +4,7 @@ The paper's I_asym is a matrix statistic: the mean total-variation distance
 between the formation and recovery next-state distributions over supported
 source rows. Here the same quantity is computed inside each event:
 
-  transitions  exactly as S3 (Fig 8c): the event's dense active-index range,
+  transitions  exactly as the S3 phase contrast: the event's dense active-index range,
                missing indices = S0, birth S0 -> first state in formation,
                dissolution last state -> S0 in recovery, self-transitions kept;
                a source frame is formation when its index <= the first
@@ -21,11 +21,11 @@ source rows. Here the same quantity is computed inside each event:
                than a random split of the event's own transitions)
   I_w, J_w     the same with rows weighted by their transition counts
   I_nd, J_nd   the same without the birth (S0 -> first) and dissolution
-               (last -> S0) transitions: events have no internal gaps (gap
-               events are QC-excluded in S0), so dissolution is the only
+               (last -> S0) transitions: events have no internal gaps (events
+               with gaps fail the event quality control), so dissolution is the only
                transition into S0 and is always labelled recovery; with the
                peak on the last or second-to-last frame the recovery phase is
-               that single step and I = 1 by construction (audit 2026-10-29)
+               that single step and I = 1 by construction
 Computed at every K = 3..8; K* is the city's selected resolution.
 Output: out/event_iasym/<city>.parquet
 Usage:  python s6_event_iasym.py --city Athens

@@ -6,9 +6,9 @@ by the six shape descriptors, placed on the city's own 5-95 percentile scale
 K with split-half adjusted Rand index >= 0.75 (N_SPLITS random frame halves)
 and minimum cluster share >= 0.5% is selected; if none qualifies, the K with
 the highest split-half agreement is used (fallback flagged). Full-data
-labels for EVERY K in 3..8 are kept for the resolution-sensitivity panel.
+labels for EVERY K in 3..8 are kept for the K-sensitivity comparisons.
 States are numbered by increasing centroid extent.
-Output: data/states/<city>.parquet, data/states/<city>_kselect.json
+Output: work/states/<city>.parquet, work/states/<city>_kselect.json
 Usage:  python s2_states.py --city Chicago
 """
 import argparse
@@ -23,16 +23,16 @@ from sklearn.metrics import adjusted_rand_score
 sys.path.insert(0, '.')
 import config as C
 
-OUTDIR = C.DATA / "states"
+OUTDIR = C.ROOT / "work" / "states"
 
 
 def descriptors(fr, res_m):
     """res_m: spatial resolution (m) of the city's congestion data. Size is
-    the log of the congested extent counted in grid cells of that resolution,
-    the unit in which the states of the paper were fitted."""
+    the log of the congested extent in units of res_m squared, the unit in
+    which the states of the paper were fitted."""
     d = fr.copy()
-    cells = np.rint(d.area_km2 * 1e6 / res_m ** 2)
-    d["size"] = np.log1p(cells)
+    units = np.rint(d.area_km2 * 1e6 / res_m ** 2)
+    d["size"] = np.log1p(units)
     d["frag"] = np.log1p(np.maximum(d.n_components, 1) - 1)
     d["elong"] = np.log(np.maximum(d.elong, 1.0))
     d["loops"] = np.log1p(d.n_holes)

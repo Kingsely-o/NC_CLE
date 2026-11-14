@@ -9,6 +9,7 @@
 #PBS -j oe
 cd "$PBS_O_WORKDIR"
 # module load / conda activate here
+unset CLE100_VARIANT CLE100_NCITY FIG78_VARIANT FIG78_NCITY
 PY=${PY:-python}
 CITIES_CSV=$("$PY" data_requirements.py --city-list) || exit 2
 CITY=$(sed -n "$((PBS_ARRAY_INDEX+1))p" "$CITIES_CSV" | cut -d, -f1)

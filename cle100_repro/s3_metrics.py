@@ -1,26 +1,10 @@
-"""S3 - per-city statistics behind Figs 7-8 (one JSON per city).
+"""Per-city network descriptions for Fig. 6 and optional historical diagnostics.
 
-Event table: retained events (>= 6 active frames, QC-clean) with dominance
-share D_e = fraction of active frames whose largest component holds >= 80%
-of congested area, local class and planar meshedness alpha (S1), peak extent
-(km^2), peak hour, weekend flag, 2 km site cell, and per-K morphological
-diversity (distinct states visited over active frames).
-
-  7b  alpha median / IQR;  7c class shares + Corridor-Gridded eligibility
-  7d  within-city alpha deciles: median alpha and mean D_e per decile
-  8a  fractional logit D_e ~ z(alpha) + log(1+peak km^2) + sin/cos peak hour
-      + weekend, SEs clustered on 2 km cells; average marginal effect of
-      +1 SD alpha (pp) and of +0.05 alpha; cluster bootstrap 95% CI
-  8b  negative-binomial diversity ~ Gridded + covariates + log active frames
-      on Corridor + Gridded events; Q = exp(beta_Gridded), cluster-robust CI
-  8c  phase dependence I_asym (mean TV distance over rows supported with
-      >= 50 transitions in both phases, common to both classes, incl. S0 and
-      self-transitions; intermediate inactive frames count as S0; birth
-      S0 -> first state in growth, dissolution last -> S0 in recovery), each
-      class minus its own 200-draw phase-label permutation baseline; the
-      contrast Delta = J_Corridor - J_Gridded with a 500-draw event bootstrap
-  8d  8b and 8c repeated for every K in 3..8
-Usage: python s3_metrics.py --city Chicago
+The default calculates counts, local meshedness and model-order metadata.
+EXTRA_DIAGNOSTICS=1 or K_SENSITIVITY=1 additionally computes the earlier
+within-city regression / class contrasts. Those endpoints are not results
+of the current manuscript. Event transition accounting is also reused by
+s6_event_iasym.py; this includes dense S0 gaps and birth/dissolution edges.
 """
 import argparse
 import json
@@ -46,8 +30,8 @@ def load_city(city):
     fr = fr.dropna(subset=["solidity", "elong", "branchy", "n_holes", "rmax"])  # as in S2
     fr = fr.sort_values(["day", "cles_id", "frame_idx"]).reset_index(drop=True)
     sub = pd.read_parquet(C.SUB_DIR / f"{city}.parquet")
-    # class from the stored template so that the class set (six classes incl.
-    # tributary since 2026-10-27) is decided here, not by the S1 run date
+    # class from the stored template: the class set (six classes incl.
+    # tributary) is decided here
     sub["cls"] = sub.template.map(C.CLASS_FROM_TEMPLATE)
     g = fr.groupby(["day", "cles_id"])
     ev = g.agg(n_active=("frame_idx", "size"), first_idx=("frame_idx", "min"),
@@ -62,9 +46,9 @@ def load_city(city):
         on=["day", "cles_id"], how="left")
     ev["weekend"] = pd.to_datetime(ev.day).dt.dayofweek >= 5
     ev["peak_hour"] = ev.peak_minute / 60.0
-    ks_path = C.DATA / "states" / f"{city}_kselect.json"
+    ks_path = C.ROOT / "work" / "states" / f"{city}_kselect.json"
     ks = json.loads(ks_path.read_text()) if ks_path.exists() else {"k_star": None}
-    st_path = C.DATA / "states" / f"{city}.parquet"
+    st_path = C.ROOT / "work" / "states" / f"{city}.parquet"
     if ks.get("k_star") and st_path.exists():
         st = pd.read_parquet(st_path)
         fr = fr.merge(st, on=["day", "cles_id", "frame_idx"], how="left")
@@ -74,7 +58,7 @@ def load_city(city):
     return ev, fr, ks
 
 
-# ------------------------------------------------------------------ 7b-7d
+# ------------------------------------------------------------------ alpha summaries
 def covariates(d):
     """Intercept + log peak extent + sin/cos peak hour + weekend; columns
     without variation (e.g. no weekend events in a thin city) are dropped so
@@ -100,7 +84,7 @@ def decile_curve(ev):
     return out
 
 
-# ------------------------------------------------------------------ 8a
+# ------------------------------------------------------------------ dominance-meshedness effect
 def ame_alpha(ev, rng):
     d = ev.dropna(subset=["alpha", "D_e", "peak_km2", "peak_hour", "site"]).copy()
     if len(d) < 30 or d.alpha.std() == 0:
@@ -143,10 +127,10 @@ def ame_alpha(ev, rng):
             "sd_alpha": sd, "mean_alpha": mu,
             "ame_sd": ame_sd, "ci_sd": ci(0), "ame_005": ame_005, "ci_005": ci(1),
             "coef_z": float(mc.params[-1]), "se_z": float(mc.bse[-1]),
-            "p_z": float(mc.pvalues[-1]), "n_boot": int(len(boots))}
+            "n_boot": int(len(boots))}
 
 
-# ------------------------------------------------------------------ 8b
+# ------------------------------------------------------------------ diversity ratio
 def diversity_ratio(ev, k):
     col = f"div_K{k}"
     if col not in ev.columns:
@@ -181,7 +165,7 @@ def diversity_ratio(ev, k):
             "ci": [float(np.exp(beta - 1.96 * se)), float(np.exp(beta + 1.96 * se))]}
 
 
-# ------------------------------------------------------------------ 8c
+# ------------------------------------------------------------------ phase contrast
 def event_transitions(fr, ev, k):
     """Per event: arrays (src, dst, growth_flag) incl. S0 gaps and endpoints."""
     col = f"state_K{k}"
@@ -294,11 +278,16 @@ def main():
         "dominance_mean": float(ev.D_e.mean()),
         "dominance_by_class": {c: float(ev.loc[ev.cls == c, "D_e"].mean())
                                for c in C.CLASS_ORDER if cc.get(c, 0) > 0},
-        "decile": decile_curve(ev),
-        "ame": ame_alpha(ev, rng),
+        "decile": [],
+        "ame": {},
     }
-    out["diversity"] = {str(k): diversity_ratio(ev, k) for k in C.KRANGE}
-    out["phase"] = {str(k): phase_contrast(fr, ev, k, rng) for k in C.KRANGE}
+    out["diversity"], out["phase"] = {}, {}
+    if C.EXTRA_DIAGNOSTICS or C.K_SENSITIVITY:
+        # Withdrawn between-class models are optional diagnostics, not current-paper results.
+        out["decile"] = decile_curve(ev)
+        out["ame"] = ame_alpha(ev, rng)
+        out["diversity"] = {str(k): diversity_ratio(ev, k) for k in C.KRANGE}
+        out["phase"] = {str(k): phase_contrast(fr, ev, k, rng) for k in C.KRANGE}
     (OUT / f"{a.city}.json").write_text(json.dumps(out, indent=1, default=float))
     ks_ = out["k_star"]
     dv = out["diversity"].get(str(ks_), {}); ph = out["phase"].get(str(ks_), {})

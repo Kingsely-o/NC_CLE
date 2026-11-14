@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-14",
+  "python": "3.10.19",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scipy": "1.15.3",
+    "sklearn": "1.7.2",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.8"
+  },
+  "input_files_verified": 301,
+  "cities_completed": 100,
+  "numerical_checker_exit_code": 0,
+  "strict_checker_exit_code": 1,
+  "current_numerical_artifacts_checked": [
+    "out/COMPARISON.md",
+    "out/cities_summary.csv",
+    "out/fig6d_class_summary.csv",
+    "out/summary.json",
+    "out/summary_sets.json",
+    "out_skel/cities_summary.csv",
+    "out_skel/summary.json",
+    "out_skel/summary_sets.json"
+  ],
+  "summary": {
+    "n_cities": 100,
+    "n_missing": 0,
+    "events_total": 100737,
+    "classified_events": 100727,
+    "n_with_states": 97,
+    "n_fallback": 16,
+    "k_counts": {
+      "3": 15,
+      "4": 25,
+      "5": 16,
+      "6": 16,
+      "7": 12,
+      "8": 13
+    },
+    "class_share_pooled": {
+      "n_Corridor": 0.1593,
+      "n_Radial": 0.0119,
+      "n_Tributary": 0.1566,
+      "n_Mixed": 0.1156,
+      "n_Gridded": 0.3772,
+      "n_Organic": 0.1794
+    }
+  },
+  "fig6d_class_summary": [
+    {
+      "cls": "Corridor",
+      "n_events": 15722,
+      "n_cities": 69,
+      "mean": 0.431052,
+      "sd": 0.313069,
+      "q25": 0.166667,
+      "median": 0.333333,
+      "q75": 0.6,
+      "share_one": 0.16302
+    },
+    {
+      "cls": "Radial",
+      "n_events": 1185,
+      "n_cities": 59,
+      "mean": 0.42376,
+      "sd": 0.30787,
+      "q25": 0.194872,
+      "median": 0.333333,
+      "q75": 0.583333,
+      "share_one": 0.155274
+    },
+    {
+      "cls": "Tributary",
+      "n_events": 15425,
+      "n_cities": 67,
+      "mean": 0.455846,
+      "sd": 0.312016,
+      "q25": 0.2,
+      "median": 0.357143,
+      "q75": 0.666667,
+      "share_one": 0.171475
+    },
+    {
+      "cls": "Mixed",
+      "n_events": 11341,
+      "n_cities": 94,
+      "mean": 0.464983,
+      "sd": 0.319629,
+      "q25": 0.2,
+      "median": 0.375,
+      "q75": 0.666667,
+      "share_one": 0.18896
+    },
+    {
+      "cls": "Gridded",
+      "n_events": 36815,
+      "n_cities": 97,
+      "mean": 0.464031,
+      "sd": 0.318682,
+      "q25": 0.2,
+      "median": 0.366667,
+      "q75": 0.666667,
+      "share_one": 0.187369
+    },
+    {
+      "cls": "Organic",
+      "n_events": 17523,
+      "n_cities": 94,
+      "mean": 0.472342,
+      "sd": 0.320667,
+      "q25": 0.2,
+      "median": 0.391026,
+      "q75": 0.7,
+      "share_one": 0.19637
+    },
+    {
+      "cls": "All",
+      "n_events": 98011,
+      "n_cities": 97,
+      "mean": 0.458562,
+      "sd": 0.317371,
+      "q25": 0.2,
+      "median": 0.354167,
+      "q75": 0.666667,
+      "share_one": 0.182367
+    }
+  ],
+  "figure": {
+    "dimensions": [
+      4322,
+      3687
+    ],
+    "pixel_identity_with_zip_reference": false,
+    "differing_pixels_vs_zip_reference": 135796,
+    "differing_pixels_vs_manuscript": 299070,
+    "local_sans_font": "Arial",
+    "zip_reference_font_as_documented": "Nimbus Sans",
+    "generated_sha256": "ed3a53819fb669818f599911a7f3f708e440069e048648897e9f22610e7ce5fb",
+    "reference_sha256": "b67167b0c6780390929cbf05bca15060fe66f006db3990e847345f7e2ebd70db"
+  },
+  "scope": "Fresh clustering, city descriptions, event indices, main and skeleton descriptions from supplied processed tables; no raw observation reconstruction or optional full-population regression/K refits.",
+  "checker_output": "PNG comparison not performed (--numerical-only)\nout/COMPARISON.md: identical\nout/cities_summary.csv: identical\nout/fig6d_class_summary.csv: identical\nout/summary.json: identical\nout/summary_sets.json: identical\nout_skel/cities_summary.csv: identical\nout_skel/summary.json: identical\nout_skel/summary_sets.json: identical\n\nNUMERICAL REPRODUCTION PASSED\n"
+}

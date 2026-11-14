@@ -1,0 +1,96 @@
+{
+  "all_six_pair_CIs_and_point_estimates_match_archived_four_decimal_precision": true,
+  "baseline_adjusted_range_matches_SI": true,
+  "baseline_difference_precision_note": "Current differences retain the full precision of the two class estimates. Archived differences subtracted four-decimal intermediate estimates; resulting discrepancies are below 0.0001.",
+  "pairs": {
+    "corridor_vs_gridded": {
+      "ci95_current": [
+        0.05676385825183085,
+        0.12751559492515754
+      ],
+      "ci95_archived": [
+        0.0568,
+        0.1275
+      ],
+      "point_current": 0.08471428777023145,
+      "point_archived": 0.0847,
+      "baseline_delta_full_precision": 0.06184965094331352,
+      "baseline_delta_archived_four_digit_intermediates": 0.0618
+    },
+    "corridor_vs_organic": {
+      "ci95_current": [
+        0.05867109737642064,
+        0.13511457776530622
+      ],
+      "ci95_archived": [
+        0.0587,
+        0.1351
+      ],
+      "point_current": 0.08848347233838053,
+      "point_archived": 0.0885,
+      "baseline_delta_full_precision": 0.0625403067571338,
+      "baseline_delta_archived_four_digit_intermediates": 0.0625
+    },
+    "corridor_vs_mixed": {
+      "ci95_current": [
+        0.019884629619379594,
+        0.10726435530184716
+      ],
+      "ci95_archived": [
+        0.0199,
+        0.1073
+      ],
+      "point_current": 0.06629897669831154,
+      "point_archived": 0.0663,
+      "baseline_delta_full_precision": 0.053381413755137996,
+      "baseline_delta_archived_four_digit_intermediates": 0.0533
+    },
+    "radial_vs_gridded": {
+      "ci95_current": [
+        0.04017775162029069,
+        0.09554240096938095
+      ],
+      "ci95_archived": [
+        0.0402,
+        0.0955
+      ],
+      "point_current": 0.0660114097720116,
+      "point_archived": 0.066,
+      "baseline_delta_full_precision": 0.05194391494545644,
+      "baseline_delta_archived_four_digit_intermediates": 0.0519
+    },
+    "radial_vs_organic": {
+      "ci95_current": [
+        0.04763028328247575,
+        0.09804725552038562
+      ],
+      "ci95_archived": [
+        0.0476,
+        0.098
+      ],
+      "point_current": 0.06978059434016068,
+      "point_archived": 0.0698,
+      "baseline_delta_full_precision": 0.05263457075927673,
+      "baseline_delta_archived_four_digit_intermediates": 0.0526
+    },
+    "radial_vs_mixed": {
+      "ci95_current": [
+        0.010915661241157976,
+        0.07407392987742445
+      ],
+      "ci95_archived": [
+        0.0109,
+        0.0741
+      ],
+      "point_current": 0.047596098700091696,
+      "point_archived": 0.0476,
+      "baseline_delta_full_precision": 0.04347567775728092,
+      "baseline_delta_archived_four_digit_intermediates": 0.0434
+    }
+  },
+  "q1_peak_extent_corridor_events": 24,
+  "q1_phase_index_reported": false,
+  "minimum_events_per_size_stratum": 25,
+  "occupancy_q3_gap_raw_pp": 19.04711704825992,
+  "occupancy_q3_gap_historical_rounding_pp": 19.05
+}

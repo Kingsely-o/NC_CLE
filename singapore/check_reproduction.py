@@ -20,11 +20,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 DYNAMICS_FILES = (
-    "asymmetry_class_contrasts.json", "dominance_on_discs.json",
-    "dynamics_contrasts.json", "event_dynamics_table.csv",
-    "exposure_adjustment.json", "glm_robustness.json",
-    "occupancy_control.json", "occupancy_matching.json",
-    "structural_diagnostic_probe.json",
+    "current_manuscript.json", "event_dynamics_table.csv",
 )
 RTOL, ATOL = 1e-6, 1e-9
 
@@ -231,8 +227,6 @@ def check_table2(reference: dict, output: dict, *, rtol: float, atol: float) -> 
                        row["I_common_minus_null"], f"Table2.{klass}.adjustment",
                        rtol=rtol, atol=atol)
         compare_values(200, row["n_null_draws"], f"Table2.{klass}.null_draws")
-        compare_values(1 / 201, row["p_permutation_common_rows"],
-                       f"Table2.{klass}.permutation_p", rtol=rtol, atol=atol)
         paths = {}
         for name, key in (("formation_pathway", "rise"), ("recovery_pathway", "fall")):
             edges = row[key]
@@ -261,7 +255,6 @@ def check_table2(reference: dict, output: dict, *, rtol: float, atol: float) -> 
             "permutation_baseline": row["null_mean"],
             "I_common_minus_null": row["I_common_minus_null"],
             "I_common_minus_null_display": actual_rows[-1]["I_common_minus_null"],
-            "p_permutation_common_rows": row["p_permutation_common_rows"],
         })
     compare_values(expected_rows, actual_rows, "Table2.display", rtol=rtol, atol=atol)
     compare_values(canonical_rows, output["table_rows"], "Table2.table_rows",
@@ -308,9 +301,9 @@ def check_reproduction(*, reference_dir: Path = HERE / "reference",
                 if manifest_path is not None else None)
     event_reference = (Path(event_reference) if event_reference is not None
                        else reference_dir / "dynamics/event_dynamics_table.csv")
-    names = sorted(set(DYNAMICS_FILES) | {
-        path.name for path in (reference_dir / "dynamics").glob("*")
-        if path.suffix in {".json", ".csv"}})
+    # An explicit inventory prevents archived matching/model reports from
+    # silently becoming requirements of the current descriptive manuscript.
+    names = DYNAMICS_FILES
     for name in names:
         reference = (event_reference if name == "event_dynamics_table.csv"
                      else reference_dir / "dynamics" / name)
