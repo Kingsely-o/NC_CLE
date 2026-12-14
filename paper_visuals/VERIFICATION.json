@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-14",
+ "environment": {
+  "python": "3.10.14",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.8",
+  "Pillow": "12.3.0"
+ },
+ "publication_scope": "Only small aggregates and five fixed exemplars are published; complete event tables remain external.",
+ "checks": {
+  "verify_release_default": "partial; complete signature table required",
+  "verify_release_with_external_signatures": "pass (8,947 events, five class counts and 3dp medians)",
+  "fig1_full_render": "pass: rebuilt from the external signatures, graph and free-flow vector; the PDF renders pixel-identically at 200 dpi to the frozen manuscript vector (only the PDF creation date differs)",
+  "fig1c_distributions_only": "pass",
+  "fig2_sequences_only": "pass (five exemplars, 203 frames)",
+  "fig2_montage_from_reference_cards": "pass: pixel-identical to the manuscript Fig. 2 (3849 x 3274)",
+  "figS2_gallery_cli": "pass (--help)"
+ },
+ "preserved_function_count": 96,
+ "not_rerun": {
+  "fig2_cards_from_raw": "needs the five complete raw observation days",
+  "figS2_gallery_render": "needs the full-corpus frame table and the raw days it selects"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "example_only",
+  "full_reproduction": false,
+  "selection": "Ten shortest complete events per city, then day and event ID as tie-breakers",
+  "cities": {
+    "Chicago": {
+      "events": 10,
+      "frames": 60
+    },
+    "Paris": {
+      "events": 10,
+      "frames": 60
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "scope": "example_only",
+  "full_reproduction": false,
+  "state_model_fitted": false,
+  "description": "Schema, six descriptors, and frame-ordered state-model inputs only; no city normalization, state fitting, or paper estimates are computed.",
+  "cities": {
+    "Chicago": {
+      "events": 10,
+      "frames": 60,
+      "schema": {
+        "frames": {
+          "day": "object",
+          "cles_id": "int64",
+          "frame_idx": "int64",
+          "minute": "float64",
+          "area_km2": "float64",
+          "n_components": "int64",
+          "solidity": "float64",
+          "elong": "float64",
+          "branchy": "float64",
+          "n_holes": "int64",
+          "rmax": "float64",
+          "n_active": "int64"
+        },
+        "substrate": {
+          "day": "object",
+          "cles_id": "int64",
+          "template": "object",
+          "alpha": "float64",
+          "site": "object"
+        }
+      },
+      "descriptor_columns": [
+        "size",
+        "frag",
+        "solidity",
+        "elong",
+        "branchy",
+        "loops"
+      ],
+      "state_trajectory_input_preview": [
+        {
+          "day": "2026-02-02",
+          "cles_id": 267,
+          "frame_idx": 128,
+          "minute": 512.6166666666667,
+          "size": 8.353968130313271,
+          "frag": 0.0,
+          "solidity": 0.23426206896551724,
+          "elong": 1.1735553324562624,
+          "branchy": 0.07706422018348624,
+          "loops": 0.6931471805599453
+        },
+        {
+          "day": "2026-02-02",
+          "cles_id": 267,
+          "frame_idx": 129,
+          "minute": 516.5666666666667,
+          "size": 8.09712193091871,
+          "frag": 0.0,
+          "solidity": 0.2132606013377492,
+          "elong": 1.3921511762612238,
+          "branchy": 0.059665871121718374,
+          "loops": 0.0
+        },
+        {
+          "day": "2026-02-02",
+          "cles_id": 267,
+          "frame_idx": 130,
+          "minute": 520.6333333333333,
+          "size": 8.516793111394898,
+          "frag": 0.0,
+          "solidity": 0.143610524349413,
+          "elong": 1.0158510673506254,
+          "branchy": 0.03290246768507638,
+          "loops": 0.0
+        }
+      ]
+    },
+    "Paris": {
+      "events": 10,
+      "frames": 60,
+      "schema": {
+        "frames": {
+          "day": "object",
+          "cles_id": "int64",
+          "frame_idx": "int64",
+          "minute": "float64",
+          "area_km2": "float64",
+          "n_components": "int64",
+          "solidity": "float64",
+          "elong": "float64",
+          "branchy": "float64",
+          "n_holes": "int64",
+          "rmax": "float64",
+          "n_active": "int64"
+        },
+        "substrate": {
+          "day": "object",
+          "cles_id": "int64",
+          "template": "object",
+          "alpha": "float64",
+          "site": "object"
+        }
+      },
+      "descriptor_columns": [
+        "size",
+        "frag",
+        "solidity",
+        "elong",
+        "branchy",
+        "loops"
+      ],
+      "state_trajectory_input_preview": [
+        {
+          "day": "2026-02-02",
+          "cles_id": 266,
+          "frame_idx": 101,
+          "minute": 404.5833333333333,
+          "size": 6.646390514847729,
+          "frag": 0.0,
+          "solidity": 0.7458777885548011,
+          "elong": 1.7868455319759997,
+          "branchy": 0.304,
+          "loops": 1.791759469228055
+        },
+        {
+          "day": "2026-02-02",
+          "cles_id": 266,
+          "frame_idx": 102,
+          "minute": 408.6166666666667,
+          "size": 6.654152520183219,
+          "frag": 0.0,
+          "solidity": 0.7419818094782192,
+          "elong": 1.7868454692559759,
+          "branchy": 0.2764227642276423,
+          "loops": 1.791759469228055
+        },
+        {
+          "day": "2026-02-02",
+          "cles_id": 266,
+          "frame_idx": 103,
+          "minute": 412.6166666666667,
+          "size": 7.129297548929373,
+          "frag": 0.0,
+          "solidity": 0.503126891264878,
+          "elong": 1.5252171583945833,
+          "branchy": 0.3350253807106599,
+          "loops": 2.1972245773362196
+        }
+      ]
+    }
+  }
+}

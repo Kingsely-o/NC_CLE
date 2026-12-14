@@ -1,0 +1,4 @@
+# Frozen reference assets retain the delivered bytes, including SVG path spacing.
+cle100_repro/reference/** -whitespace
+# The example CSV writer retains standard CRLF record endings.
+singapore/examples/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

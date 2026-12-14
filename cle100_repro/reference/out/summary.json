@@ -1,0 +1,59 @@
+{
+ "n_cities": 100,
+ "events_total": 100737,
+ "classified_events": 100727,
+ "n_with_states": 97,
+ "n_fallback": 16,
+ "k_counts": {
+  "3": 15,
+  "4": 25,
+  "5": 16,
+  "6": 16,
+  "7": 12,
+  "8": 13
+ },
+ "class_share_pooled": {
+  "n_Corridor": 0.1593,
+  "n_Radial": 0.0119,
+  "n_Tributary": 0.1566,
+  "n_Mixed": 0.1156,
+  "n_Gridded": 0.3772,
+  "n_Organic": 0.1794
+ },
+ "results_text": {
+  "events_per_city": [
+   7,
+   6863
+  ],
+  "gridded_share_range": [
+   0.011086474501108648,
+   1.0
+  ],
+  "corridor_share_range": [
+   0.0,
+   0.5714285714285714
+  ],
+  "city_median_alpha_range": [
+   0.0,
+   0.2992592592592593
+  ],
+  "n_zero_median_cities": 26,
+  "zero_median_group_shares": {
+   "Corridor": 0.32274324641640095,
+   "Tributary": 0.2617926866326262,
+   "Gridded": 0.2079082641828929,
+   "Organic": 0.06995208502625842
+  },
+  "high_meshedness_threshold": 0.12,
+  "n_high_meshedness_cities": 37,
+  "high_meshedness_group_shares": {
+   "Corridor": 0.07977354009753101,
+   "Tributary": 0.02179396544681905,
+   "Gridded": 0.5902967430744579,
+   "Organic": 0.21751724694705935
+  },
+  "spearman_median_alpha_corridor_share": -0.5671422139139215,
+  "spearman_median_alpha_gridded_organic_share": 0.6930013050041128,
+  "weights": "each city counts once"
+ }
+}

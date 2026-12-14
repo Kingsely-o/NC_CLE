@@ -1,0 +1,65 @@
+{
+  "source": {
+    "description": "Independent manual transcription of Main Table 2, manuscript_1028/main.tex lines 150-182, 2026-11-01; not generated from reproduction outputs.",
+    "main_tex_sha256": "e5eacad9cfbb750652bdb9768492b719f0f2122de92e3363c926c92edb009c42",
+    "adjustment_display": "Historical four-decimal dynamics JSON rounded to three decimal places, including Organic 0.0675 -> +0.068."
+  },
+  "common_rows": ["S0", "S1", "S3", "S4"],
+  "rows": [
+    {
+      "class": "linear_corridor",
+      "formation_pathway": ["S0", "S3", "S4"],
+      "recovery_pathway": ["S4", "S3", "S0"],
+      "n_supported_rows": 5,
+      "n_transitions": 18686,
+      "I_class_supported": "0.147",
+      "ci95": ["0.122", "0.197"],
+      "I_common_rows": "0.161",
+      "I_common_minus_null": "+0.130"
+    },
+    {
+      "class": "radial",
+      "formation_pathway": ["S0", "S3", "S4", "S1"],
+      "recovery_pathway": ["S4", "S3", "S0"],
+      "n_supported_rows": 5,
+      "n_transitions": 17154,
+      "I_class_supported": "0.115",
+      "ci95": ["0.102", "0.143"],
+      "I_common_rows": "0.143",
+      "I_common_minus_null": "+0.120"
+    },
+    {
+      "class": "mixed_chaotic",
+      "formation_pathway": ["S0", "S3", "S4", "S1", "S2", "S5"],
+      "recovery_pathway": ["S5", "S2", "S0"],
+      "n_supported_rows": 6,
+      "n_transitions": 32703,
+      "I_class_supported": "0.099",
+      "ci95": ["0.085", "0.131"],
+      "I_common_rows": "0.095",
+      "I_common_minus_null": "+0.077"
+    },
+    {
+      "class": "organic",
+      "formation_pathway": ["S0", "S3", "S4", "S1"],
+      "recovery_pathway": ["S4", "S3", "S0"],
+      "n_supported_rows": 6,
+      "n_transitions": 370374,
+      "I_class_supported": "0.066",
+      "ci95": ["0.059", "0.074"],
+      "I_common_rows": "0.073",
+      "I_common_minus_null": "+0.068"
+    },
+    {
+      "class": "grid_like",
+      "formation_pathway": ["S0", "S3", "S4", "S1", "S2"],
+      "recovery_pathway": ["S4", "S3", "S0"],
+      "n_supported_rows": 6,
+      "n_transitions": 159595,
+      "I_class_supported": "0.063",
+      "ci95": ["0.056", "0.075"],
+      "I_common_rows": "0.077",
+      "I_common_minus_null": "+0.068"
+    }
+  ]
+}

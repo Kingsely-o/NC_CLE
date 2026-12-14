@@ -1,0 +1,3 @@
+city_dir,city_name,provider,lat,lng,res_m
+Chicago,Chicago,google,41.8817,-87.6513,1.778
+Paris,Paris,google,48.8601,2.3589,6.286
