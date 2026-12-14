@@ -1,112 +1,157 @@
 {
-  "scope": "simulated corpus with a planted answer; tests the method, not the paper's estimates",
-  "simulation": {
-    "events": 300,
-    "frames": 10205,
-    "active_frames": 8405,
-    "classes": [
-      "linear_corridor",
-      "grid_like"
-    ],
-    "planted_K": 4,
-    "seed": 2026,
-    "noise_share": 0.07
+  "note": "Synthetic corpus drawn from aggregate statistics of the Singapore corpus (simulation/parameters.json). These numbers show what the code computes; they are not the Singapore results.",
+  "seed": 2026,
+  "corpus": {
+    "source": "data/state/frame_state_table.csv.gz",
+    "n_events": 8941,
+    "n_frames": 623387,
+    "n_active_frames": 337667,
+    "events_by_class": {
+      "grid_like": 2226,
+      "linear_corridor": 631,
+      "mixed_chaotic": 541,
+      "organic": 5163,
+      "radial": 380
+    }
   },
-  "model_order": {
-    "sweep": [
-      {
-        "K": 3,
-        "split_half_ari": 1.0,
-        "min_support": 0.209
-      },
-      {
-        "K": 4,
-        "split_half_ari": 1.0,
-        "min_support": 0.209
-      },
-      {
-        "K": 5,
-        "split_half_ari": 0.796,
-        "min_support": 0.092
-      },
-      {
-        "K": 6,
-        "split_half_ari": 0.759,
-        "min_support": 0.101
-      },
-      {
-        "K": 7,
-        "split_half_ari": 0.682,
-        "min_support": 0.077
-      },
-      {
-        "K": 8,
-        "split_half_ari": 0.567,
-        "min_support": 0.081
-      },
-      {
-        "K": 9,
-        "split_half_ari": 0.626,
-        "min_support": 0.08
-      },
-      {
-        "K": 10,
-        "split_half_ari": 0.528,
-        "min_support": 0.061
-      },
-      {
-        "K": 11,
-        "split_half_ari": 0.581,
-        "min_support": 0.042
-      }
-    ],
-    "rule_selected_K": 6,
-    "rule": "largest K with ARI>=0.75 and support>=0.005",
-    "adopted_K": 4
+  "state_layer": {
+    "manuscript": "Methods (Morphological state identification); Supplementary Note 3",
+    "source": "data/state/state_layer_summary.json",
+    "K": 5,
+    "state_tags": {
+      "S0": "uncongested",
+      "S1": "branched_corridor",
+      "S2": "branched_fragment",
+      "S3": "single_corridor",
+      "S4": "long_corridor",
+      "S5": "extensive_fragmented"
+    },
+    "support_fraction": {
+      "S0": 0.4583,
+      "S1": 0.0628,
+      "S2": 0.0531,
+      "S3": 0.2332,
+      "S4": 0.0983,
+      "S5": 0.0943
+    }
   },
-  "states": {
-    "ari_vs_planted": 1.0,
-    "label_agreement": 1.0,
-    "min_purity_at_rule_k": 0.9974,
-    "phase_agreement": 0.9518
+  "fig3": {
+    "manuscript": "Fig. 3a-c",
+    "source": "results/downstream/dwell_asymmetry.json",
+    "mean_dwell_minutes": {
+      "S1": 12.1,
+      "S2": 28.8,
+      "S3": 19.8,
+      "S4": 13.4,
+      "S5": 51.2
+    },
+    "expected_steps_to_S0": {
+      "S1": 6.49,
+      "S2": 10.79,
+      "S3": 6.76,
+      "S4": 7.55,
+      "S5": 15.12
+    },
+    "I_asym_pooled": 0.066,
+    "reversal_residual": 0.021,
+    "supported_rows": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ]
   },
-  "phase_dependence": {
-    "common_rows": [
+  "fig4": {
+    "manuscript": "Fig. 4a,b",
+    "source": "results/dynamics/current_manuscript.json (class_means)",
+    "dominance_share": {
+      "grid_like": 0.5362,
+      "linear_corridor": 0.7464,
+      "mixed_chaotic": 0.5745,
+      "organic": 0.4627,
+      "radial": 0.7591
+    },
+    "distinct_states": {
+      "grid_like": 3.1015,
+      "linear_corridor": 2.0903,
+      "mixed_chaotic": 3.0813,
+      "organic": 3.4478,
+      "radial": 2.4158
+    }
+  },
+  "table2": {
+    "manuscript": "Table 2",
+    "source": "results/figures/table2_irreversibility.{csv,json}",
+    "common_source_rows": [
       "S0",
       "S1",
       "S2",
       "S3",
       "S4"
     ],
-    "classes": {
-      "corridor": {
-        "I_asym": 0.2645,
-        "baseline": 0.0342,
-        "excess": 0.2303,
-        "n_transitions": 4900,
-        "planted_I_asym": 0.2761
+    "rows": [
+      {
+        "class": "linear_corridor",
+        "formation_pathway": "S0 -> S3 -> S4",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 19417,
+        "I_class_supported": 0.1417,
+        "ci95_lower": 0.1306,
+        "ci95_upper": 0.1771,
+        "I_common_rows": 0.1461,
+        "I_common_minus_null": 0.1103
       },
-      "grid": {
-        "I_asym": 0.1425,
-        "baseline": 0.0377,
-        "excess": 0.1048,
-        "n_transitions": 5005,
-        "planted_I_asym": 0.1313
+      {
+        "class": "radial",
+        "formation_pathway": "S0 -> S3 -> S4",
+        "recovery_pathway": "S4 -> S0",
+        "n_supported_rows": 5,
+        "n_transitions": 18252,
+        "I_class_supported": 0.102,
+        "ci95_lower": 0.0899,
+        "ci95_upper": 0.1229,
+        "I_common_rows": 0.102,
+        "I_common_minus_null": 0.081
+      },
+      {
+        "class": "mixed_chaotic",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1 -> S2 -> S5",
+        "recovery_pathway": "S5 -> S2 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 33276,
+        "I_class_supported": 0.0741,
+        "ci95_lower": 0.0671,
+        "ci95_upper": 0.0902,
+        "I_common_rows": 0.0853,
+        "I_common_minus_null": 0.0656
+      },
+      {
+        "class": "organic",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 377986,
+        "I_class_supported": 0.0627,
+        "ci95_lower": 0.0588,
+        "ci95_upper": 0.0669,
+        "I_common_rows": 0.063,
+        "I_common_minus_null": 0.0574
+      },
+      {
+        "class": "grid_like",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1 -> S2",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 153812,
+        "I_class_supported": 0.0618,
+        "ci95_lower": 0.0576,
+        "ci95_upper": 0.07,
+        "I_common_rows": 0.0716,
+        "I_common_minus_null": 0.0621
       }
-    },
-    "corridor_minus_grid": {
-      "estimate": 0.122,
-      "ci95": [
-        0.099,
-        0.1315
-      ],
-      "planted": 0.1448
-    }
-  },
-  "checks": {
-    "states_recovered_at_planted_K": true,
-    "rule_K_subdivides_planted_states": true,
-    "I_asym_tracks_planted": true,
-    "corridor_exceeds_grid": true
+    ]
   }
 }

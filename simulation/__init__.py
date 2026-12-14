@@ -1,6 +1,8 @@
-"""Simulated congestion events with a known answer, for testing the method.
+"""Synthetic Singapore corpus for running and checking the analysis.
 
-`generate` draws events from planted shape states and class-specific
-transition dynamics; `demo` runs the Singapore analysis code on them and
-reports whether the planted structure is recovered.
+`calibrate` writes the aggregate statistics of the study corpus to
+parameters.json; `generate` draws input tables with the study's layout from
+them; `state_layer` labels the frames with the adopted five-state model; `run`
+runs the Singapore analysis modules on the result and compares the reported
+quantities (`summary`) with docs/expected_output/simulation_demo.json.
 """

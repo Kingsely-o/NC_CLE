@@ -90,7 +90,7 @@ event keyed by `event_id`, carrying `onset_x`, `onset_y` and, for each
 radius r in {0.3, 0.5, 0.8, 1.0} km, the prefixed columns `r<r>_alpha`,
 `r<r>_junc_per_km`, `r<r>_sig_elong`, `r<r>_sig_H_theta`,
 `r<r>_sig_single_dir`, `r<r>_sig_ortho`, `r<r>_sig_radiality` and
-`r<r>_substrate_length_km`. Scoring a disc requires the road graph, so
+`r<r>_length_km` (prefixes `r0.3_`, `r0.5_`, `r0.8_`, `r1.0_`). Scoring a disc requires the road graph, so
 this table is produced upstream, alongside the buffer signatures, and is
 an optional input here: without it `occupancy_control`,
 `dominance_on_discs` and `exogenous_window` cannot run, and nothing else
