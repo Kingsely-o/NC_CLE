@@ -74,6 +74,7 @@ was not edited by this release.
 ```bash
 python -m unittest discover -s cle100_repro/tests -v
 python -m unittest discover -s singapore/tests -v
+python -m unittest discover -s simulation/tests -v
 python -m unittest paper_figures.test_external_singapore_input \
   scripts.test_data_scope scripts.test_manuscript_entrypoints -v
 python scripts/check_data_scope.py

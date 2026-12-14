@@ -69,8 +69,44 @@ demo finished in 0.03 s and the external-city demo in 1.3 s.
   schemas, the six descriptors and a preview of the frame-ordered descriptor
   rows that enter state learning.
 
-The demos check inputs and show the data structures. They do not fit states or
-compute the paper's estimates; those come from the full analyses below.
+These two demos check inputs and show the data structures. They do not fit
+states or compute the paper's estimates. The method itself is exercised by the
+simulated-data demo below; the paper's estimates come from the full analyses.
+
+### Method test on simulated data
+
+```bash
+python -m simulation.demo > simulation_demo.json
+echo $?    # 0 when every recovery check passes
+```
+
+The demo simulates 300 events (150 corridor, 150 grid; 10,205 frames) whose
+descriptors come from four planted shape states, with class-specific
+formation and recovery dynamics. It then runs the Singapore analysis code on
+them: normalisation and the K = 3–11 split-half sweep (`cle.states`), states
+at the adopted resolution, life-cycle phases (`cle.phases`), and the
+phase-dependence index with its within-class permutation baseline and
+day-blocked bootstrap (`cle.transitions`). The planted answer is used only for
+scoring. It finished in 4.4 s on the test machine and exits with status 1 if a
+check fails; `--out DIR` also writes the simulated input and the labelled
+frame table.
+
+Expected output (`docs/expected_output/simulation_demo.json`):
+
+- At the planted K = 4 the fitted states agree with the planted states
+  (ARI 1.000).
+- The pre-registered rule selects K = 6 (K = 5–7 across five seeds tried). Its
+  states subdivide the planted states rather than mixing them (minimum purity
+  0.997).
+- Recovered I_asym is 0.265 for corridor events (planted 0.276) and 0.143 for
+  grid events (planted 0.131). Corridor minus grid is 0.122 (95% interval
+  0.099–0.132; planted 0.145). The phase rule assigns post-peak plateau frames
+  to formation (95% agreement with the planted phases), which slightly
+  attenuates the contrast.
+
+The output was identical with scikit-learn 1.7.2 and 1.8.0 on macOS. On other
+platforms the last digits may differ, so judge a run by its `checks` block and
+exit status.
 
 ## Instructions for use: full analyses
 
@@ -125,8 +161,8 @@ Its old filenames and Fig.7 describe that historical version.
 ## Layout
 
 `cle/` contains the portable library, `analysis/` Singapore analysis modules,
-`singapore/` examples and references, and `cle100_repro/` the external-city
-workflow. `paper_figures/` and `paper_visuals/` supply manuscript artwork code.
+`singapore/` examples and references, `simulation/` the simulated-data method
+test, and `cle100_repro/` the external-city workflow. `paper_figures/` and `paper_visuals/` supply manuscript artwork code.
 Root `run_all.sh` and `replication/` are historical/general-purpose entries;
 see [legacy usage](docs/legacy_usage.md).
 
