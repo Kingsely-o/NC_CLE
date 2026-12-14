@@ -1,6 +1,7 @@
 {
-  "I_asym_row_avg_tv": 0.08,
-  "reversal_residual_row_avg_tv": 0.063,
+  "transition_convention": "strictly adjacent frames; source-frame phase; includes S0 and self-transitions",
+  "I_asym_row_avg_tv": 0.068,
+  "reversal_residual_row_avg_tv": 0.029,
   "supported_rows": [
     "S0",
     "S1",
@@ -10,11 +11,11 @@
     "S5"
   ],
   "L_rec_expected_steps_to_S0": {
-    "S1": 7.0,
-    "S2": 10.44,
-    "S3": 7.23,
-    "S4": 7.97,
-    "S5": 15.06
+    "S1": 6.63,
+    "S2": 10.85,
+    "S3": 6.8,
+    "S4": 7.56,
+    "S5": 14.83
   },
   "dwell_by_state": {
     "S1": {

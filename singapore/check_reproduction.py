@@ -345,8 +345,9 @@ def check_reproduction(*, reference_dir: Path = HERE / "reference",
     return {"passed": True, "rtol": rtol, "atol": atol, "checked_outputs": checked,
             "verified_input_hashes": len(manifest["files"]) if manifest else 0,
             "event_reference": str(event_reference),
-            "dwell_reference_scope": "dwell_by_state only; archived transition "
-                                     "fields use the superseded gap-bridging convention",
+            "dwell_reference_scope": "dwell_by_state against the reference; "
+                                     "transition fields against the Fig. 3 "
+                                     "counts and the values 0.068 and 0.029",
             "frozen_input_not_recomputed": "reference/model_order/k_sensitivity.csv"}
 
 
