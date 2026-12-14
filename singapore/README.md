@@ -53,7 +53,7 @@ See [input schema](../docs/input_schema.md). Centroid coordinates are projected 
 
 - Dominance share is the fraction of active frames with Rmax >= 0.8, independent of clustering. Stored `repertoire` is the count of distinct states visited.
 - Current transition results include S0/self-transitions and strictly adjacent frame indices within an event. Source-frame phase defines formation/recovery; a source row requires >=50 transitions in each phase. Archived `transition_probabilities.csv` permits gaps and is not the current pooled/Table 2 estimator.
-- Current pooled asymmetry is 0.068 and empirical time-reversal distance 0.029. The old `reference/downstream/dwell_asymmetry.json` has superseded transition fields; only its dwell summaries are used as a numerical reference. Current transition fields are recomputed from frames.
+- Current pooled asymmetry is 0.068 and empirical time-reversal distance 0.029, as recorded in `reference/downstream/dwell_asymmetry.json` (refreshed 14 December 2026 with the current code; its dwell summaries are unchanged). The checker compares the dwell summaries with this reference and checks the transition fields against the Fig. 3 transition counts and these two values.
 - Table 2 common rows are S0,S1,S3,S4. Raw estimates and paper-display strings are separate. Organic's adjusted display retains the historical four-decimal intermediate before the paper's three-decimal +0.068.
 - K=5 is a fallback (mean ARI 0.680203); no K=3–11 reaches 0.75. The conflicting historical `state_pipeline_summary.json` is excluded. Default reproduction uses frozen assignments and does not independently refit the partition.
 

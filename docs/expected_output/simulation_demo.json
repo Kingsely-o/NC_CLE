@@ -1,0 +1,157 @@
+{
+  "note": "Synthetic corpus drawn from aggregate statistics of the Singapore corpus (simulation/parameters.json). These numbers show what the code computes; they are not the Singapore results.",
+  "seed": 2026,
+  "corpus": {
+    "source": "data/state/frame_state_table.csv.gz",
+    "n_events": 8941,
+    "n_frames": 623387,
+    "n_active_frames": 337667,
+    "events_by_class": {
+      "grid_like": 2226,
+      "linear_corridor": 631,
+      "mixed_chaotic": 541,
+      "organic": 5163,
+      "radial": 380
+    }
+  },
+  "state_layer": {
+    "manuscript": "Methods (Morphological state identification); Supplementary Note 3",
+    "source": "data/state/state_layer_summary.json",
+    "K": 5,
+    "state_tags": {
+      "S0": "uncongested",
+      "S1": "branched_corridor",
+      "S2": "branched_fragment",
+      "S3": "single_corridor",
+      "S4": "long_corridor",
+      "S5": "extensive_fragmented"
+    },
+    "support_fraction": {
+      "S0": 0.4583,
+      "S1": 0.0628,
+      "S2": 0.0531,
+      "S3": 0.2332,
+      "S4": 0.0983,
+      "S5": 0.0943
+    }
+  },
+  "fig3": {
+    "manuscript": "Fig. 3a-c",
+    "source": "results/downstream/dwell_asymmetry.json",
+    "mean_dwell_minutes": {
+      "S1": 12.1,
+      "S2": 28.8,
+      "S3": 19.8,
+      "S4": 13.4,
+      "S5": 51.2
+    },
+    "expected_steps_to_S0": {
+      "S1": 6.49,
+      "S2": 10.79,
+      "S3": 6.76,
+      "S4": 7.55,
+      "S5": 15.12
+    },
+    "I_asym_pooled": 0.066,
+    "reversal_residual": 0.021,
+    "supported_rows": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ]
+  },
+  "fig4": {
+    "manuscript": "Fig. 4a,b",
+    "source": "results/dynamics/current_manuscript.json (class_means)",
+    "dominance_share": {
+      "grid_like": 0.5362,
+      "linear_corridor": 0.7464,
+      "mixed_chaotic": 0.5745,
+      "organic": 0.4627,
+      "radial": 0.7591
+    },
+    "distinct_states": {
+      "grid_like": 3.1015,
+      "linear_corridor": 2.0903,
+      "mixed_chaotic": 3.0813,
+      "organic": 3.4478,
+      "radial": 2.4158
+    }
+  },
+  "table2": {
+    "manuscript": "Table 2",
+    "source": "results/figures/table2_irreversibility.{csv,json}",
+    "common_source_rows": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "rows": [
+      {
+        "class": "linear_corridor",
+        "formation_pathway": "S0 -> S3 -> S4",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 19417,
+        "I_class_supported": 0.1417,
+        "ci95_lower": 0.1306,
+        "ci95_upper": 0.1771,
+        "I_common_rows": 0.1461,
+        "I_common_minus_null": 0.1103
+      },
+      {
+        "class": "radial",
+        "formation_pathway": "S0 -> S3 -> S4",
+        "recovery_pathway": "S4 -> S0",
+        "n_supported_rows": 5,
+        "n_transitions": 18252,
+        "I_class_supported": 0.102,
+        "ci95_lower": 0.0899,
+        "ci95_upper": 0.1229,
+        "I_common_rows": 0.102,
+        "I_common_minus_null": 0.081
+      },
+      {
+        "class": "mixed_chaotic",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1 -> S2 -> S5",
+        "recovery_pathway": "S5 -> S2 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 33276,
+        "I_class_supported": 0.0741,
+        "ci95_lower": 0.0671,
+        "ci95_upper": 0.0902,
+        "I_common_rows": 0.0853,
+        "I_common_minus_null": 0.0656
+      },
+      {
+        "class": "organic",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 377986,
+        "I_class_supported": 0.0627,
+        "ci95_lower": 0.0588,
+        "ci95_upper": 0.0669,
+        "I_common_rows": 0.063,
+        "I_common_minus_null": 0.0574
+      },
+      {
+        "class": "grid_like",
+        "formation_pathway": "S0 -> S3 -> S4 -> S1 -> S2",
+        "recovery_pathway": "S4 -> S3 -> S0",
+        "n_supported_rows": 6,
+        "n_transitions": 153812,
+        "I_class_supported": 0.0618,
+        "ci95_lower": 0.0576,
+        "ci95_upper": 0.07,
+        "I_common_rows": 0.0716,
+        "I_common_minus_null": 0.0621
+      }
+    ]
+  }
+}
