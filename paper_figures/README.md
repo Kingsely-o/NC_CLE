@@ -133,3 +133,8 @@ baseline adjustment, is available from the repository root:
 ```bash
 python -m figures.table_irreversibility
 ```
+
+For the 13 November manuscript, Table 2 retains the finite-sample phase-label
+baseline and day-bootstrap intervals without exporting permutation P values.
+The default descriptive Singapore pipeline and fresh validation scope are
+documented in [singapore/README.md](../singapore/README.md).

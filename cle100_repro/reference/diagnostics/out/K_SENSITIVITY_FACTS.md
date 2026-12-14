@@ -1,4 +1,4 @@
-# Fig 7b facts (class comparisons at K = 3..8)
+# Class comparisons at K = 3..8
 
 Cities: 62; selected-K blocks: {3: 12, 4: 14, 5: 12, 6: 7, 7: 8, 8: 9}
 

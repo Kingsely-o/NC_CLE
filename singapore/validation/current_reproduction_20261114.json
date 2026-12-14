@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "rtol": 1e-06,
+  "atol": 1e-09,
+  "checked_outputs": [
+    "dynamics/current_manuscript.json",
+    "dynamics/event_dynamics_table.csv",
+    "downstream/dwell_asymmetry.json",
+    "figures/table2_irreversibility.json",
+    "figures/table2_irreversibility.csv",
+    "paper_figures/output/fig3_transition_summary.json"
+  ],
+  "verified_input_hashes": 7,
+  "event_reference": "External complete event CSV; hash verified against singapore/data_manifest.json",
+  "dwell_reference_scope": "dwell_by_state only; archived transition fields use the superseded gap-bridging convention",
+  "frozen_input_not_recomputed": "reference/model_order/k_sensitivity.csv",
+  "current_aggregate_reference": "singapore/reference/dynamics/current_manuscript.json",
+  "independent_cross_checks": [
+    "Complete event CSV agrees with separately frozen full reference",
+    "All five Fig4 class means agree at absolute tolerance 1e-12",
+    "Four onset-disc dominance gaps agree at archived precision",
+    "Six phase-contrast bootstrap intervals and points agree at archived four-decimal precision"
+  ],
+  "input_manifest_sha256": "5f95752d0669a943a3a797cd7abb1c2e84c667d82135a27409b0098b96c17456"
+}

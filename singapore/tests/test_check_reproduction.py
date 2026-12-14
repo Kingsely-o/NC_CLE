@@ -93,7 +93,7 @@ class ReproductionTests(unittest.TestCase):
                    "n_transitions": expected["n_transitions"],
                    "I_common_rows": common, "null_mean": common - adjusted,
                    "I_common_minus_null": adjusted, "n_null_draws": 200,
-                   "p_permutation_common_rows": 1 / 201}
+                   }
             for destination, source in (("rise", "formation_pathway"),
                                         ("fall", "recovery_pathway")):
                 states = expected[source]
@@ -114,7 +114,6 @@ class ReproductionTests(unittest.TestCase):
                 "I_common_rows": common, "permutation_baseline": common - adjusted,
                 "I_common_minus_null": adjusted,
                 "I_common_minus_null_display": expected["I_common_minus_null"],
-                "p_permutation_common_rows": 1 / 201,
             })
         (self.output / "figures").mkdir()
         (self.output / "figures/table2_irreversibility.json").write_text(json.dumps(table))
@@ -180,7 +179,13 @@ class ReproductionTests(unittest.TestCase):
         reference.write_text(json.dumps(archived))
         report = self.run_check()
         self.assertTrue(report["passed"])
-        self.assertEqual(len(report["checked_outputs"]), 13)
+        self.assertEqual(len(report["checked_outputs"]), 6)
+
+    def test_archived_matching_output_is_not_a_current_requirement(self):
+        self.complete_fixture()
+        (self.reference / "dynamics/occupancy_matching.json").write_text(
+            '{"historical":NaN}')
+        self.assertTrue(self.run_check()["passed"])
 
     def test_missing_late_output_is_a_failure(self):
         self.complete_fixture()

@@ -10,6 +10,9 @@ import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
+# Support both direct script execution and `python -m unittest` from the root.
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
 
 class ExternalSingaporeInputTests(unittest.TestCase):

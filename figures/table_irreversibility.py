@@ -133,9 +133,6 @@ def permutation_baselines(steps: pd.DataFrame, classes: list[str],
             "I_common_rows": finite_or_none(shared),
             "null_mean": finite_or_none(baseline),
             "I_common_minus_null": finite_or_none(shared - baseline),
-            "p_permutation_common_rows": (
-                float((1 + np.count_nonzero(np.asarray(null) >= shared))
-                      / (1 + len(null))) if null else None),
             "n_null_draws": len(null),
         }
     return out
@@ -216,7 +213,6 @@ def build_report(frames: pd.DataFrame, *, classes: list[str] | None = None,
             "I_common_minus_null": row["I_common_minus_null"],
             "I_common_minus_null_display": manuscript_adjustment(
                 row["I_common_minus_null"]),
-            "p_permutation_common_rows": row["p_permutation_common_rows"],
         })
     return {
         "common_rows": [STATES[i] for i in rows],

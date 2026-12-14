@@ -1,4 +1,6 @@
-"""S6b - matrix-level I_asym by within-city alpha tercile (paper definition).
+"""Optional historical diagnostic; not a current-manuscript result.
+
+S6b - matrix-level I_asym by within-city alpha tercile (paper definition).
 
 Per-event I_asym rests on ~1-2 source rows per event, so its noise could hide
 an alpha effect. This check keeps the paper's matrix statistic: within each
@@ -9,7 +11,7 @@ rows with >= 50 transitions in each phase in all three terciles (identical
 rows across terciles); each tercile is corrected by its own 200-draw
 phase-label permutation baseline (J_t = I_t - base_t). The contrast
 D = J_T3 - J_T1 (most meshed minus most open) gets a 500-draw event bootstrap
-within terciles, rows and baselines fixed (as Fig 8c).
+within terciles, rows and baselines fixed (as the S3 phase contrast).
 Output: out/tercile_matrix/<city>.json
 """
 import argparse
@@ -29,7 +31,7 @@ OUT = C.OUT / "tercile_matrix"
 def rank_rt(x, seed=C.SEED):
     """Within-city rank with ties broken at random (seeded). Event tables are
     sorted by (day, cles_id), so rank(method="first") alone would split tied
-    alpha values (mostly zeros) by date (audit 2026-10-29)."""
+    alpha values (mostly zeros) by date."""
     return x.sample(frac=1.0, random_state=seed).rank(method="first").reindex(x.index)
 
 

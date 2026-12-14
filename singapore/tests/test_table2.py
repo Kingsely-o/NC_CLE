@@ -95,7 +95,8 @@ class Table2Tests(unittest.TestCase):
         self.assertAlmostEqual(row["null_mean"], np.mean(null))
         self.assertAlmostEqual(row["I_common_minus_null"], 1 - np.mean(null))
         self.assertEqual(row["n_null_draws"], 16)
-        self.assertAlmostEqual(row["p_permutation_common_rows"], 1 / 17)
+        self.assertNotIn("p_permutation_common_rows", row)
+        self.assertNotIn("p_permutation_common_rows", report["table_rows"][0])
 
     def test_manuscript_baseline_uses_historical_four_digit_source(self):
         # Organic's published +0.068 came through the archived 0.0675 JSON.

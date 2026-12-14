@@ -1,7 +1,8 @@
-"""Numbers behind Fig 8b / manuscript Fig 7b (class comparisons at K = 3..8)
-for the figure description. Same rows, order and colour rule as fig8.py
-panel_b. Output: out/FIG7B_FACTS.md, out/fig7b_facts.json.
-Usage: python s6f_fig7b_facts.py
+"""Class comparisons at K = 3..8 (optional diagnostic, outside the current numbered manuscript, and the
+supplementary figure): counts per K. Same rows, order and colour rule as
+figS_k_sensitivity.py. Output: out/K_SENSITIVITY_FACTS.md,
+out/k_sensitivity_facts.json.
+Usage: python s6f_k_sensitivity_facts.py
 """
 import json
 import sys
@@ -19,7 +20,7 @@ MET = F.load_metrics()
 
 
 def cell(v, key, null):
-    """'exp' / 'opp' / 'unc' / 'na' exactly as fig8.cell_colour (expect_gt=True)."""
+    """'exp' / 'opp' / 'unc' / 'na' exactly as figS_k_sensitivity.cell_colour (expect_gt=True)."""
     if not v.get("ok"):
         return "na", None
     est = v.get("Q") if key == "diversity" else v.get("delta")
@@ -36,6 +37,8 @@ def cell(v, key, null):
 def main():
     rows = S[S.k_star.notna() & (S.eligible_cg == True)].copy()      # noqa: E712
     rows["k_star"] = rows.k_star.astype(int)
+    rows["delta"] = [MET[city].get("phase", {}).get(str(int(k)), {}).get("delta", np.nan)
+                     for city, k in zip(rows.city, rows.k_star)]
     rows = rows.sort_values(["k_star", "delta"], ascending=[True, False]).reset_index(drop=True)
     out = {"n_cities": len(rows), "k_star_counts": rows.k_star.value_counts().sort_index().to_dict()}
     names = pd.read_csv(C.CITIES_CSV).set_index("city_dir").city_name
@@ -61,8 +64,8 @@ def main():
                     "n_cities_side_all_K": len(allk_side),
                     "n_cities_any_opp": len(any_opp), "n_cities_any_exp": len(any_exp),
                     "cells_total": {t: sum(tab[k][t] for k in C.KRANGE) for t in ("exp", "opp", "unc", "na")}}
-    (C.OUT / "fig7b_facts.json").write_text(json.dumps(out, indent=1, default=int))
-    L = ["# Fig 7b facts (class comparisons at K = 3..8)", "",
+    (C.OUT / "k_sensitivity_facts.json").write_text(json.dumps(out, indent=1, default=int))
+    L = ["# Class comparisons at K = 3..8", "",
          f"Cities: {out['n_cities']}; selected-K blocks: {out['k_star_counts']}", ""]
     for key in ("diversity", "phase"):
         o = out[key]
@@ -77,7 +80,7 @@ def main():
               f"({', '.join(o['cities_exp_all_K'])})",
               f"- cities with point estimate on the expected side at every K: {o['n_cities_side_all_K']}",
               f"- cities with >=1 expected-direction cell: {o['n_cities_any_exp']}; with >=1 opposite cell: {o['n_cities_any_opp']}", ""]
-    (C.OUT / "FIG7B_FACTS.md").write_text("\n".join(L))
+    (C.OUT / "K_SENSITIVITY_FACTS.md").write_text("\n".join(L))
     print("\n".join(L))
 
 

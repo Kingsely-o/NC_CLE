@@ -1,13 +1,15 @@
-"""S6 aggregate - local meshedness alpha vs event-level I_asym, 100 cities.
+"""Optional historical diagnostic; not a current-manuscript result.
 
-Pre-specified (2026-10-29, before looking at the 100-city results):
+S6 aggregate - local meshedness alpha vs event-level I_asym, 100 cities.
+
+Pre-specified before the 100-city results were examined:
   outcome   J_e = event I_asym minus its own phase-label permutation baseline,
             at the city's selected K (S6); raw I_e reported alongside
   pooled    all events with alpha and J: alpha bins (alpha = 0 its own bin,
             positive alpha in 19 quantile bins), mean J and I per bin. Raw alpha
-            mixes cities whose reporting networks differ in resolution, so the
+            mixes cities whose road-network representations differ in detail, so the
             pooled picture is descriptive only.
-  within    cities eligible for Fig 8a (alpha_elig) with a state model:
+  within    cities eligible for the meshedness analyses (alpha_elig) with a state model:
             (i) Spearman rho(alpha, J);
             (ii) OLS J ~ z(alpha) + log n_span + log(1+peak km2) + sin/cos peak
                  hour + weekend, SEs clustered on 2 km sites; beta = change in
@@ -39,7 +41,7 @@ MIN_EV = 100
 def rank_rt(x, seed=C.SEED):
     """Within-city rank with ties broken at random (seeded). Event tables are
     sorted by (day, cles_id), so rank(method="first") alone would split tied
-    alpha values (mostly zeros) by date (audit 2026-10-29)."""
+    alpha values (mostly zeros) by date."""
     return x.sample(frac=1.0, random_state=seed).rank(method="first").reindex(x.index)
 
 
@@ -257,7 +259,7 @@ def write_md(o):
          f"- row-weighted J: {fmt(o['within_Jw'])}",
          f"- events with >= 2 common rows: {fmt(o['within_J_rows2'])}",
          f"- without birth and dissolution transitions (J_nd): {fmt(o['within_J_nd'])}", "",
-         "Endpoint convention (audit 2026-10-29): events have no internal gaps, so the "
+         "Endpoint convention: events have no internal gaps, so the "
          "dissolution step is the only transition into S0 and is always recovery. "
          f"{o['endpoint']['share_nrec1']:.1%} of events with J have a recovery phase of that single step "
          f"(I = {o['endpoint']['I_nrec1_values']}) and carry {o['endpoint']['share_of_sumJ']:.0%} of summed J; "
