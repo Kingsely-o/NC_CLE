@@ -1,0 +1,114 @@
+{
+  "scope": "ten-event descriptive example; not full-paper reproduction",
+  "n_events": 10,
+  "n_frames": 80,
+  "class_counts": {
+    "linear_corridor": 2,
+    "radial": 2,
+    "mixed_chaotic": 2,
+    "organic": 2,
+    "grid_like": 2
+  },
+  "events": [
+    {
+      "event_id": "2026-04-28_00049",
+      "class": "linear_corridor",
+      "n_frames": 8,
+      "n_active_frames": 4,
+      "alpha": 0.1243611584327086,
+      "peak_cov_km": 1.590016059577465,
+      "dominance_share": 1.0,
+      "distinct_active_states": 2
+    },
+    {
+      "event_id": "2026-04-30_00014",
+      "class": "linear_corridor",
+      "n_frames": 8,
+      "n_active_frames": 4,
+      "alpha": 0.1289640591966173,
+      "peak_cov_km": 0.2325316099449992,
+      "dominance_share": 0.25,
+      "distinct_active_states": 2
+    },
+    {
+      "event_id": "2026-04-28_00076",
+      "class": "radial",
+      "n_frames": 8,
+      "n_active_frames": 5,
+      "alpha": 0.0996677740863787,
+      "peak_cov_km": 1.6648242473602295,
+      "dominance_share": 1.0,
+      "distinct_active_states": 2
+    },
+    {
+      "event_id": "2026-04-29_00102",
+      "class": "radial",
+      "n_frames": 8,
+      "n_active_frames": 5,
+      "alpha": 0.1159420289855072,
+      "peak_cov_km": 0.7012960128486156,
+      "dominance_share": 0.6,
+      "distinct_active_states": 1
+    },
+    {
+      "event_id": "2026-04-20_00004",
+      "class": "mixed_chaotic",
+      "n_frames": 8,
+      "n_active_frames": 6,
+      "alpha": 0.1224489795918367,
+      "peak_cov_km": 1.6268585789948702,
+      "dominance_share": 1.0,
+      "distinct_active_states": 1
+    },
+    {
+      "event_id": "2026-05-18_00056",
+      "class": "mixed_chaotic",
+      "n_frames": 8,
+      "n_active_frames": 4,
+      "alpha": 0.1028277634961439,
+      "peak_cov_km": 0.4439991023391485,
+      "dominance_share": 1.0,
+      "distinct_active_states": 1
+    },
+    {
+      "event_id": "2026-04-24_00001",
+      "class": "organic",
+      "n_frames": 8,
+      "n_active_frames": 5,
+      "alpha": 0.0895915678524374,
+      "peak_cov_km": 0.2531835320405662,
+      "dominance_share": 0.4,
+      "distinct_active_states": 1
+    },
+    {
+      "event_id": "2026-04-25_00048",
+      "class": "organic",
+      "n_frames": 8,
+      "n_active_frames": 5,
+      "alpha": 0.1262135922330097,
+      "peak_cov_km": 1.6553960070014,
+      "dominance_share": 0.6,
+      "distinct_active_states": 2
+    },
+    {
+      "event_id": "2026-04-23_00009",
+      "class": "grid_like",
+      "n_frames": 8,
+      "n_active_frames": 4,
+      "alpha": 0.2974504249291784,
+      "peak_cov_km": 0.2233610162511468,
+      "dominance_share": 1.0,
+      "distinct_active_states": 1
+    },
+    {
+      "event_id": "2026-05-01_00031",
+      "class": "grid_like",
+      "n_frames": 8,
+      "n_active_frames": 5,
+      "alpha": 0.2408963585434173,
+      "peak_cov_km": 0.1930339373648166,
+      "dominance_share": 1.0,
+      "distinct_active_states": 1
+    }
+  ]
+}

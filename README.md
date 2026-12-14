@@ -19,20 +19,60 @@ States are learned independently within each external city. Singapore is a
 separate reference and never enters the 100-city denominators. Its K=5 is a
 fallback selection (ARI 0.680), an operational description of configurations.
 
-## Install and examples
+## System requirements
+
+- **Operating system.** Tested on macOS 15 (Apple M1 Pro, arm64). The code is
+  pure Python; the shell runners also need Bash and `xargs` (Linux, macOS or
+  WSL). Linux and Windows are not part of the recorded tests.
+- **Software.** Python 3.10 with the versions pinned in
+  `cle100_repro/requirements.txt`: numpy 2.2.6, pandas 2.3.3, pyarrow 23.0.1,
+  scipy 1.15.3, scikit-learn 1.7.2, statsmodels 0.14.6 and matplotlib 3.10.8.
+  Tested with Python 3.10.14 (14 December 2026) and 3.10.19 (14 November 2026).
+  The root `requirements.txt` gives lower bounds for the historical entry points
+  only.
+- **Hardware.** No non-standard hardware and no GPU. The demos run on any
+  desktop or laptop; the full 100-city workflow processes cities in parallel
+  (`NJOBS`).
+
+## Installation
 
 ```bash
+git clone https://github.com/Kingsely-o/NC_CLE.git
+cd NC_CLE
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r cle100_repro/requirements.txt
-python -m singapore.demo
-python cle100_repro/demo.py
 ```
 
-The raw-geometry routes for Figs.1–2 and S2 have additional requirements in
-`paper_visuals/requirements.txt`.
+Installing the pinned packages into a new environment took 33 s on a MacBook
+Pro (M1 Pro, 16 GB) with the pip cache disabled. The raw-geometry routes for
+Figs.1–2 and S2 have additional requirements in `paper_visuals/requirements.txt`.
 
-## Full analyses
+## Demo
+
+```bash
+python -m singapore.demo > singapore_demo.json
+diff singapore_demo.json docs/expected_output/singapore_demo.json
+python cle100_repro/demo.py > cle100_demo.json
+diff cle100_demo.json docs/expected_output/cle100_demo.json
+```
+
+Each demo prints a JSON summary and writes no other file; `diff` prints nothing
+when the output matches the expected output. On the test machine the Singapore
+demo finished in 0.03 s and the external-city demo in 1.3 s.
+
+- `singapore.demo` checks the ten example events against
+  `singapore/examples/manifest.json` and reports, per event, its network class,
+  frame and active-frame counts, meshedness, peak extent, dominance share and
+  number of distinct active states.
+- `cle100_repro/demo.py` reports, for the Chicago and Paris examples, the input
+  schemas, the six descriptors and a preview of the frame-ordered descriptor
+  rows that enter state learning.
+
+The demos check inputs and show the data structures. They do not fit states or
+compute the paper's estimates; those come from the full analyses below.
+
+## Instructions for use: full analyses
 
 With separately supplied matching processed inputs:
 
