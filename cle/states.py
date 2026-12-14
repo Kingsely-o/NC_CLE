@@ -177,10 +177,10 @@ def tag_states(catalog: pd.DataFrame) -> dict:
 
 
 def family_of(tag: str) -> str:
-    """Collapse a fine state tag to its coarse morphological family.
+    """Collapse a fine state tag to a coarse family by size and shape.
 
-    The four families are the structure that survives below the
-    pre-registered stability floor; a finer K sub-resolves within them.
+    The family is recorded in the state catalogue for reference only; the
+    analyses use the fitted states themselves.
     """
     if tag in ("branched_fragment", "branched_corridor"):
         return "branched"

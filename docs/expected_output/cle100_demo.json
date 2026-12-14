@@ -28,13 +28,6 @@
           "template": "object",
           "alpha": "float64",
           "site": "object"
-        },
-        "substrate_skel": {
-          "day": "object",
-          "cles_id": "int64",
-          "template": "object",
-          "alpha": "float64",
-          "site": "object"
         }
       },
       "descriptor_columns": [
@@ -103,13 +96,6 @@
           "n_active": "int64"
         },
         "substrate": {
-          "day": "object",
-          "cles_id": "int64",
-          "template": "object",
-          "alpha": "float64",
-          "site": "object"
-        },
-        "substrate_skel": {
           "day": "object",
           "cles_id": "int64",
           "template": "object",

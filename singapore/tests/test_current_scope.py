@@ -11,7 +11,6 @@ import pandas as pd
 from singapore import check_reproduction as checker
 from singapore import figS3_model_order
 from analysis import current_manuscript
-from analysis import asymmetry_class_contrasts as historical_contrasts
 from singapore.tests.test_table2 import transition_events
 
 
@@ -47,7 +46,7 @@ class CurrentScopeTests(unittest.TestCase):
             self.assertEqual(result["ci95_joint_day_bootstrap"], [0.0, 0.0])
             self.assertEqual(result["baseline_adjusted_difference"], 0.0)
 
-    def test_skipped_tests_preserve_the_historical_rng_state(self):
+    def test_archived_draws_are_the_documented_shuffles(self):
         rows = []
         for klass in ("linear_corridor", "grid_like"):
             rows.extend(transition_events(klass, "S0", "S1", "S1", prefix=klass))
@@ -55,35 +54,36 @@ class CurrentScopeTests(unittest.TestCase):
         events = steps.groupby("event_id")["klass"].first().to_frame(
             "dominant_substrate_type")
         events["peak_cov_km"] = np.arange(len(events)) + 1.0
-        original, current = np.random.default_rng(42), np.random.default_rng(42)
-        with patch.object(historical_contrasts, "BOOTSTRAP_DRAWS", 4), \
-             patch.object(historical_contrasts, "PERMUTATION_DRAWS", 3):
-            historical_contrasts.pair_contrast(
-                steps, events, "linear_corridor", "grid_like", [0], original)
-        for _ in range(4):
-            current.choice(1, 1, replace=True)
-        current_manuscript.advance_archived_rng(current, steps, events, 3)
-        self.assertEqual(current.bit_generator.state, original.bit_generator.state)
+        draws = 3
+        expected, current = np.random.default_rng(42), np.random.default_rng(42)
+        n_events = steps["event_id"].nunique()
+        order = np.arange(n_events)
+        for _ in range(draws):          # event-label shuffles
+            expected.shuffle(order)
+        quartile_sizes = pd.qcut(events["peak_cov_km"], 4, labels=False).value_counts().sort_index()
+        for _ in range(draws):          # size-stratified shuffles
+            for count in quartile_sizes:
+                expected.permutation(int(count))
+        current_manuscript.advance_archived_rng(current, steps, events, draws)
+        self.assertEqual(current.bit_generator.state, expected.bit_generator.state)
 
-    def test_acceptance_inventory_excludes_removed_analyses(self):
+    def test_acceptance_inventory(self):
         self.assertEqual(checker.DYNAMICS_FILES,
                          ("current_manuscript.json", "event_dynamics_table.csv"))
 
-    def test_current_runner_does_not_invoke_historical_modules(self):
+    def test_runner_invokes_every_manuscript_producer(self):
         runner = (Path(__file__).parents[1] / "run_all.sh").read_text()
-        for removed in ("occupancy_matching", "asymmetry_class_contrasts",
-                        "glm_robustness", "regime_dominance_tests"):
-            self.assertNotIn(removed, runner)
-        self.assertIn("analysis.current_manuscript", runner)
+        for module in ("figures.table_irreversibility", "analysis.current_manuscript",
+                       "analysis.dwell_asymmetry", "analysis.network_configuration",
+                       "analysis.k_sensitivity", "analysis.model_order_battery"):
+            self.assertIn(module, runner)
 
-    def test_s3_preserves_curves_without_p_value_annotations(self):
+    def test_s3_draws_the_sensitivity_curves_with_manuscript_labels(self):
         with tempfile.TemporaryDirectory() as folder:
             directory = Path(folder)
             source = Path(__file__).parents[1]
             sensitivity = pd.read_csv(source / "reference/model_order/k_sensitivity.csv")
-            # Dropping the obsolete column must still allow a complete redraw.
-            sensitivity.drop(columns="p_linear_lt_grid").to_csv(
-                directory / "k_sensitivity.csv", index=False)
+            sensitivity.to_csv(directory / "k_sensitivity.csv", index=False)
             captured = []
             with patch.object(figS3_model_order, "STATE", source / "data/state"), \
                  patch.object(figS3_model_order, "ROB", directory), \
@@ -91,11 +91,13 @@ class CurrentScopeTests(unittest.TestCase):
                  patch.object(plt.Figure, "savefig", autospec=True,
                               side_effect=lambda figure, *a, **k: captured.append(figure)):
                 figS3_model_order.fig_model_order()
-            figure = captured[0]
-            axes = figure.axes[1]
+            axes = captured[0].axes[1]
             self.assertEqual(len(axes.lines), 5)
             for line, klass in zip(axes.lines, figS3_model_order.ORDER):
                 self.assertEqual(list(line.get_ydata()), list(sensitivity[klass]))
+            labels = [text.get_text() for text in axes.get_legend().get_texts()]
+            self.assertEqual(labels, ["Corridor", "Radial", "Mixed", "Organic", "Gridded"])
+            self.assertEqual(axes.get_ylabel(), "distinct states per event")
             self.assertFalse(any(t.get_text() == "p" for t in axes.texts))
 
 

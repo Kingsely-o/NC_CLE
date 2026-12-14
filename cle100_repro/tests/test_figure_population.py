@@ -18,8 +18,8 @@ class FigurePopulationTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "event_iasym").mkdir()
         pd.DataFrame([
-            {"city": "A", "status": "ok", "rank_events": 1, "n_events": 2},
-            {"city": "B", "status": "ok", "rank_events": 2, "n_events": 1},
+            {"city": "A", "n_events": 2},
+            {"city": "B", "n_events": 1},
         ]).to_csv(self.root / "cities_summary.csv", index=False)
         self.a = pd.DataFrame({"city": ["A", "A"], "day": ["2026-02-02"] * 2,
                                "cles_id": [1, 2], "cls": ["Corridor", "Organic"],

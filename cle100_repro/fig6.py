@@ -32,10 +32,12 @@ from figstyle import plt
 from singapore_ref import SG
 
 S = pd.read_csv(C.OUT / "cities_summary.csv")
-S = S[(S.status == "ok") & (S.rank_events <= C.NCITY)].reset_index(drop=True)
 S[["lat", "lng"]] = S[["lat", "lng"]].round(4)        # city coordinates, 4 decimals
+S["city_name"] = S.city.map(pd.read_csv(C.CITIES_CSV).set_index("city_dir").city_name)
 WORLD = F.load_world()
-S = S.sort_values(["alpha_med", "alpha_q75", "alpha_zero", "city"],
+# increasing median meshedness; ties: increasing upper quartile, decreasing zero
+# fraction, then alphabetical city name (Supplementary Note 8)
+S = S.sort_values(["alpha_med", "alpha_q75", "alpha_zero", "city_name"],
                   ascending=[True, True, False, True]).reset_index(drop=True)
 S["rank"] = np.arange(1, len(S) + 1)
 N = len(S)
@@ -269,7 +271,7 @@ def panel_b(fig):
 def strips(fig):
     x = S["rank"].to_numpy()
     ak = ax_mm(fig, LB_X0, K_Y0, LB_X1, K_Y1)
-    for xi, k, fb in zip(x, S.k_star, S.k_fallback.fillna(False)):
+    for xi, k, fb in zip(x, S.k_star, S.k_fallback.eq(True)):
         if pd.notna(k):
             ak.add_patch(Rectangle((xi - 0.5, 0), 1, 1, facecolor=F.K_COLORS[int(k)], lw=0))
             if bool(fb):
@@ -303,7 +305,7 @@ def panel_c(fig):
     sg = ax_mm(fig, SG_X0, C_Y0, SG_X1, C_Y1)
     b = 0.0
     for c in CLS:
-        h = SG["class_share"].get(c, 0.0) * 100     # paper: five classes, tributary set aside
+        h = SG["class_share"].get(c, 0.0) * 100     # five classes; Tributary set aside
         if h > 0:
             sg.bar([0], [h], bottom=b, width=1.0, color=C.CLASS_COLOR[c], lw=0)
         b += h
@@ -394,7 +396,7 @@ def main():
         fig.savefig(C.FIGS / f"fig6.{ext}")
     print(f"saved {C.FIGS.relative_to(C.ROOT)}/fig6.pdf/.png/.svg and "
           f"{C.OUT.relative_to(C.ROOT)}/fig6d_class_summary.csv "
-          f"({N} cities, variant '{C.VARIANT or 'main'}', {W:.0f} x {H:.1f} mm)")
+          f"({N} cities, {W:.0f} x {H:.1f} mm)")
 
 
 if __name__ == "__main__":

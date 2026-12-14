@@ -1,7 +1,7 @@
 """Draw current SI figures from separately supplied full derived tables.
 
 Fig.S2 requires external road geometry and raw observations; see paper_visuals.
-Fig.S3 uses frozen model-order sensitivity results rather than refitting K.
+Fig.S3b reads the K-sensitivity table written by analysis.k_sensitivity.
 """
 import shutil
 

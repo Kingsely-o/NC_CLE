@@ -1,6 +1,6 @@
-# Exact Main Fig. 1 / Fig. 2 and Supplementary Fig. 2 plotting sources
+# Event reconstruction, local-network signatures and Figs. 1, 2 and S2
 
-This directory packages the drawing sources used for the current `manuscript_1028` artwork. It is separate from the general analysis/plotting examples elsewhere in the repository. Only the five fixed exemplars and small aggregate summaries are published. Complete event tables, raw speed snapshots, per-road observations, and full road GIS data remain external.
+This directory packages the event reconstruction from raw speed-band snapshots, the local-network signatures (Supplementary Notes 4 and 5), the cycle-geometry check of Supplementary Note 3 and the drawing sources of Main Figs. 1 and 2 and Supplementary Fig. 2. It is separate from the general analysis/plotting examples elsewhere in the repository. Only the five fixed exemplars and small aggregate summaries are published. Complete event tables, raw speed snapshots, per-road observations, and full road GIS data remain external.
 
 ## What is reproduced
 
@@ -12,9 +12,11 @@ This directory packages the drawing sources used for the current `manuscript_102
 | Fig. 2 six individual cards | Original chronological card plotter, anatomy-card plotter, episode reconstruction and low-level raw-reading code | Regenerating map snapshots requires the external graph, free-flow vector and five complete original observation days. This full raw-data reconstruction has not been represented as a bundled-data result. |
 | Fig. 2 montage | Montage source plus six frozen, rendered reference cards | Reassembly from reference cards is pixel-identical to the current figure. This verifies assembly only, not raw-to-card reconstruction. |
 | Reference PNGs | Exact current Main Fig. 1 / Fig. 2 PNGs under `reference/` | Frozen artwork for comparison, not outputs claimed to have been rebuilt during packaging. |
+| Local-network signatures (Supplementary Notes 4, 5) | `pipeline/state/substrate_signatures.py`: footprint-buffer and onset-disc descriptors and meshedness | Needs the raw snapshots and road graph. Its descriptor functions reproduce all 36 onset-disc columns of the 103-day table from the road graph (max abs diff 7e-15); classes then come from `python -m analysis.classify_substrate`. |
+| Cycle geometry (Supplementary Note 3) | `pipeline/state/ring_geometry.py`; aggregate output `reference/ring_geometry.json` | Needs the raw snapshots, road graph and full frame-state table. The reference gives the S2 median cycle extent (14 m) and the share of looped frames closed only by paired carriageways (48.8%). |
 | Supplementary Fig. 2 state gallery | Original gallery plotter, unchanged six-descriptor calculation, state catalog and normalization bounds | Source/schema validation only. Full-corpus frame table and the original raw days selected from that table are external; the five Main Fig. 2 exemplars are insufficient. No gallery output is regenerated or copied in this release. |
 
-`PROVENANCE.json` records source and release hashes, selected columns/events, and reference-artwork hashes. The v9 Fig. 1 vector PDF and the frozen manuscript original have the same SHA256 (`94ffc13d74edc0341d5c5a3ec936e2053a722171df343b3e4f9cfd8801da07ff`). The manuscript Fig. 1 PNG is a 300-dpi conversion of that frozen vector; the v9 plotter's native PNG is 600 dpi, so the PNG byte hashes are not expected to match. Fig. 2's native PNG matches the current manuscript byte-for-byte.
+`PROVENANCE.json` records source and release hashes, selected columns/events, and reference-artwork hashes. Rebuilt with the external inputs, the Fig. 1 vector PDF renders pixel-identically to the frozen manuscript original (SHA256 `94ffc13d74edc0341d5c5a3ec936e2053a722171df343b3e4f9cfd8801da07ff`); the bytes differ only in the PDF creation date. The manuscript Fig. 1 PNG is a 300-dpi conversion of that vector; the plotter's native PNG is 600 dpi, so the PNG byte hashes are not expected to match. Fig. 2's native PNG matches the current manuscript byte-for-byte.
 
 ## Install and run from the repository root
 
@@ -24,22 +26,22 @@ Use Python 3.10 or later and install this directory's small dependency list:
 python -m pip install -r paper_visuals/requirements.txt
 
 # Runs from the bundled five-exemplar subset:
-python paper_visuals/figures/v9/make_fig2_chrono_v9.py --sequences-only
+python paper_visuals/figures/fig2_lifecycle_cards.py --sequences-only
 
 # The full Fig. 1 signature table is external, not a repository sample:
 PAPER_VISUALS_SIGNATURES="$FULL_FIG1_SIGNATURES" \
-  python paper_visuals/figures/v9/make_fig1_v9.py --distributions-only
+  python paper_visuals/figures/fig1_study_area.py --distributions-only
 
 # Reassemble already-rendered artwork; does not reconstruct observations:
 PAPER_VISUALS_CARD_DIR=paper_visuals/reference/cards \
-  python paper_visuals/figures/v9/make_fig2_montage_v9.py
+  python paper_visuals/figures/fig2_montage.py
 
 python paper_visuals/verify_release.py
 
 # Gallery interface/schema checks only; no raw maps are reconstructed:
-python paper_visuals/figures/v5/make_state_gallery.py --help
+python paper_visuals/figures/figS2_state_gallery.py --help
 # Supply your full-corpus table for this check:
-python paper_visuals/figures/v5/make_state_gallery.py \
+python paper_visuals/figures/figS2_state_gallery.py \
   --frame-table "$FULL_FRAME_TABLE" --check-inputs
 ```
 
@@ -54,12 +56,12 @@ or replaced by a renamed sample, and its old in-repository filename is ignored
 by Git. Set `LTA_CLE_ROOT` to a locally supplied upstream data directory with:
 
 ```text
-external_data/
+<LTA_CLE_ROOT>/
   artifacts/base_full/graph.pkl
   artifacts/base_full/v_ff.npz
 ```
 
-The graph must be the original matching graph, including link order, endpoints, segment geometry, node adjacency, lengths and link IDs. `v_ff.npz` contains the matching `v_ff` vector. Use only a locally generated or otherwise trusted `graph.pkl`: the preserved upstream loader uses Python pickle. The original `legacy_cle.road_graph.build()` and `legacy_cle.congestion.freeflow_from_samples()` implementations are retained, but the observed inputs and original full calibration sample are not distributed. Rebuilding an approximate graph/free-flow vector does not establish exact reproduction of the current event identities or artwork.
+The graph must be the original matching graph, including link order, endpoints, segment geometry, node adjacency, lengths and link IDs. `v_ff.npz` contains the matching `v_ff` vector. Use only a locally generated or otherwise trusted `graph.pkl`: the preserved upstream loader uses Python pickle. The original `cle_upstream.road_graph.build()` and `cle_upstream.congestion.freeflow_from_samples()` implementations are retained, but the observed inputs and original full calibration sample are not distributed. Rebuilding an approximate graph/free-flow vector does not establish exact reproduction of the current event identities or artwork.
 
 Set `LTA_TRAFFIC_SPEED_BANDS` to the externally supplied original JSON snapshot tree:
 
@@ -77,15 +79,15 @@ These must be the complete original days at the original sampling/order, not jus
 After setting the external signature, graph, and speed-input environment variables, run:
 
 ```bash
-python paper_visuals/figures/v9/make_fig1_v9.py
-python paper_visuals/figures/v8/make_fig1_anatomy_card_v8.py
-python paper_visuals/figures/v9/make_fig2_chrono_v9.py
-python paper_visuals/figures/v9/make_fig2_montage_v9.py
+python paper_visuals/figures/fig1_study_area.py
+python paper_visuals/figures/fig2_anatomy_card.py
+python paper_visuals/figures/fig2_lifecycle_cards.py
+python paper_visuals/figures/fig2_montage.py
 ```
 
-The original v9 montage used the anatomy card rendered by the v8 source. Therefore that v8 script is included and its output is directed to the common `generated/v9/cards/` directory. The original layout dimensions, five selected events, chronological runs, state labels, and phase-arrow rules are retained.
+`fig2_anatomy_card.py` renders card a and `fig2_lifecycle_cards.py` renders cards b-f, both into `generated/cards/`; `fig2_montage.py` assembles them. The original layout dimensions, five selected events, chronological runs, state labels, and phase-arrow rules are retained.
 
-Supplementary Fig. 2 additionally needs the **full-corpus** `frame_state_table.csv.gz` to rank observation days for every state, rather than the released 203-row exemplar subset. Use `--frame-table` or point `CLE_STATE_OUT` at your full state-output directory. The provided `data/state_pipeline_summary.json` contains **only normalization_bounds**, extracted unchanged from the source summary; historical K-selection prose/metadata was deliberately not copied. The original gallery reads the actual states from `state_catalog.csv`; its stale `K=8` docstring has been removed. The v5 source gallery PDF matches the frozen manuscript Fig.S2 vector SHA256 `17fe9e3387e9957a475ddc1f73dfe28d12c5aaf9882c72c3b137e49fd47d0441`. Rebuilding it needs the external raw observations for the highest-count days determined by the full frame table, not merely the five Main Fig. 2 days. `--check-inputs` validates catalog/bounds and the full table's column schema, without reading its full contents or loading raw data/geometry; it intentionally fails on the bundled partial table because that table lacks `day`.
+Supplementary Fig. 2 additionally needs the **full-corpus** `frame_state_table.csv.gz` to rank observation days for every state, rather than the released 203-row exemplar subset. Use `--frame-table` or point `CLE_STATE_OUT` at your full state-output directory. The provided `data/state_pipeline_summary.json` contains **only normalization_bounds**, extracted unchanged from the source summary; historical K-selection prose/metadata was deliberately not copied. The original gallery reads the actual states from `state_catalog.csv`; its stale `K=8` docstring has been removed. The gallery source's PDF matches the frozen manuscript Fig. S2 vector SHA256 `17fe9e3387e9957a475ddc1f73dfe28d12c5aaf9882c72c3b137e49fd47d0441`. Rebuilding it needs the external raw observations for the highest-count days determined by the full frame table, not merely the five Main Fig. 2 days. `--check-inputs` validates catalog/bounds and the full table's column schema, without reading its full contents or loading raw data/geometry; it intentionally fails on the bundled partial table because that table lacks `day`.
 
 ## Configuration
 
@@ -94,34 +96,38 @@ Supplementary Fig. 2 additionally needs the **full-corpus** `frame_state_table.c
 | `PAPER_VISUALS_STATE_DIR` | `paper_visuals/data/`; small state catalog and five-exemplar frame-state table |
 | `PAPER_VISUALS_SIGNATURES` | Required external complete 8,947-event signature CSV for Fig. 1; no repository default |
 | `CLE_STATE_OUT` | Gallery-only override for the complete state-output directory; takes precedence over `PAPER_VISUALS_STATE_DIR` in that script |
-| `PAPER_VISUALS_OUTPUT_DIR` | `paper_visuals/generated/`; output root, with v9 subdirectory |
+| `PAPER_VISUALS_OUTPUT_DIR` | `paper_visuals/generated/`; output root (`fig1/`, `cards/`, `figS2/`) |
 | `PAPER_VISUALS_EXPORT_DIR` | `paper_visuals/generated/export/`; secondary Fig. 1 export copy |
-| `PAPER_VISUALS_CARD_DIR` | Output root's `v9/cards/`; input cards for montage |
-| `LTA_CLE_ROOT` | `paper_visuals/external_data/`; externally supplied graph/free-flow artifacts and optional historical caches |
+| `PAPER_VISUALS_CARD_DIR` | Output root's `cards/`; input cards for the montage |
+| `LTA_CLE_ROOT` | `paper_visuals/external_data/`; folder holding `artifacts/base_full/{graph.pkl,v_ff.npz}` and optional caches |
 | `LTA_TRAFFIC_SPEED_BANDS` | `LTA_CLE_ROOT/raw/traffic_speed_bands/`; external raw snapshot tree |
-| `FIG1_V9_CACHE` | Unset; optional external projected road-segment NPZ. If absent, the original graph-loading/projection code runs; if configured, the first run creates this cache. |
+| `FIG1_SEGMENT_CACHE` | Unset; optional external projected road-segment NPZ. If absent, the original graph-loading/projection code runs; if configured, the first run creates this cache. |
 
-The old candidate-search helper is included because the exact plotters import its graph loader and `draw_panel()`. Its standalone candidate-search entry point is historical and needs the full-corpus frame table, not the 203 bundled exemplar rows. Likewise, `run_state_pipeline.py` is preserved for its actual raw-to-episode call chain; this directory does not claim that rerunning its separate state-fitting entry point reproduces all manuscript analysis from the small plotting subset.
+`road_patches.py` is included because the plotters import its graph loader and `draw_panel()`. Its standalone entry point renders the candidate events from which the five exemplars were chosen and needs the full-corpus frame table, not the 203 bundled exemplar rows. Likewise, `run_state_pipeline.py` is preserved for its actual raw-to-episode call chain; this directory does not claim that rerunning its separate state-fitting entry point reproduces all manuscript analysis from the small plotting subset.
 
 ## Source/import map
 
 ```text
-figures/v9/make_fig1_v9.py
-  -> figures/v6/make_fig1_candidates.py::load_graph
+figures/fig1_study_area.py
+  -> figures/road_patches.py::load_graph
      -> pipeline/state/run_state_pipeline.py
-        -> _vendor/legacy_cle/{road_graph,detect,congestion,io_min}.py
+        -> _vendor/cle_upstream/{road_graph,detect,congestion,io_min}.py
 
-figures/v8/make_fig1_anatomy_card_v8.py
-figures/v9/make_fig2_chrono_v9.py
+figures/fig2_anatomy_card.py
+figures/fig2_lifecycle_cards.py
   -> same graph loader + draw_panel
   -> run_state_pipeline::{reconstruct_episodes,substrate_for_footprint}
 
-figures/v9/make_fig2_montage_v9.py
+figures/fig2_montage.py
   -> Pillow + the six rendered cards
 
-figures/v5/make_state_gallery.py
-  -> pipeline/state/v5_six_descriptor_states.py::{DESC,six_descriptors}
+figures/figS2_state_gallery.py
+  -> pipeline/state/six_descriptors.py::{DESC,six_descriptors}
   -> same raw episode reconstruction pipeline
+
+pipeline/state/substrate_signatures.py
+pipeline/state/ring_geometry.py
+  -> run_state_pipeline::{reconstruct_episodes,substrate_for_footprint}
 ```
 
-`legacy_cle` is isolated from the repository's separate `cle` analysis package to avoid import-name collisions. Original numerical/reconstruction functions are preserved; changes are limited to portable paths/import names, additional data-only entry points, common output locations, and correcting an old docstring typo from 6,947 to the actual 8,947 signature rows. Font availability and library versions can affect raster/vector rendering even with identical measurements; `VERIFICATION.json` records the environment used for the smoke checks.
+`cle_upstream` is isolated from the repository's separate `cle` analysis package to avoid import-name collisions. Original numerical/reconstruction functions are preserved; changes are limited to portable paths/import names, additional data-only entry points, common output locations, and correcting an old docstring typo from 6,947 to the actual 8,947 signature rows. Font availability and library versions can affect raster/vector rendering even with identical measurements; `VERIFICATION.json` records the environment used for the smoke checks.

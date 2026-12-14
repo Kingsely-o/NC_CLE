@@ -20,16 +20,15 @@ def inspect_examples():
     }
     for city in cities.itertuples(index=False):
         tables = {folder: pd.read_parquet(root / folder / f"{city.city_dir}.parquet")
-                  for folder in ("frames", "substrate", "substrate_skel")}
+                  for folder in ("frames", "substrate")}
         fr = tables["frames"].sort_values(["day", "cles_id", "frame_idx"])
         groups = fr.groupby(["day", "cles_id"])
         if groups.ngroups != 10 or not (groups.size() == groups.n_active.first()).all():
             raise ValueError(f"Expected ten complete events for {city.city_dir}")
         keys = set(groups.groups)
-        for folder in ("substrate", "substrate_skel"):
-            table = tables[folder]
-            if len(table) != 10 or set(zip(table.day, table.cles_id)) != keys:
-                raise ValueError(f"Mismatched example event keys: {city.city_dir}/{folder}")
+        table = tables["substrate"]
+        if len(table) != 10 or set(zip(table.day, table.cles_id)) != keys:
+            raise ValueError(f"Mismatched example event keys: {city.city_dir}/substrate")
         transformed = descriptors(fr, float(city.res_m))
         columns = ["day", "cles_id", "frame_idx", "minute", *C.FEATS]
         report["cities"][city.city_dir] = {

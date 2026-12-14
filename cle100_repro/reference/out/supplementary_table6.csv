@@ -1,0 +1,101 @@
+region,city,provider,events,K,C,G
+Africa,Cairo,Google,1744,4,100,832
+Africa,Cape Town,Google,566,3,266,77
+Africa,Johannesburg,Google,1418,3,365,207
+Africa,Lagos,Google,1305,5,728,99
+Africa,Nairobi,Google,1079,5,268,132
+East Asia,Beijing,Amap,1891,5,189,1533
+East Asia,Busan,Kakao,356,8*,39,127
+East Asia,Chengdu,Amap,847,7,155,502
+East Asia,Chongqing,Amap,1084,4,111,447
+East Asia,Guangzhou,Amap,1869,6,222,1084
+East Asia,Hangzhou,Amap,1437,8,164,1020
+East Asia,Hong Kong,Google,186,4,0,38
+East Asia,Nanjing,Amap,642,7,216,311
+East Asia,Osaka,Google,574,5,10,430
+East Asia,Seoul,Kakao,6863,4,175,2603
+East Asia,Shanghai,Amap,1549,7,218,890
+East Asia,Shenzhen,Amap,1060,3,209,452
+East Asia,Suzhou,Amap,645,8,78,465
+East Asia,Tianjin,Amap,284,5,42,161
+East Asia,Tokyo,Google,2992,5,112,1295
+East Asia,Wuhan,Amap,1015,4,179,540
+East Asia,Xian,Amap,673,5,73,534
+East Asia,Zhengzhou,Amap,722,6,101,524
+Europe,Amsterdam,Google,453,7,116,127
+Europe,Athens,Google,1176,3,397,153
+Europe,Barcelona,Google,688,4,157,71
+Europe,Berlin,Google,180,4,0,126
+Europe,Birmingham,Google,1758,4,286,536
+Europe,Brussels,Google,1293,4,297,223
+Europe,Hamburg,Google,647,6,161,194
+Europe,London,Google,2367,5,473,593
+Europe,Lyon,Google,963,3*,189,146
+Europe,Madrid,Google,742,8*,211,84
+Europe,Manchester,Google,1569,6*,280,431
+Europe,Marseille,Google,484,6,0,156
+Europe,Milan,Google,1438,4,328,584
+Europe,Moscow,Google,1030,8*,305,432
+Europe,Munich,Google,619,6,230,104
+Europe,Naples,Google,1240,5*,138,383
+Europe,Paris,Google,2409,4,4,652
+Europe,Rome,Google,1115,5,357,155
+Europe,Vienna,Google,792,8,70,85
+Europe,Warsaw,Google,419,5*,204,193
+Latin America,Bogotá,Google,1233,3,423,214
+Latin America,Brasília,Google,1121,6*,387,366
+Latin America,Buenos Aires,Google,412,8,0,306
+Latin America,Córdoba,Google,75,–,0,36
+Latin America,Guadalajara,Google,397,7,0,270
+Latin America,Lima,Google,1182,5,428,182
+Latin America,Medellín,Google,373,4,0,133
+Latin America,Mexico City,Google,2947,4,147,1753
+Latin America,Rio de Janeiro,Google,302,4,6,87
+Latin America,Santiago,Google,348,7*,60,26
+Latin America,São Paulo,Google,3066,3,91,1251
+Middle East,Abu Dhabi,Google,54,–,0,49
+Middle East,Doha,Google,504,8,0,198
+Middle East,Dubai,Google,508,3*,203,72
+Middle East,Istanbul,Google,830,5,28,160
+Middle East,Jeddah,Google,7,–,4,3
+Middle East,Jerusalem,Google,811,7*,245,171
+Middle East,Riyadh,Google,675,4,365,83
+Middle East,Tehran,Google,1564,4,349,461
+Middle East,Tel Aviv,Google,830,4*,282,133
+North America,Boston,Google,1417,4,390,165
+North America,Chicago,Google,197,3,0,197
+North America,Dallas,Google,152,7,0,50
+North America,Houston,Google,93,7,0,56
+North America,Los Angeles,Google,1118,4,548,117
+North America,Miami,Google,367,3,0,366
+North America,Montreal,Google,344,6,0,223
+North America,New York,Google,2273,3,563,421
+North America,Philadelphia,Google,210,6,0,170
+North America,Phoenix,Google,161,4,0,146
+North America,San Antonio,Google,78,6,0,22
+North America,San Diego,Google,133,4,0,106
+North America,San Francisco,Google,292,8,0,224
+North America,San Jose,Google,166,5,0,146
+North America,Toronto,Google,332,6,0,332
+North America,Vancouver,Google,266,4,0,244
+Oceania,Auckland,Google,88,6*,39,10
+Oceania,Melbourne,Google,5088,6*,431,1190
+Oceania,Sydney,Google,2223,5,659,228
+South Asia,Bangalore,Google,581,5,0,179
+South Asia,Chennai,Google,224,6,0,153
+South Asia,Colombo,Google,220,4,0,62
+South Asia,Delhi,Google,1888,8,203,1297
+South Asia,Dhaka,Google,1698,3*,609,223
+South Asia,Hyderabad,Google,385,4,13,137
+South Asia,Karachi,Google,1357,3,67,702
+South Asia,Kolkata,Google,409,4,0,224
+South Asia,Lahore,Google,359,8,58,143
+South Asia,Mumbai,Google,1537,8,96,896
+Southeast Asia,Bangkok,Google,2134,7,214,1300
+Southeast Asia,Hanoi,Google,1232,7,461,651
+Southeast Asia,Ho Chi Minh City,Google,368,8,0,185
+Southeast Asia,Jakarta,Google,1966,3,89,1479
+Southeast Asia,Kuala Lumpur,Google,451,3,0,5
+Southeast Asia,Manila,Google,563,6,0,114
+Southeast Asia,Penang,Google,250,6,0,56
+Southeast Asia,Surabaya,Google,695,7*,365,87

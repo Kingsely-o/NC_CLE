@@ -1,19 +1,17 @@
-"""Dwell times and growth-recovery asymmetry of the learned state alphabet.
+"""Dwell times and formation-recovery asymmetry of the state alphabet (Fig. 3).
 
-Closes the transition-structure loop of the paper: state dwell times (are
-the states occupied regimes or instantaneous labels?), the growth-recovery
-path asymmetry I_asym (main-text Eq. 9), its residual against the
-time-reversed growth chain (Eq. 10), and the expected recovery path length
-L_rec (Eq. 8). Transition matrices use strictly adjacent frames, including
-S0 and self-transitions, with the source frame defining the phase.
-The archived transition_probabilities.csv permits gaps and is not used for
-these current-paper results. Output: <CLE_OUT>/downstream/dwell_asymmetry.json.
+Mean dwell time per state, the phase-dependence index I_asym (main-text
+Eq. 10), its distance to the time-reversed formation chain (Eq. 11) and the
+expected recovery steps to S0, L_rec (Eq. 9), all from phase-specific
+transition matrices (Eq. 8). Transitions are counted between strictly
+adjacent frames, including S0 and self-transitions, with the source frame
+defining the phase; the state layer's transition_probabilities.csv is not
+used. Output: <CLE_OUT>/downstream/dwell_asymmetry.json.
 """
 from __future__ import annotations
 
 import itertools
 import json
-import pathlib
 
 import numpy as np
 import pandas as pd
@@ -66,10 +64,10 @@ def main() -> None:
     N = len(STATES)
     supported = supported_rows(Gc, Rc)
 
-    # I_asym (Eq. 9): row-averaged total variation over supported rows
+    # I_asym (Eq. 10): row-averaged total variation over supported rows
     i_asym = float(np.mean([0.5 * np.abs(G[i] - R[i]).sum() for i in supported]))
 
-    # time reversal of the growth chain (Eq. 10), renormalised row-wise
+    # time reversal of the formation chain (Eq. 11), renormalised row-wise
     pi = Gc.sum(axis=1)
     pi = pi / pi.sum()
     Grev = np.zeros((N, N))
@@ -81,7 +79,7 @@ def main() -> None:
     Grev = Grev / rs
     residual = float(np.mean([0.5 * np.abs(Grev[i] - R[i]).sum() for i in supported]))
 
-    # L_rec (Eq. 8): expected steps to S0 under the recovery chain
+    # L_rec (Eq. 9): expected steps to S0 under the recovery chain
     Q = R[1:, 1:]
     lrec = np.linalg.solve(np.eye(N - 1) - Q, np.ones(N - 1))
     l_rec = {STATES[i + 1]: round(float(v), 2) for i, v in enumerate(lrec)}

@@ -43,8 +43,8 @@ CACHE = ROOT / "ideas/morph_loop/cache"
 DEFAULT_RAW_FALLBACK = pathlib.Path(os.environ.get("LTA_TRAFFIC_SPEED_BANDS", ROOT / "raw/traffic_speed_bands"))
 
 sys.path.insert(0, str(PROJECT_ROOT / "_vendor"))
-from legacy_cle import road_graph  # noqa: E402
-from legacy_cle.detect import congested_frames, spacetime_components  # noqa: E402
+from cle_upstream import road_graph  # noqa: E402
+from cle_upstream.detect import congested_frames, spacetime_components  # noqa: E402
 
 
 KM_LAT = 111.32

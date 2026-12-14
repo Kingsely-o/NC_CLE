@@ -4,7 +4,6 @@ numpy>=1.24
 pandas>=2.0
 scipy>=1.10
 scikit-learn>=1.3
-statsmodels>=0.14
 matplotlib>=3.7
-# parquet input for the replication package
+# parquet input of the 100-city workflow
 pyarrow>=12.0

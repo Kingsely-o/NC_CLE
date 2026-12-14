@@ -1,6 +1,6 @@
 """Reproduce manuscript Fig. 3: state persistence and phase transitions.
 
-The plotting conventions and calculations follow the frozen v9 builder.
+The plotting conventions and calculations follow the manuscript builder.
 The Singapore state table contains 8,947 events over 103 days. Observed
 mean dwell times are retained from the frozen reference JSON; the 200
 within-event shuffle draws (seed 42), transition matrices, phase-dependence
@@ -69,7 +69,6 @@ def main():
 
     dw = json.loads(DWELL_JSON.read_text())
     dwell = {s: dw["dwell_by_state"][s]["mean_minutes"] for s in STATES}
-    lrec = dw["L_rec_expected_steps_to_S0"]
 
     rng = np.random.default_rng(42)
     null_draws = []

@@ -8,7 +8,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "helpers"))
 from frozen_routes import FrozenRoutes  # noqa: E402
-from route_v11 import Edge  # noqa: E402
+from routing import Edge  # noqa: E402
 
 
 def reference_edges() -> dict:

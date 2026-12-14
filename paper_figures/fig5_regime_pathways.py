@@ -5,9 +5,10 @@ frozen edge routing are retained from the manuscript builder
 (former working figure number 6). Congested-state heights use active-frame
 shares; S0 is an operational baseline anchor. Off-pathway displayed states
 have dotted outlines. Every edge route is exported for inspection.
-The available v11 search source has a small revision drift from the frozen
-manuscript routes. Use --recompute-routes to run that source and write a
-separate, explicitly named candidate; the default reproduces frozen routes.
+The default draws the frozen manuscript routes (data/fig5_routing_reference.csv).
+--recompute-routes runs the route search in helpers/routing.py instead and
+writes separately named candidate outputs; the search differs from the frozen
+routes at 3 bow values and 10 arrowhead positions.
 Set SINGAPORE_DATA_ROOT to supply the complete, undistributed frame input.
 """
 from __future__ import annotations
@@ -31,19 +32,16 @@ from helpers.singapore_input import require_full_state_table  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "helpers"))
-from pathway_data import (  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from analysis.regime_pathways import (  # noqa: E402
     ALL6, CLASSES, DRAW_FLOOR, REGIME_TITLE, REGIMES, STATES,
     backbone, cell_data, event_regimes)
-from edges_v8 import DARK, REC, draw_s0, s0_offset  # noqa: E402
-from edges_v11 import draw_edge  # noqa: E402
-from route_v11 import Edge, Geom, route_cell  # noqa: E402
+from cell_style import DARK, REC, draw_s0, s0_offset  # noqa: E402
+from edges import draw_edge  # noqa: E402
+from routing import Edge, Geom, route_cell  # noqa: E402
 from frozen_routes import FrozenRoutes  # noqa: E402
 
 OUT = HERE / "output"
-# class display names of the manuscript (2026-10-27); the v6 module that
-# supplies CLASSES is read-only, so the two retired titles are remapped here
-_RENAME = {"Linear corridor": "Corridor", "Gridiron": "Gridded"}
-CLASSES = [(k, _RENAME.get(t, t), c) for k, t, c in CLASSES]
 ROW_ORDER = ["linear_corridor", "radial", "mixed_chaotic", "organic",
              "grid_like"]
 ROWS = sorted(CLASSES, key=lambda t: ROW_ORDER.index(t[0]))
@@ -130,7 +128,7 @@ def draw_cell(ax, occ, rise, fall, header, sub_header, accent,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recompute-routes", action="store_true",
-                        help="Run available v11 search; save separate candidate outputs")
+                        help="Run the route search in helpers/routing.py; save separate candidate outputs")
     args = parser.parse_args()
     state_table = require_full_state_table()
     suffix = "_recomputed" if args.recompute_routes else ""
@@ -193,7 +191,7 @@ def main():
     (OUT / f"fig5_cell_summary{suffix}.json").write_text(
         json.dumps(cell_summary, indent=2) + "\n")
     (OUT / f"fig5_route_mode{suffix}.json").write_text(json.dumps({
-        "mode": "recomputed_v11_candidate" if args.recompute_routes
+        "mode": "recomputed_candidate" if args.recompute_routes
                 else "frozen_manuscript_routes",
         "n_routes": len(log),
         "edge_identity_validation": not args.recompute_routes,

@@ -1,12 +1,11 @@
 # Figure code and small aggregate plotting examples
 
-This folder preserves the current manuscript's plotting calculations, panel
-layouts, colors, labels, thresholds and pathway edge routing. It is a figure
-reproduction layer using derived data, not an independent reconstruction of
-traffic observations, congestion events or state clusters. The release contains
-code and small aggregate plotting references. The complete Singapore frame
-table is **not distributed**; Figs. 3 and 5 require that input from an external
-source. Fig. 4 is an independently runnable aggregate-data example.
+This folder holds the plotting code of Main Figs. 3 to 5: calculations, panel
+layouts, colors, labels, thresholds and pathway edge routing. It starts from the
+Singapore state layer, not from traffic observations. The complete Singapore
+frame table is **not distributed**; Figs. 3 and 5 need it from an external
+source. Fig. 4 runs from four small bundled tables, which
+`python -m analysis.network_configuration` regenerates from the full data.
 
 ## Run
 
@@ -47,8 +46,8 @@ change text appearance on a different system.
 
 | Script | Derived inputs | What the script reproduces |
 | --- | --- | --- |
-| `fig3_state_dynamics.py` | External `$SINGAPORE_DATA_ROOT/state/frame_state_table.csv.gz`; small `data/dwell_asymmetry_reference.json` | With the full input supplied: frozen observed mean dwell times; 200 within-event shuffle draws, seed 42; full-sequence phase-specific transition matrices and expected sampling steps to S0. |
-| `fig4_network_configuration.py` | Four small CSVs in `data/fig4/` | The current five-panel descriptive figure, including error bars, composition, size-stratified curves and the two non-monotonic meshedness curves. |
+| `fig3_state_dynamics.py` | External `$SINGAPORE_DATA_ROOT/state/frame_state_table.csv.gz`; small `data/dwell_asymmetry_reference.json` | With the full input supplied: observed mean dwell times (from the reference, written by `analysis.dwell_asymmetry`); 200 within-event shuffle draws, seed 42; full-sequence phase-specific transition matrices and expected sampling steps to S0. |
+| `fig4_network_configuration.py` | Four small CSVs in `data/fig4/`, written by `analysis.network_configuration` | The five-panel descriptive figure: class means with error bars, state composition, size-binned curves and the meshedness-decile curves. |
 | `fig5_regime_pathways.py` | External `$SINGAPORE_DATA_ROOT/state/frame_state_table.csv.gz`; small cell/routing references | With the full input supplied: active-frame state shares, event timing regimes, greedy modal pathways and the frozen edge routing in all 20 cells. |
 
 The unpublished full Singapore input represents 8,947 events over 103 days, with 619,197 frames
@@ -57,39 +56,36 @@ comparisons. Five-minute sampling and the manuscript's timing windows are fixed
 in the preserved figure calculations. These scripts do not recluster the table
 or fit alternative state models.
 
-The Fig. 3 reference JSON is copied unchanged for provenance. Only its
-`dwell_by_state[*].mean_minutes` values contribute to the plotted observed
-means. Its older phase-dependence, reversal-distance and recovery-step fields
-are superseded by values recomputed from the externally supplied full frame table. This mixed
-frozen/recomputed scope is intentional and matches the manuscript builder.
+The Fig. 3 reference JSON is the output of `analysis.dwell_asymmetry` on the
+full data. Only its `dwell_by_state[*].mean_minutes` values enter the figure;
+transition statistics and recovery steps are recomputed from the full frame
+table.
 
-Fig. 4 starts from frozen plotting summaries; it does not regenerate those
-summaries from individual observations or rerun explanatory regressions. Its
-embedded checks compare every plotted value and interval with these CSVs at an
-absolute tolerance of 1e-12. Curves are drawn in the supplied order without
-smoothing or imposing monotonicity.
+Fig. 4 draws the four CSVs in `data/fig4/`. `analysis.network_configuration`
+writes the same tables from the full Singapore data, and
+`python -m singapore.check_reproduction` compares them. The figure's embedded
+checks compare every plotted value and interval with these CSVs at an absolute
+tolerance of 1e-12. Curves are drawn without smoothing.
 
-For Fig. 5, `helpers/pathway_data.py` retains the original regime, cell-summary
-and pathway-selection functions. The default uses the 103 frozen manuscript
+For Fig. 5, `analysis/regime_pathways.py` holds the regime, cell-summary and
+pathway-selection functions, shared with Table 2. The default uses the 103 frozen manuscript
 edge routes, matched by cell and directed-edge identity, with missing, extra or
-mismatched routes treated as errors. It preserves the mid-edge arrowhead/S0
-square conventions and dotted outlines for displayed off-pathway states. The former
-working figure number 6 is now output as manuscript Fig. 5. The selection rule
+mismatched routes treated as errors. It keeps the mid-edge arrowheads, the S0
+square and dotted outlines for displayed off-pathway states. The selection rule
 starts recovery at the highest state reached in the fixed display order; this
 order is not an assertion of monotonically increasing congestion magnitude.
 
-The available v11 route-search source differs slightly from the source revision
-that produced the frozen manuscript geometry: rerunning it changes three bow
-values and ten arrowhead indices. The scientific cell summaries and pathways
-are unchanged. The original search and its thresholds remain available:
+The route search in `helpers/routing.py` differs slightly from the frozen
+manuscript geometry: rerunning it changes three bow values and ten arrowhead
+indices. The cell summaries and pathways are unchanged. The search can be run
+with:
 
 ```bash
 python paper_figures/fig5_regime_pathways.py --recompute-routes
 ```
 
 This slower search writes separate `*_recomputed` candidate outputs; it does not
-replace the default manuscript reproduction. The release's recomputed route CSV
-and cell-summary JSON document the observed difference.
+replace the default manuscript reproduction.
 
 ## Outputs and verification
 
@@ -108,8 +104,8 @@ reference (numeric tolerance 1e-12). All 20 scientific cell summaries/pathways a
 checked against an independently frozen upstream summary at its stored precision;
 the two route modes also have identical full-precision cell summaries. Negative
 checks reject missing/extra routes, changed edge identities, duplicates, unknown
-cells and invalid arrowhead indices. Retained data functions and routing modules
-are checked against source hashes.
+cells and invalid arrowhead indices. The pathway functions and routing modules
+are checked against recorded hashes.
 
 `verify_outputs.py --fig4-only` checks only the independent aggregate example and
 writes `output/fig4_verification.json`. It does not mark full-paper verification
@@ -120,12 +116,9 @@ python paper_figures/test_external_singapore_input.py
 ```
 
 `data/provenance.json` separates bundled aggregate hashes (`inputs`) from the
-unpublished full-table hash and resolution rule (`external_inputs`). The
-original builder hashes, retained-function hashes and reference statistics are
-preserved. No event/frame-level full dataset is stored in this folder.
-The code was adapted only for portable paths, current figure numbers,
-accurate provenance comments and additional QA outputs. No scientific formula
-or plotting parameter was intentionally changed.
+unpublished full-table hash and resolution rule (`external_inputs`), and
+records the hashes of the original builders and of the retained functions. No
+event or frame-level dataset is stored in this folder.
 
 The current Table 2 analysis, including common-source rows and the permutation
 baseline adjustment, is available from the repository root:
@@ -134,7 +127,6 @@ baseline adjustment, is available from the repository root:
 python -m figures.table_irreversibility
 ```
 
-For the 13 November manuscript, Table 2 retains the finite-sample phase-label
-baseline and day-bootstrap intervals without exporting permutation P values.
-The default descriptive Singapore pipeline and fresh validation scope are
-documented in [singapore/README.md](../singapore/README.md).
+Table 2 reports the finite-sample phase-label baseline and whole-day bootstrap
+intervals. The Singapore pipeline is documented in
+[singapore/README.md](../singapore/README.md).

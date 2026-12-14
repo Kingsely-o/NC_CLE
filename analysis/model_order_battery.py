@@ -1,15 +1,19 @@
-"""Model-order criterion battery for the state alphabet, K = 3..11.
+"""Model-order criterion battery for the state alphabet, K = 3..11
+(Supplementary Note 3, "Adopted resolution and its limits").
 
-Motivation: the manuscript adopts K=5 while the pre-specified
-split-half ARI fallback selects K=7 (0.698 vs 0.690). Question: do standard
-model-order criteria, run once with pre-declared settings on the SAME
-normalised descriptor data, independently favour K=5? The battery is fixed
-in advance and reported as-is; no setting is tuned to any K.
+No candidate K reaches the 0.75 split-half stability floor, so the selection
+rule falls back to the maximum ARI, K = 5 at 0.680 (k_selection.csv). This
+battery asks whether standard model-order criteria, run once with fixed
+settings on the same normalised descriptors, agree on a resolution. No
+setting is tuned to any K. Reported in the SI: silhouette and
+Calinski-Harabasz favour K = 3, Davies-Bouldin and prediction strength K = 7
+(peak 0.59), the 20-split ARI K = 8, and Gaussian-mixture BIC keeps falling
+through K = 11.
 
 Criteria:
-  A  split-half ARI, mirroring SI Note 3 exactly (frame-level halves,
-     MiniBatchKMeans n_init=5 per half, shared 20k evaluation sample,
-     mean over 3 splits) plus a 20-split mean +- sd for precision.
+  A  split-half ARI with frame-level halves, MiniBatchKMeans n_init=5 per
+     half and a shared 20k evaluation sample (the selection rule itself uses
+     60,000 frames), mean over 3 splits, plus a 20-split mean +- sd.
   B  mean silhouette, 10k stratified subsample, 5 draws.
   C  Davies-Bouldin (lower better), 50k subsample, 5 draws.
   D  Calinski-Harabasz (higher better), 50k subsample, 5 draws.
@@ -25,7 +29,6 @@ Seeds fixed. Output: <CLE_OUT>/model_order/model_order_battery.json
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd

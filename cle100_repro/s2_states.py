@@ -1,13 +1,15 @@
 """S2 - city-specific morphological states (paper selection rule, K = 3..8).
 
-Active frames of retained events (>= 6 active frames, QC-clean) are described
-by the six shape descriptors, placed on the city's own 5-95 percentile scale
-(paper eq. 5), and clustered with mini-batch K-means. Paper rule: the largest
-K with split-half adjusted Rand index >= 0.75 (N_SPLITS random frame halves)
-and minimum cluster share >= 0.5% is selected; if none qualifies, the K with
-the highest split-half agreement is used (fallback flagged). Full-data
-labels for EVERY K in 3..8 are kept for the K-sensitivity comparisons.
-States are numbered by increasing centroid extent.
+Active frames of retained events (>= 6 active frames, quality screened) with
+positive congested extent and complete descriptors are described by the six
+shape descriptors, placed on the city's own 5th-95th percentile scale, and
+clustered with mini-batch K-means (Supplementary Note 8). Rule: the largest K
+with split-half adjusted Rand index >= 0.75 (median of N_SPLITS random frame
+halves) and minimum cluster share >= 0.5% is selected; if none qualifies, the
+K with the highest split-half agreement is used (fallback flagged). Labels are
+written for every candidate K because the selected K is known only after the
+sweep; downstream steps use the selected K. States are numbered by increasing
+centroid extent.
 Output: work/states/<city>.parquet, work/states/<city>_kselect.json
 Usage:  python s2_states.py --city Chicago
 """
@@ -24,6 +26,17 @@ sys.path.insert(0, '.')
 import config as C
 
 OUTDIR = C.ROOT / "work" / "states"
+
+
+def retained_frames(city):
+    """Active frames used for states and phases, ordered within events."""
+    fr = pd.read_parquet(C.DATA / "frames" / f"{city}.parquet")
+    days = set(fr.day.astype(str))
+    if not days <= set(C.DAYS):
+        raise ValueError(f"{city}: frames outside 2-8 February 2026: {sorted(days - set(C.DAYS))}")
+    fr = fr[(fr.n_active >= C.MIN_ACTIVE_FRAMES) & (fr.area_km2 > 0)]
+    fr = fr.dropna(subset=["solidity", "elong", "branchy", "n_holes"])
+    return fr.sort_values(["day", "cles_id", "frame_idx"]).reset_index(drop=True)
 
 
 def descriptors(fr, res_m):
@@ -71,10 +84,7 @@ def main():
     ap.add_argument("--city", required=True)
     a = ap.parse_args()
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    fr = pd.read_parquet(C.DATA / "frames" / f"{a.city}.parquet")
-    fr = fr[(fr.n_active >= C.MIN_ACTIVE_FRAMES) & (fr.area_km2 > 0)]
-    fr = fr.dropna(subset=["solidity", "elong", "branchy", "n_holes"])
-    fr = fr.sort_values(["day", "cles_id", "frame_idx"]).reset_index(drop=True)
+    fr = retained_frames(a.city)
     rep = {"city": a.city, "n_frames": int(len(fr)),
            "n_events": int(fr.groupby(["day", "cles_id"]).ngroups)}
     if len(fr) < C.MIN_FRAMES_FOR_STATES:

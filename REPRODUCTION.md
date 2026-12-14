@@ -1,101 +1,79 @@
-# Validation: 14 November 2026
+# Validation
 
-This release targets the **13 November manuscript**, with Main Figs.1–6,
-Supplementary Figs.S1–S5, and external-city Note 8 / Table 6. Source-file and
-delivery-archive hashes are recorded in
-[`validation/manuscript_sources_20261114.json`](validation/manuscript_sources_20261114.json).
+This release reproduces the manuscript of 13 November 2026 (Main Figs. 1 to 6,
+Tables 1 and 2, Supplementary Figs. S1 to S5, Supplementary Notes 1 to 8 and
+Supplementary Table 6). The SHA-256 hashes of the manuscript sources are in
+[`validation/manuscript_sources_20261114.json`](validation/manuscript_sources_20261114.json);
+the latest run is recorded in
+[`validation/reproduction_20261214.json`](validation/reproduction_20261214.json).
 
-The complete processed inputs used for local checks remain outside Git.
-The repository contains small examples and aggregate references. A clean clone
-can run both example demos; full analyses require matching external inputs.
-See [data scope](docs/data_scope.md), including the outstanding difference
-between this distribution and the manuscript's data-availability wording.
+The full processed inputs are not in the repository
+([data scope](docs/data_scope.md)). A clean clone runs the synthetic demo and
+both example demos; the full analyses need the separately supplied data.
 
-## Current scope
+## What is checked
 
-The 100-city default fits the local states, calculates descriptive city
-summaries and event-level phase indices, and renders four-panel Fig.6.
-Old Fig.7, regression / scatter facts and optional cross-K comparisons are
-outside that default. Missing full inputs, city outputs, reference baselines
-or required sensitivity products fail explicitly.
+| Part | Command | Compared with |
+|---|---|---|
+| Singapore analyses | `python -m singapore.check_reproduction` | `singapore/reference/` and `paper_figures/data/fig4/`, rtol 1e-6, atol 1e-9; Fig. 3 transition counts and the values 0.068 and 0.029; the Singapore values of `cle100_repro/singapore_ref.py`, recomputed from the full tables |
+| Figs. 3 to 5 | `python paper_figures/verify_outputs.py` | corpus and transition totals, shuffle summary, every Fig. 4 value, the 103 Fig. 5 routes (atol 1e-12) and the 20 cell summaries |
+| Figs. 1, 2 and S2 | `python paper_visuals/verify_release.py` | source and input hashes; with `PAPER_VISUALS_SIGNATURES`, the 8,947-event signature table and its class statistics |
+| 100 cities | `python cle100_repro/check_reproduction.py` | `cle100_repro/reference/` (rtol 1e-6, atol 1e-9) and the Fig. 6 PNG |
+| Synthetic demo | `python -m simulation.run` | `docs/expected_output/simulation_demo.json` |
 
-Singapore's current route retains descriptive class / size / timing / occupancy
-summaries, Table 2, bootstrap intervals, phase-label baselines and the adjacent
-transition calculations. Event matching and dedicated significance tests are
-excluded. Fig.S3 retains its frozen model-order curves without P-value labels.
-Fig.3b remains the model-based expected sampling steps to first reach S0.
+## Results of 14 December 2026
 
-## Evidence
+Python 3.10.14 with the versions pinned in `cle100_repro/requirements.txt`, on
+macOS 15 (Apple M1 Pro).
 
-Current numerical and image results are recorded in the dated machine-readable
-validation files below and in [Singapore's revision record](singapore/REVISION_20261114.md).
-The external-city [module notes](cle100_repro/VALIDATION.md) distinguish the
-new reference projection from the original supplied references.
-
-- [Fresh 100-city results](validation/cle100_20261114.json): all 301 input hashes
-  checked, all 100 city stages finished, all eight current numerical artifacts
-  agree at the retained tolerances, including all six distributions and the
-  98,011-event / 97-city total. Main and skeleton descriptions were both checked.
-- [Singapore strict acceptance](singapore/validation/current_reproduction_20261114.json):
-  seven input hashes and all six current outputs passed. Main Figs.3–5 passed
-  the numerical / source / routing verifier.
-- [Bootstrap preservation and source discrepancies](singapore/validation/phase_bootstrap_20261114.json):
-  all six contrast intervals retain the historical bootstrap stream and agree
-  at four decimal places. Table 2 retains its original random stream too.
-
-All **87 targeted tests passed**: 34 external-city, 38 Singapore, seven
-Singapore figure-input and eight data-scope/current-entrypoint tests. Both
-example demos ran successfully. Compilation, shell syntax and staged-diff
-checks passed; the tracked-data audit checked 32 tables with zero violations.
-An independent Python review found no remaining blocking issues.
-
-The fresh 100-city run used Python 3.10.19 and every version pinned in
-`cle100_repro/requirements.txt`. The strict combined check exited 1 solely
-because Fig.6 differed at 135,796 pixels from the ZIP PNG; the explicit
-numerical-only check exited 0. The local figure uses Arial; the supplied
-reference documents Nimbus Sans. Its layout passed visual inspection, but
-pixel-identical reproduction is not certified. The generated image also
-differs from the manuscript PNG at 299,070 pixels.
-
-The ZIP Fig.6 reference and the November 13 manuscript PNG have identical
-dimensions (4,322 × 3,687) but differ at 172,003 pixels. Neither is silently
-substituted for the other. The strict checker compares a new render with the
-ZIP reference; `--numerical-only` explicitly omits pixel certification.
-
-Two source details require author review: the smallest peak-size quartile
-contains 24 corridor events (below the historical 25-event reporting gate),
-and the third occupancy-quartile difference rounds to 19.0 percentage points
-directly from its raw value but to 19.1 after the historical intermediate
-rounding. The code preserves the values and support counts; the manuscript
-was not edited by this release.
+- **Singapore.** All seven input hashes verified. `singapore/run_all.sh` ran
+  every analysis and figure step in 3 min. `check_reproduction` passed on the
+  twelve outputs (current_manuscript.json, the event table, the dwell and
+  transition summary, Table 2 JSON and CSV, the Fig. 3 summary, the four Fig. 4
+  tables, the K-sensitivity table and the model-order battery) and on the
+  Singapore values of Fig. 6. `verify_outputs.py` passed for Figs. 3 to 5.
+- **Local-network signatures.** The descriptor functions of
+  `paper_visuals/pipeline/state/substrate_signatures.py` reproduce all 36
+  onset-disc columns of the 103-day table from the road graph (8,947 events,
+  max abs diff 7e-15), and `cle.substrate.classify` reproduces every class
+  label and template score. The event reconstruction that feeds the footprint
+  buffer and the cycle-geometry script were not rerun, because the raw
+  snapshots were not on the release machine; the cycle summary is bundled as
+  `paper_visuals/reference/ring_geometry.json`.
+- **Figs. 1 and 2.** Rebuilt with the external signatures, road graph and
+  free-flow vector, the Fig. 1 PDF renders pixel-identically to the
+  manuscript's original vector; only the PDF creation date differs. The Fig. 2
+  montage reassembled from the bundled cards is pixel-identical to the
+  manuscript figure. The Fig. 2 cards and the S2 gallery were not rebuilt from
+  raw observations.
+- **100 cities.** All 201 input hashes verified; the 100 city runs, the
+  aggregation and Fig. 6 finished in 74 s with eight parallel jobs, and every
+  table and JSON value equalled the previous reference. Supplementary Table 6
+  as written by `s4_aggregate.py` equals all 100 rows of the manuscript table.
+  The new Fig. 6 differs from the manuscript PNG in font rendering and in the
+  Singapore bar of panel c, which now uses the five class counts divided by
+  8,941, as Supplementary Note 8 states.
+- **Synthetic demo.** Matched `docs/expected_output/simulation_demo.json`.
+- **Tests.** 94 unit tests passed (Singapore 50, simulation 10, 100 cities 23,
+  figures and data scope 11); the data-scope check found no violations.
 
 ## Commands
 
 ```bash
-python -m unittest discover -s cle100_repro/tests -v
 python -m unittest discover -s singapore/tests -v
 python -m unittest discover -s simulation/tests -v
-python -m simulation.run          # synthetic corpus, about 1.5 min
-python -m unittest paper_figures.test_external_singapore_input \
-  scripts.test_data_scope scripts.test_manuscript_entrypoints -v
+python -m unittest discover -s cle100_repro/tests -v
+python -m unittest paper_figures.test_external_singapore_input scripts.test_data_scope -v
 python scripts/check_data_scope.py
+python -m simulation.run
 
+SINGAPORE_DATA_ROOT=/path/to/singapore-data bash singapore/run_all.sh
 python -m singapore.check_reproduction --data-root /path/to/singapore-data \
   --event-reference /path/to/event_dynamics_table.csv
 python paper_figures/verify_outputs.py
-python cle100_repro/check_reproduction.py --numerical-only
+CLE100_DATA_ROOT=/path/to/cle100-data bash cle100_repro/run_all.sh
 ```
 
-The numerical-only command still requires all current main and skeleton-network
-references and outputs; it does not certify skipped image checks.
-
-## Historical evidence
-
-The [1 November record](docs/validation_20261101.md) retains its old numerical
-limitations, including legacy negative-binomial fits and undefined
-correlations. Those obsolete model outputs are not current acceptance targets.
-The former external artwork and its provenance are preserved under
-[`paper_external_figures/legacy_20261101/`](paper_external_figures/legacy_20261101/).
-
-These checks do not certify raw-observation event reconstruction, a new
-Singapore clustering fit, shared cross-city states or held-out-city prediction.
+These checks do not cover event reconstruction from raw observations or a
+refit of the Singapore state model; `python -m analysis.learn_states` performs
+the refit separately.

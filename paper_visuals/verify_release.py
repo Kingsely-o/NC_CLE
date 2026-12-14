@@ -67,7 +67,7 @@ def main() -> None:
     for path in ROOT.rglob("*.py"):
         assert not re.search(r"/(?:Users|Volumes|home)/", path.read_text(encoding="utf-8")), path.name
 
-    montage = ROOT / "generated/v9/fig2_lifecycle_cards.png"
+    montage = ROOT / "generated/fig2_lifecycle_cards.png"
     if montage.exists():
         with Image.open(montage) as got, Image.open(ROOT / "reference/fig2_lifecycle_cards.png") as expected_image:
             assert got.size == expected_image.size == (3849, 3274)

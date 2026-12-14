@@ -1,7 +1,7 @@
 {
   "scope": "Plotting code and small aggregate references; full Singapore frame input is external and not distributed",
   "inputs": {
-    "data/dwell_asymmetry_reference.json": "453a01e1bc339a628e7b02204093d211c1085f729339731b748a8270c43782d5",
+    "data/dwell_asymmetry_reference.json": "6d1f99d787b4af489bee2fa7400f3a1b09063ebbc1063c3a6056367fa7485963",
     "data/fig3_shuffle_reference.json": "aecabfc260c047914568be241564cc6b7c6b1d32cd2ceecddeb694aa496f1b89",
     "data/fig4/composition.csv": "4e1003aef4992ded3de8f4f664f3a3ec1b3d2bed95f0b896731ac0acbb04bd6e",
     "data/fig4/deciles.csv": "57d64f9650969d75f5744ea822111711c13a293c6a59cbb261c6eb5034ba62f0",
@@ -11,10 +11,10 @@
     "data/fig5_cell_reference.json": "9a68ed9859a3fcfb7ff54326eaeb55ebfff6e2a8b479200641a8c1ef00d505e5"
   },
   "source_builders": {
-    "fig3_v9": "ca8d1ca683523186dc4d601d0f07f644d03b9ddcc15da0000646d50acd29e304",
-    "fig4_five_panel": "1e5f586129bde00c898039e73e91ef77a1776ca8cc597d1ac086ea0ea9873d71",
-    "fig5_v11": "5ceb4114d8031f3ea24bb8cc8607292d76876ec3739c4afffdefbd93b16a3ca1",
-    "pathway_data_v6": "ea2595825ef574c084714cfb0e2b32b8c5836e6ee5e56047bdfc8246e468f93c"
+    "fig3_state_dynamics": "ca8d1ca683523186dc4d601d0f07f644d03b9ddcc15da0000646d50acd29e304",
+    "fig4_network_configuration": "1e5f586129bde00c898039e73e91ef77a1776ca8cc597d1ac086ea0ea9873d71",
+    "fig5_regime_pathways": "5ceb4114d8031f3ea24bb8cc8607292d76876ec3739c4afffdefbd93b16a3ca1",
+    "regime_pathways": "ea2595825ef574c084714cfb0e2b32b8c5836e6ee5e56047bdfc8246e468f93c"
   },
   "changes": [
     "relative input/output paths",
@@ -22,18 +22,19 @@
     "corrected obsolete provenance comments",
     "added numeric QA outputs",
     "default Fig5 uses frozen routes matched by cell and directed-edge identity; original route search is an explicit candidate mode",
-    "full Singapore input must be explicitly supplied through SINGAPORE_DATA_ROOT; no bundled or sample fallback"
+    "full Singapore input must be explicitly supplied through SINGAPORE_DATA_ROOT; no bundled or sample fallback",
+    "Fig. 4 plotting inputs are produced by analysis/network_configuration.py from the full Singapore tables",
+    "Fig. 5 and Main Table 2 share one implementation of the regime pathways (analysis/regime_pathways.py)"
   ],
   "source_helpers": {
-    "helpers/arrowhead_v11.py": "39e04acff3373ccfd3f716156954ef8e7b66ae86f00858fef9e1323c92878dbb",
-    "helpers/edges_v11.py": "43693ffba3dc46535f9727406d6294bf23f090285b0509bc6f869582fb187db4",
-    "helpers/edges_v8.py": "245aca1ea3058485db39b474c8d39d00e64d5b926daa56e9e997eef4e7630c28",
-    "helpers/route_v11.py": "163321b663f4964abd95da4cbb62d801fd907fa80e5132e2584853c41dbd99f2"
+    "helpers/arrowheads.py": "39e04acff3373ccfd3f716156954ef8e7b66ae86f00858fef9e1323c92878dbb",
+    "helpers/cell_style.py": "07de7cae2ec30a4b329cc6a02bb4258aededbb58c566fcc2711d23a66f6e9d0e",
+    "helpers/edges.py": "06ca85448746dfaab0e7cfe90e937be64d97437549327b4e5de27af19e486e8c",
+    "helpers/routing.py": "3d52ae7c0fae1ff2e0d62f8aeffe7ae00dfb29dda3a0c43d9e716f7bdc06b752"
   },
   "unchanged_function_ast_sha256": {
-    "helpers/pathway_data.py:event_regimes": "25b626e2d1516719680816afd01f60688228fc498b60920bc976877f1c5a24cc",
-    "helpers/pathway_data.py:cell_data": "05af5653ee0e375befa2d6809de9fda1f04e2b859de4752e0c5c253fdbe783b3",
-    "helpers/pathway_data.py:backbone": "2651bea6bbdeea1aed7aa7644f5dd648cfd1a2432a769bc5239a3423842991cd",
+    "../analysis/regime_pathways.py:cell_data": "05af5653ee0e375befa2d6809de9fda1f04e2b859de4752e0c5c253fdbe783b3",
+    "../analysis/regime_pathways.py:backbone": "2651bea6bbdeea1aed7aa7644f5dd648cfd1a2432a769bc5239a3423842991cd",
     "fig3_state_dynamics.py:run_means": "e2c154ed17b04d7d8994122e4a7f3b2e84a7ccd94b447ea81902cab639bd49ad",
     "fig5_regime_pathways.py:cell_geom": "bce9b115995cd9f6aa269466129a26cec722df13ce87d561ef58b739c4d815fc"
   },
@@ -46,7 +47,7 @@
     "bow_values": 3,
     "arrowhead_indices": 10,
     "default": "frozen manuscript routes",
-    "recompute": "available v11 source revision"
+    "recompute": "route search in helpers/routing.py"
   },
   "external_inputs": {
     "singapore_frame_state_table": {
@@ -64,6 +65,13 @@
         "frames": 619197,
         "active_frames": 337899
       }
+    }
+  },
+  "adapted_function_ast_sha256": {
+    "../analysis/regime_pathways.py:event_regimes": {
+      "original": "25b626e2d1516719680816afd01f60688228fc498b60920bc976877f1c5a24cc",
+      "published": "ce66308ef91803bbd074e6498f232bdd9026afe4ac7b5ee49fe8e4f38bad2d3f",
+      "reason": "frame spacing read from cle.config.FRAME_MINUTES (5 min) instead of the literal 5.0"
     }
   }
 }

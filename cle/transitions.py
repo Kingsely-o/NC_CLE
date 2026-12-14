@@ -1,4 +1,4 @@
-"""Transitions between states, and the growth-recovery asymmetry.
+"""Transitions between states, and the formation-recovery asymmetry.
 
 Two step conventions appear in the analysis and must not be mixed:
 

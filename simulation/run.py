@@ -8,9 +8,11 @@ Steps, each the module the full analysis uses (singapore/run_all.sh):
 1. simulation.generate             synthetic input tables (8,941 events)
 2. simulation.state_layer          state layer with the adopted K = 5 model
 3. figures.table_irreversibility   Table 2
-4. analysis.current_manuscript     Fig. 4 and the descriptive comparisons
+4. analysis.current_manuscript     descriptive comparisons (Results, Supplementary Notes)
 5. analysis.dwell_asymmetry        Fig. 3 dwell, steps to S0 and I_asym
-6. figures.fig_state_separation    Supplementary Fig. 4
+6. analysis.network_configuration  Fig. 4 data
+7. analysis.k_sensitivity          Supplementary Fig. 3b data
+8. figures.fig_state_separation    Supplementary Fig. 4
 
 The outputs keep the names and folders of the full analysis. The run then
 collects the numbers the manuscript reports into simulation_summary.json
@@ -38,8 +40,10 @@ EXPECTED = REPO / "docs" / "expected_output" / "simulation_demo.json"
 STEPS = [
     ("simulation.state_layer", "state layer, adopted K = 5 model"),
     ("figures.table_irreversibility", "Table 2"),
-    ("analysis.current_manuscript", "Fig. 4 and descriptive comparisons"),
+    ("analysis.current_manuscript", "descriptive comparisons"),
     ("analysis.dwell_asymmetry", "Fig. 3 dwell and I_asym"),
+    ("analysis.network_configuration", "Fig. 4 data"),
+    ("analysis.k_sensitivity", "Supplementary Fig. 3b data"),
     ("figures.fig_state_separation", "Supplementary Fig. 4"),
 ]
 SINGLE_THREAD = (

@@ -84,6 +84,11 @@ def main() -> None:
         relative, name = key.split(":")
         if function_digest(HERE / relative, name) != expected:
             raise AssertionError(f"Retained function changed: {key}")
+    adapted = {} if args.fig4_only else manifest["adapted_function_ast_sha256"]
+    for key, record in adapted.items():
+        relative, name = key.split(":")
+        if function_digest(HERE / relative, name) != record["published"]:
+            raise AssertionError(f"Adapted function changed: {key}")
     verify_fig4()
     if args.fig4_only:
         report = {

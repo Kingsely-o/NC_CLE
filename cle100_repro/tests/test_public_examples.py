@@ -48,7 +48,7 @@ class PublicExamplesTests(unittest.TestCase):
             )
             self.assertTrue(city["state_trajectory_input_preview"])
 
-    def test_every_example_event_is_complete_and_has_two_network_tables(self):
+    def test_every_example_event_is_complete_and_has_a_network_table(self):
         cities = pd.read_csv(ROOT / "examples" / "cities.csv")
         self.assertEqual(len(cities), 2)
         for city in cities.city_dir:
@@ -57,19 +57,18 @@ class PublicExamplesTests(unittest.TestCase):
             self.assertEqual(groups.ngroups, 10)
             self.assertTrue((groups.size() == groups.n_active.first()).all())
             keys = set(groups.groups)
-            for folder in ("substrate", "substrate_skel"):
-                table = pd.read_parquet(ROOT / "examples" / folder / f"{city}.parquet")
-                self.assertEqual(len(table), 10)
-                self.assertEqual(set(zip(table.day, table.cles_id)), keys)
+            table = pd.read_parquet(ROOT / "examples" / "substrate" / f"{city}.parquet")
+            self.assertEqual(len(table), 10)
+            self.assertEqual(set(zip(table.day, table.cles_id)), keys)
 
-    def test_only_six_small_example_parquets_remain_public(self):
+    def test_only_four_small_example_parquets_remain_public(self):
         result = subprocess.run(
             ["git", "-C", str(ROOT), "ls-files", "--cached", "--others",
              "--exclude-standard", "--", "*.parquet"],
             capture_output=True, text=True, check=True, timeout=30,
         )
         paths = [ROOT / name for name in result.stdout.splitlines()]
-        self.assertEqual(len(paths), 6)
+        self.assertEqual(len(paths), 4)
         self.assertTrue(all(p.is_relative_to(ROOT / "examples") for p in paths))
 
     def test_preflight_rejects_examples_as_complete_data(self):

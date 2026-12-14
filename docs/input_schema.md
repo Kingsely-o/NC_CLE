@@ -15,7 +15,7 @@ came from, is used by any script in this repository.
 ## 1. Per-frame descriptors — `frame_features.csv.gz`
 
 One row per recorded frame of every event, ordered arbitrarily. Read by
-`analysis/learn_states.py` and `analysis/k_sweep.py`.
+`analysis/learn_states.py` and `analysis/k_sensitivity.py`.
 
 | column | type | meaning |
 | --- | --- | --- |
@@ -49,8 +49,10 @@ columns.
 ## 2. Per-event substrate signatures — `event_substrate_signatures.csv`
 
 One row per event, describing the fixed road network the event sits on,
-measured from the road graph alone and never from the congestion. Read by
-`analysis/classify_substrate.py` and by every event-level model.
+measured from the road graph alone and never from the congestion. Written by
+`paper_visuals/pipeline/state/substrate_signatures.py` (Supplementary Note 4;
+needs the raw snapshots and road graph). Read by
+`analysis/classify_substrate.py` and by the event-level analyses.
 
 | column | type | meaning |
 | --- | --- | --- |
@@ -63,17 +65,18 @@ measured from the road graph alone and never from the congestion. Read by
 | `sig_single_dir` | float | concentration in a single bearing |
 | `sig_ortho` | float | orthogonality of the bearing distribution |
 | `sig_radiality` | float | radial organisation about the window centre |
-| `sig_mesh` | float | meshedness on the signature scale |
-| `sig_branch` | float | branchiness on the signature scale (recalibrated from `junc_per_km`) |
+| `sig_mesh` | float | min(alpha / 0.20, 1), the meshedness feature of the templates |
+| `sig_branch` | float | junction density over its 25th percentile, clipped at 1; not used by the classification, which recomputes the branch axis from `junc_per_km` |
 | `substrate_length_km` | float | road length inside the window |
-| `centroid_x`, `centroid_y` | float | projected coordinates of the event, in **kilometres**; standard errors are clustered on cells of `CLE_CELL_SIZE` in these units (default 2, so 2 km cells) |
+| `centroid_x`, `centroid_y` | float | projected coordinates of the event, in **kilometres**; the spatial-repetition summary groups events into square cells of `CLE_CELL_SIZE` in these units (default 2, so 2 km cells) |
 | `peak_ts` | str | timestamp of the event's peak, for the time-of-day covariates |
 | `peak_cov_km` | float | peak congested extent |
 | `duration_min` | float | event duration |
 | `dominant_substrate_type` | str | the substrate class; written by `analysis.classify_substrate` and merged into the state layer by `analysis.learn_states` |
 | `dominant_substrate_score`, `dominant_score_margin` | float | the winning template score and its margin over the runner-up |
 | `substrate_score_*` | float | one continuous score per class, six in all |
-| `rho_L`, `rho_N`, `H_theta`, `O`, `E_long`, `R_radial`, `C_b`, `tau_tree`, `kappa`, `n_snaps`, `n_links_life`, `low_support_type`, `start_ts`, `end_ts` | mixed | further substrate and bookkeeping fields, carried through to the recovery-outcome table; absent columns are simply not carried |
+| `length_km`, `n_links`, `n_nodes`, `n_components`, `buffer_km`, `substrate_n_links`, `start_ts`, `end_ts`, `n_snaps`, `n_links_life` | mixed | window size and event bookkeeping; not required by the analysis |
+| `score_*`, `type6`, `score_margin`, `low_support_type` | mixed | uncalibrated template scores present in the distributed table; not used (the classes come from `classify_substrate`) |
 
 The classification columns are produced by the analysis itself, not
 supplied: `classify_substrate` writes them from the seven signature
@@ -82,52 +85,21 @@ with them merged in, so that everything downstream reads one
 self-contained folder.
 
 Two window conventions appear. The main analysis reads the substrate in a
-buffer drawn around the event's footprint. The identification checks read
-it inside fixed-radius discs anchored at the event's first active frame,
-a window that cannot inherit the event's extent or shape; those tables live
+buffer drawn around the event's footprint. The onset-centred network windows
+of the Supplementary Information read it inside fixed-radius discs anchored
+at the event's first active frame, a window that cannot inherit the event's
+extent or shape; those tables live
 in `<CLE_OUT>/onset_windows/onset_window_signatures.csv`, one row per
 event keyed by `event_id`, carrying `onset_x`, `onset_y` and, for each
 radius r in {0.3, 0.5, 0.8, 1.0} km, the prefixed columns `r<r>_alpha`,
 `r<r>_junc_per_km`, `r<r>_sig_elong`, `r<r>_sig_H_theta`,
 `r<r>_sig_single_dir`, `r<r>_sig_ortho`, `r<r>_sig_radiality` and
-`r<r>_length_km` (prefixes `r0.3_`, `r0.5_`, `r0.8_`, `r1.0_`). Scoring a disc requires the road graph, so
-this table is produced upstream, alongside the buffer signatures, and is
-an optional input here: without it `occupancy_control`,
-`dominance_on_discs` and `exogenous_window` cannot run, and nothing else
-is affected.
+`r<r>_length_km` (prefixes `r0.3_`, `r0.5_`, `r0.8_`, `r1.0_`). It is
+written by the same script as the buffer signatures, in the same
+reconstruction pass, and read by `analysis.current_manuscript` (onset-window classes and disc
+occupancy).
 
-## 3. A further corpus — `<corpus>/frames.parquet`
-
-Only for `replication/`, which re-applies the framework to another
-independently processed corpus. One row per frame of every event, and
-nothing else: the corpus is handled entirely on its own.
-
-| column | type | meaning |
-| --- | --- | --- |
-| `day` | str | day the event belongs to |
-| `cles_id` | str/int | event identifier within the day; `day` and `cles_id` together identify an event |
-| `frame_idx` | int | frame counter within the day; consecutive integers are one sampling step apart |
-| `ffp` | int | frames from the event's peak, negative before it; the phase of a frame follows from its sign |
-| `size`, `frag`, `solidity`, `elong`, `branchy`, `loops` | float | the six descriptors, **already on a common [0, 1] scale fit within this corpus alone** (`cle.states.robust_bounds` and `cle.states.normalise` produce exactly this) |
-| `area` | float | the frame's congested area in squared grid units; needed only by `replication.pathway_diagram`, whose peak statistic is the median over events of the square root of the peak area, converted with `--ground-sampling-m` |
-| `stratum` | str | optional demand-regime label, carried through untouched |
-
-The loader rejects a table whose descriptors fall outside [0, 1], because
-a corpus normalised against anything but itself would break the
-independence the check depends on. Rows are sorted on load, since the
-transition and dwell machinery reads consecutive rows.
-
-The sampling cadence in minutes is a constant in
-`replication/config.py`; set it to the corpus's own cadence before the
-first run.
-
-`replication.pathway_diagram` optionally restricts a corpus to one
-substrate class before drawing its pathway. The class table
-(`--classes`) has one row per event: the two event key columns plus
-`class`, a string label. How the classes were produced is up to the
-supplier; the script only joins and filters on them.
-
-## 4. Road graph (optional)
+## 3. Road graph (optional)
 
 Needed only by `cle/descriptors.py`, if you compute the descriptors
 yourself. A dict of arrays over segments:

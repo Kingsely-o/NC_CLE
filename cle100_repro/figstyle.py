@@ -1,5 +1,4 @@
-"""Shared plotting conventions for the 100-city figures (manuscript Fig. 6 and the
-optional supplementary K = 3..8 figure)."""
+"""Shared plotting conventions and loaders for manuscript Fig. 6."""
 import json
 
 import matplotlib
@@ -45,19 +44,11 @@ def panel_label_fig(fig, x, y, s):
     fig.text(x, y, s, fontsize=8, fontweight="bold", va="top", ha="left")
 
 
-def load_metrics():
-    out = {}
-    for p in sorted((C.OUT / "metrics").glob("*.json")):
-        out[p.stem] = json.loads(p.read_text())
-    return out
-
-
 def load_event_class_iasym():
     """Classified events with an event-level I_asym (S6, city's selected K) in
-    the 100-city set (manuscript Fig. 6d); local meshedness is not required."""
+    the 100 cities (manuscript Fig. 6d); local meshedness is not required."""
     import pandas as pd
     S = pd.read_csv(C.OUT / "cities_summary.csv")
-    S = S[(S.status == "ok") & (S.rank_events <= C.NCITY)]
     if not len(S) or S.city.duplicated().any():
         raise ValueError("Current city summary must contain unique retained cities")
     tables = []

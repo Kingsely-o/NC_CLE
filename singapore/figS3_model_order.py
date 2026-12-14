@@ -1,4 +1,9 @@
-"""Current SI model-order figure from the frozen sweep and sensitivity table."""
+"""Supplementary Fig. 3: state-resolution selection and diversity sensitivity.
+
+a  split-half ARI for K = 3..11 from the state layer's k_selection.csv
+b  mean distinct states per event by network class for K = 3..8, from
+   <CLE_OUT>/model_order/k_sensitivity.csv (python -m analysis.k_sensitivity)
+"""
 from pathlib import Path
 import os
 import matplotlib
@@ -8,12 +13,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(os.environ.get("CLE_STATE", Path(
     os.environ.get("SINGAPORE_DATA_ROOT", ROOT / "singapore/data")) / "state"))
-ROB = ROOT / "singapore/reference/model_order"
+ROB = Path(os.environ.get("CLE_OUT", ROOT / "singapore/output")) / "model_order"
 OUT = Path(os.environ.get("CLE_FIGURES", ROOT / "singapore/output/figures"))
 TEXT_W_IN = 162 / 25.4
 ARI_FLOOR = 0.75
 ORDER = ["linear_corridor", "radial", "mixed_chaotic", "organic", "grid_like"]
-NAME = dict(zip(ORDER, ["Corridor", "Radial", "Mixed", "Organic", "Gridiron"]))
+NAME = dict(zip(ORDER, ["Corridor", "Radial", "Mixed", "Organic", "Gridded"]))
 COL = dict(zip(ORDER, ["#d1495b", "#e07a5f", "#8d99ae", "#3d5a80", "#2a9d8f"]))
 
 def fig_model_order() -> None:
@@ -57,7 +62,7 @@ def fig_model_order() -> None:
         ax.plot(sens["K"], sens[c], "o-", ms=2.8, lw=1.0, color=COL[c],
                 label=NAME[c])
     ax.set_xlabel("number of congested states $K$", fontsize=7)
-    ax.set_ylabel("distinct morphologies per event", fontsize=7)
+    ax.set_ylabel("distinct states per event", fontsize=7)
     ax.set_xticks(sens["K"])
     ax.tick_params(labelsize=6.5)
     ax.set_ylim(0.9, 4.0)
@@ -67,7 +72,6 @@ def fig_model_order() -> None:
     ax.set_title("b", loc="left", fontsize=9, fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_xlim(2.45, 8.45)
-    # The current SI retains the frozen class curves without hypothesis tests.
 
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"figS3_model_order.{ext}", bbox_inches="tight",

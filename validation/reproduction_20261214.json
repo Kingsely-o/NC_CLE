@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-14",
+ "target_manuscript": "2026-11-13 (sources hashed in manuscript_sources_20261114.json)",
+ "environment": {
+  "python": "3.10.14",
+  "platform": "macOS 15, Apple M1 Pro",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "scikit-learn": "1.7.2",
+  "pyarrow": "23.0.1",
+  "matplotlib": "3.10.8"
+ },
+ "singapore": {
+  "input_hashes_verified": 7,
+  "run_all": "all analysis and figure steps finished",
+  "check_reproduction": {
+   "passed": true,
+   "rtol": 1e-06,
+   "atol": 1e-09,
+   "checked_outputs": [
+    "dynamics/current_manuscript.json",
+    "dynamics/event_dynamics_table.csv",
+    "downstream/dwell_asymmetry.json",
+    "figures/table2_irreversibility.json",
+    "figures/table2_irreversibility.csv",
+    "fig3_transition_summary.json",
+    "figures/fig4/summary.csv",
+    "figures/fig4/composition.csv",
+    "figures/fig4/size.csv",
+    "figures/fig4/deciles.csv",
+    "model_order/k_sensitivity.csv",
+    "model_order/model_order_battery.json",
+    "cle100_repro/singapore_ref.py"
+   ],
+   "verified_input_hashes": 7,
+   "dwell_reference_scope": "whole summary against the reference; transition fields also against the Fig. 3 counts and the values 0.068 and 0.029"
+  },
+  "paper_figures_verify_outputs": "PASS: Figs. 3 to 5 numeric, source and routing checks"
+ },
+ "paper_visuals": {
+  "verify_release_with_external_signatures": "pass",
+  "fig1": "rebuilt from external inputs; PDF pixel-identical at 200 dpi to the manuscript vector",
+  "fig2_montage": "pixel-identical to the manuscript Fig. 2",
+  "not_rebuilt": [
+   "Fig. 2 cards from raw observations",
+   "Fig. S2 gallery"
+  ]
+ },
+ "cle100": {
+  "input_hashes_verified": 201,
+  "cities": 100,
+  "runtime_s": 74,
+  "njobs": 8,
+  "check_reproduction": "all tables and JSON values equal the reference; reference replaced by this run",
+  "supplementary_table6": "equals all 100 rows of the manuscript table",
+  "fig6_vs_manuscript_png": "differs in font rendering and in the Singapore bar of panel c (class counts / 8,941)"
+ },
+ "simulation_demo": "matches docs/expected_output/simulation_demo.json",
+ "example_demos": "singapore and cle100 outputs equal docs/expected_output",
+ "unit_tests": {
+  "singapore": 50,
+  "simulation": 10,
+  "cle100_repro": 23,
+  "paper_figures_and_scripts": 11,
+  "failures": 0
+ },
+ "local_network_signatures": {
+  "script": "paper_visuals/pipeline/state/substrate_signatures.py",
+  "onset_disc_columns_reproduced": 36,
+  "events": 8947,
+  "max_abs_diff": 7.1e-15,
+  "derived_columns": "sig_mesh, sig_branch and alpha reproduced",
+  "classes": "cle.substrate.classify reproduces every class label and score",
+  "not_rerun": "event reconstruction from raw snapshots (not on the release machine)"
+ },
+ "ring_geometry": {
+  "script": "paper_visuals/pipeline/state/ring_geometry.py",
+  "reference": "paper_visuals/reference/ring_geometry.json",
+  "status": "not rerun (raw snapshots needed); unit-tested on known graphs"
+ },
+ "data_scope_check": "0 violations"
+}

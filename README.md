@@ -1,8 +1,9 @@
 # Congestion life-cycle events: code and data
 
 Code for the manuscript “Road Network Morphology Shapes the Evolution of Urban
-Congestion” (version of 13 November 2026). It identifies congestion events,
-describes each observation of an event with six morphological descriptors,
+Congestion” (version of 13 November 2026). Starting from reconstructed
+congestion life-cycle events, it describes each observation of an event with
+six morphological descriptors,
 groups the observations into morphological states (S0 to S5 for Singapore),
 and compares formation and recovery transitions across five local road network
 classes: corridor, radial, mixed, organic and gridded.
@@ -27,7 +28,7 @@ the map screenshots are not distributed ([data scope](docs/data_scope.md)).
   have not been tested.
 - **Software.** Python 3.10 with the versions pinned in
   `cle100_repro/requirements.txt`: numpy 2.2.6, pandas 2.3.3, pyarrow 23.0.1,
-  scipy 1.15.3, scikit-learn 1.7.2, statsmodels 0.14.6, matplotlib 3.10.8.
+  scipy 1.15.3, scikit-learn 1.7.2, matplotlib 3.10.8.
   Tested with Python 3.10.14 (14 December 2026) and 3.10.19 (14 November 2026).
 - **Hardware.** A standard desktop or laptop; no GPU. The synthetic demo
   needs about 1.6 GB of memory.
@@ -79,9 +80,11 @@ of the study. It was written by `simulation.calibrate` from the full data.
 | 1 | `simulation.generate` | input tables | `data/state/frame_features.csv.gz`, `data/state/event_substrate_signatures.csv`, `data/onset_windows/onset_window_signatures.csv` |
 | 2 | `simulation.state_layer` | states S0 to S5 (Methods; Supplementary Note 3) | `data/state/frame_state_table.csv.gz`, `state_catalog.csv`, `transition_probabilities.csv` |
 | 3 | `figures.table_irreversibility` | Table 2 | `results/figures/table2_irreversibility.{csv,json}` |
-| 4 | `analysis.current_manuscript` | Fig. 4 and the descriptive comparisons | `results/dynamics/current_manuscript.json`, `event_dynamics_table.csv` |
+| 4 | `analysis.current_manuscript` | descriptive comparisons (Results; Supplementary Notes 5 to 7) | `results/dynamics/current_manuscript.json`, `event_dynamics_table.csv` |
 | 5 | `analysis.dwell_asymmetry` | Fig. 3: dwell, steps to S0, I_asym | `results/downstream/dwell_asymmetry.json` |
-| 6 | `figures.fig_state_separation` | Supplementary Fig. 4 | `results/figures/state_separation*.png` |
+| 6 | `analysis.network_configuration` | Fig. 4 data | `results/figures/fig4/*.csv` |
+| 7 | `analysis.k_sensitivity` | Supplementary Fig. 3b data | `results/model_order/k_sensitivity.csv` |
+| 8 | `figures.fig_state_separation` | Supplementary Fig. 4 | `results/figures/state_separation*.png` |
 
 The synthetic frames are generated state by state from the five-state model
 adopted in the manuscript. Step 2 therefore labels them with that model, each
@@ -117,8 +120,7 @@ real events, and synthetic events visit more distinct states.
 
 The manuscript's figure scripts (`paper_figures/fig3_*`, `fig4_*`, `fig5_*`)
 are not part of the demo: they verify that their input is the study's state
-table (SHA-256) and draw some panels from frozen reference values. The demo
-computes the numbers those figures plot.
+table (SHA-256). The demo computes the numbers those figures plot.
 
 ### Example inputs
 
@@ -148,8 +150,11 @@ cp /path/to/onset_window_signatures.csv "$CLE_OUT/onset_windows/"
 
 python -m analysis.learn_states             # model-order sweep, then states at the selected K
 python -m figures.table_irreversibility     # Table 2
-python -m analysis.current_manuscript       # descriptive comparisons (Fig. 4)
+python -m analysis.current_manuscript       # descriptive comparisons
 python -m analysis.dwell_asymmetry          # dwell, steps to S0, I_asym (Fig. 3)
+python -m analysis.network_configuration    # Fig. 4 data
+python -m analysis.k_sensitivity            # Supplementary Fig. 3b data
+python -m analysis.model_order_battery      # model-order criteria (Supplementary Note 3)
 ```
 
 `python -m analysis.learn_states --k 5` fixes the number of states instead of
@@ -169,7 +174,7 @@ CLE100_DATA_ROOT=/path/to/cle100-data NJOBS=4 bash cle100_repro/run_all.sh
 
 The Singapore runner first verifies the size and SHA-256 hash of every input
 file against `singapore/data_manifest.json`. The 100-city data root contains
-`cities100.csv`, `frames/`, `substrate/` and `substrate_skel/`. See
+`cities100.csv`, `frames/` and `substrate/`. See
 [Singapore](singapore/README.md), [100 cities](cle100_repro/README.md) and
 [validation](REPRODUCTION.md).
 
@@ -183,31 +188,34 @@ python -m simulation.calibrate --data-root /path/to/singapore-data
 
 | Item | Entry point | Inputs |
 |---|---|---|
-| Fig. 1 | `paper_visuals/figures/v9/make_fig1_v9.py` | full signatures (`PAPER_VISUALS_SIGNATURES`); road graph and free-flow data for the maps |
-| Fig. 2 | `paper_visuals/figures/v9/make_fig2_chrono_v9.py`, `make_fig2_montage_v9.py` | frozen event cards; rebuilding them needs the raw observations |
+| Fig. 1 | `paper_visuals/figures/fig1_study_area.py` | full signatures (`PAPER_VISUALS_SIGNATURES`); road graph and free-flow data for the maps |
+| Fig. 2 | `paper_visuals/figures/fig2_anatomy_card.py`, `fig2_lifecycle_cards.py`, `fig2_montage.py` | rendered cards are bundled; rebuilding them needs the raw observations |
 | Fig. 3 | `paper_figures/fig3_state_dynamics.py` | full state table |
-| Fig. 4 | `paper_figures/fig4_network_configuration.py` | bundled aggregate CSVs |
-| Fig. 5 | `paper_figures/fig5_regime_pathways.py` | full state table and frozen arrow routes |
+| Fig. 4 | `python -m analysis.network_configuration`, then `paper_figures/fig4_network_configuration.py` | full state table (bundled copies of the four plotted tables) |
+| Fig. 5 | `paper_figures/fig5_regime_pathways.py` | full state table and the manuscript's arrow routes |
 | Fig. 6 | `cle100_repro/fig6.py` | full 100-city outputs |
+| Table 1 (descriptors) | `cle/descriptors.py`; `paper_visuals/pipeline/state/six_descriptors.py` from raw frames | a congested segment set and the road graph |
 | Table 2 | `python -m figures.table_irreversibility` | full state table |
-| Figs. S1, S3 to S5 | `python -m singapore.supplementary_figures` | full inputs and archived model-order summaries |
-| Fig. S2 | `paper_visuals/figures/v5/make_state_gallery.py` | geometry and raw observations |
+| Figs. S1, S3 to S5 | `python -m singapore.supplementary_figures` | full inputs; S3b reads `analysis.k_sensitivity` |
+| Fig. S2 | `paper_visuals/figures/figS2_state_gallery.py` | geometry and raw observations |
+| Supplementary Table 1 | `python -m analysis.classify_substrate` (class counts) | full signatures |
+| Supplementary Tables 2 to 5 | `python -m analysis.current_manuscript`: `occupancy_quartiles` (2); `onset_windows`, `spatial_repetition`, `mean_active_frames` (3); `phase_contrasts`, `phase_contrast_bootstrap`, `phase_dependence_peak_quartiles` (4); `phase_dependence_by_regime` (5) | full state table, signatures and onset-disc table |
+| Supplementary Table 6 | `cle100_repro/s4_aggregate.py` (`out/supplementary_table6.csv`) | full 100-city outputs |
+| Local-network signatures (Supplementary Notes 4, 5) | `paper_visuals/pipeline/state/substrate_signatures.py`, then `python -m analysis.classify_substrate` | raw snapshots and road graph |
+| Cycle geometry (Supplementary Note 3) | `paper_visuals/pipeline/state/ring_geometry.py` (`paper_visuals/reference/ring_geometry.json`) | raw snapshots, road graph, full state table |
 
 ## Layout
 
 | Folder | Contents |
 |---|---|
 | `cle/` | library: descriptors, state learning, phases, transitions, network classes |
-| `analysis/`, `figures/` | Singapore analyses and tables |
+| `analysis/`, `figures/` | Singapore analyses and Table 2 |
 | `singapore/` | runner, checks, example tables, references |
 | `simulation/` | synthetic corpus: calibration, generator, demo runner, tests |
 | `cle100_repro/` | 100-city workflow |
 | `paper_figures/`, `paper_visuals/` | manuscript figure code |
 | `docs/` | input schema, data scope, expected demo outputs |
-
-Root `run_all.sh` and `replication/` are earlier general-purpose entry points
-([legacy usage](docs/legacy_usage.md)). The artwork of 1 November 2026 is kept
-in `paper_external_figures/legacy_20261101/`.
+| `validation/` | hashes of the manuscript sources and the latest reproduction record |
 
 The software is released under the MIT license. The Natural Earth basemap is
 in the public domain.

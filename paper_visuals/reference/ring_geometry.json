@@ -1,0 +1,75 @@
+{
+  "days": [
+    "2026-04-20",
+    "2026-04-29",
+    "2026-05-09",
+    "2026-05-18",
+    "2026-05-27",
+    "2026-06-05",
+    "2026-06-15",
+    "2026-06-24",
+    "2026-07-03",
+    "2026-07-12",
+    "2026-07-22",
+    "2026-07-31"
+  ],
+  "n_frames": 40047,
+  "by_state": {
+    "S1": {
+      "n_frames": 4517,
+      "frac_b1_multi_positive": 0.0,
+      "frac_b1_simple_positive": 0.0,
+      "frac_of_looped_that_are_real": null,
+      "b1_multi_mean": 0.0,
+      "b1_simple_mean": 0.0
+    },
+    "S2": {
+      "n_frames": 3957,
+      "frac_b1_multi_positive": 1.0,
+      "frac_b1_simple_positive": 0.5120040434672732,
+      "frac_of_looped_that_are_real": 0.5120040434672732,
+      "b1_multi_mean": 1.3292898660601467,
+      "b1_simple_mean": 0.5324740965377811,
+      "ring_len_km_median": 0.05450368486344814,
+      "ring_len_km_p90": 0.20532836019992828,
+      "ring_len_km_max": 1.9243686944246292,
+      "ring_bbox_km_median": 0.014135517832702504,
+      "ring_bbox_km_p90": 0.06061373999999553,
+      "frac_bbox_under_0.1km": 0.9378084896347483,
+      "frac_bbox_under_0.3km": 0.983218163869694,
+      "ring_share_of_frame_length_median": 0.23565584224404648
+    },
+    "S3": {
+      "n_frames": 17869,
+      "frac_b1_multi_positive": 0.0,
+      "frac_b1_simple_positive": 0.0,
+      "frac_of_looped_that_are_real": null,
+      "b1_multi_mean": 0.0,
+      "b1_simple_mean": 0.0
+    },
+    "S4": {
+      "n_frames": 7010,
+      "frac_b1_multi_positive": 0.0,
+      "frac_b1_simple_positive": 0.0,
+      "frac_of_looped_that_are_real": null,
+      "b1_multi_mean": 0.0,
+      "b1_simple_mean": 0.0
+    },
+    "S5": {
+      "n_frames": 6694,
+      "frac_b1_multi_positive": 0.16865850014938752,
+      "frac_b1_simple_positive": 0.12145204660890349,
+      "frac_of_looped_that_are_real": 0.7201062887511072,
+      "b1_multi_mean": 0.32611293695847027,
+      "b1_simple_mean": 0.18807887660591574,
+      "ring_len_km_median": 0.11304963380098343,
+      "ring_len_km_p90": 0.5826074313372374,
+      "ring_len_km_max": 7.253166833892465,
+      "ring_bbox_km_median": 0.027217739999999324,
+      "ring_bbox_km_p90": 6.317279719272069,
+      "frac_bbox_under_0.1km": 0.6789667896678967,
+      "frac_bbox_under_0.3km": 0.7047970479704797,
+      "ring_share_of_frame_length_median": 0.007568871696373818
+    }
+  }
+}

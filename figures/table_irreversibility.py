@@ -1,15 +1,15 @@
-"""Rebuild every Main Table 2 column from the recorded frame-state table.
+"""Main Table 2 and Supplementary Table 5 from the recorded frame-state table.
 
-Only within-event steps whose frame indices differ by exactly one count.
-The historical transition-probability CSV can bridge gaps and is not an
-input. Pathways use Fig. 5's numerical helpers; no previous figure or
-downstream JSON is required.
+Only within-event steps whose frame indices differ by exactly one count, and a
+step takes the phase of its source frame. Pathways use Fig. 5's numerical
+helpers.
 
-Two original random streams are retained. Class-supported confidence
-intervals use the Table 2 bootstrap (support rechecked in each resample).
-Permutation baselines use the dynamics-contrasts stream, including its
-preceding bootstrap draws, on fixed full-data common source rows. Those
-streams have different class orders; display order changes neither.
+Two random streams are used, each with seed 42. Class-supported confidence
+intervals come from 500 whole-day bootstrap draws (row support rechecked in
+each resample). Phase-label baselines come from 200 permutations per class on
+the fixed full-data common source rows; that generator first advances by 500
+day draws per class, which reproduces the stream of the calculation that
+produced the reported baselines. Display order changes neither stream.
 """
 from __future__ import annotations
 
@@ -18,12 +18,11 @@ import json
 import numpy as np
 import pandas as pd
 
-from analysis.asymmetry_class_contrasts import common_rows, day_tensors
-from analysis.dynamics_contrasts import (
+from analysis.event_dynamics import (
     CLASS_LABEL, CLASS_ORDER, GROWTH_PHASES, MIN_ROW_TRANSITIONS, SEED,
-    STATES, row_average_tv, transition_matrix)
+    STATES, common_rows, day_tensors, row_average_tv, transition_matrix)
 from cle import paths
-from figures.fig_regime_pathways import backbone, cell_data, event_regimes
+from analysis.regime_pathways import backbone, cell_data, event_regimes
 
 STATE = paths.STATE_DIR
 OUT = paths.FIG_DIR
@@ -66,7 +65,7 @@ def finite_or_none(value: float) -> float | None:
 
 
 def manuscript_adjustment(value: float | None) -> str | None:
-    """Match Table 2's display from the archived four-decimal dynamics JSON."""
+    """Table 2 display: round to four decimals, then print three."""
     return f"{round(value, 4):+.3f}" if value is not None else None
 
 
@@ -102,11 +101,11 @@ def bootstrap_intervals(steps: pd.DataFrame, classes: list[str],
 def permutation_baselines(steps: pd.DataFrame, classes: list[str],
                           rows: list[int], bootstrap_draws: int,
                           permutation_draws: int, seed: int) -> dict:
-    """Preserve dynamics_contrasts.irreversibility's RNG and null exactly.
+    """Phase-label permutation baselines on fixed common rows.
 
-    Its preceding 500 day draws advance the same generator before each
-    class's permutations. Their values are not Table 2's CI (the source
-    uses fixed supported rows), so only the RNG draws are needed here.
+    Before each class's permutations the generator advances by
+    `bootstrap_draws` day draws whose values are not used; this keeps the
+    random stream that produced the reported baselines.
     """
     rng = np.random.default_rng(seed)
     out = {}
@@ -158,7 +157,7 @@ def build_report(frames: pd.DataFrame, *, classes: list[str] | None = None,
                  bootstrap_draws: int = BOOTSTRAP_DRAWS,
                  permutation_draws: int = PERMUTATION_DRAWS,
                  seed: int = SEED) -> dict:
-    """Compute the table without legacy analysis/figure artifacts."""
+    """Compute every Table 2 column from the frame table alone."""
     classes = CLASSES if classes is None else classes
     if not classes or len(set(classes)) != len(classes):
         raise ValueError("classes must be a nonempty list of distinct classes")
@@ -228,11 +227,11 @@ def build_report(frames: pd.DataFrame, *, classes: list[str] | None = None,
             "permutation": {"draws": permutation_draws, "seed": seed,
                             "class_order": [c for c in CLASS_ORDER if c in classes],
                             "rule": "within-class source-frame phase-label permutation",
-                            "rng": "original dynamics stream, including preceding day draws"},
+                            "rng": "seed 42; 500 unused day draws per class precede the permutations"},
             "common_rows": "full-data supported-row intersection, fixed for every null draw",
             "unavailable": "null when no supported source rows or finite resamples",
-            "baseline_adjusted_display": "historical four-decimal dynamics JSON "
-                                         "rounded to three decimals; raw estimate retained",
+            "baseline_adjusted_display": "rounded to four decimals, then to three "
+                                         "(as printed in Table 2); raw estimate retained",
         },
     }
 

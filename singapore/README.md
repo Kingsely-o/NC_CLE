@@ -1,6 +1,6 @@
-# Singapore: ten-event example and full-data analysis code
+# Singapore: ten-event example and full-data analysis
 
-The public repository includes **ten complete example events**, two from each of the five supported network classes. The examples contain 80 recorded frames, 47 active frames, matching local-network signatures and onset-window measurements. They are short events selected for a compact demonstration, not a representative statistical sample. Complete event rows, including their recorded S0 frames, are retained.
+The repository includes **ten complete example events**, two from each of the five network classes: 80 recorded frames, 47 active frames, with their local-network signatures and onset-window measurements. They are short events chosen for a compact demonstration, not a representative sample.
 
 ## Run the packaged example
 
@@ -11,15 +11,13 @@ python -m singapore.demo
 python -m unittest discover -s singapore/tests
 ```
 
-The example uses only the Python standard library. It reports each event's frame counts, meshedness, peak extent, dominance share and number of distinct active states. It does not estimate population effects, bootstrap intervals, transition asymmetry, or the paper's pooled statistics. Example success does **not** establish full-paper reproduction.
+The example uses only the Python standard library. It reports each event's frame counts, meshedness, peak extent, dominance share and number of distinct active states. It does not reproduce the paper's pooled statistics.
 
-`examples/manifest.json` records the selected event IDs, complete per-event frame counts and sample-file hashes. Full frame descriptors, all-event signatures, all onset-window measurements and the full event-level numerical reference are not distributed here. `data/state/` retains only the aggregate state catalog, K-selection table and historical transition table; `reference/` retains aggregate numerical summaries.
+`examples/manifest.json` records the event IDs, per-event frame counts and file hashes. `data/state/` holds the aggregate state catalogue, model-order sweep and transition table of the full state layer; `reference/` holds the aggregate numerical results that the checker compares against.
 
-## Supply the full data separately
+## Full data
 
-The full study covers 20 April–31 July 2026: 8,947 events, 619,197 frames and 337,899 active frames. Five supported classes contain 8,941 events; six tributary events are excluded from five-class comparisons. `data_manifest.json` describes this external corpus and the exact hashes of its seven required files. These counts refer to the full study, not the packaged example.
-
-Set `SINGAPORE_DATA_ROOT` to an externally supplied folder with this layout:
+The study covers 20 April to 31 July 2026: 8,947 events, 619,197 frames and 337,899 active frames (frames with at least four congested segments). The five network classes contain 8,941 events; the six tributary events are excluded from class comparisons. `data_manifest.json` records the size and SHA-256 hash of the seven required files, which are supplied separately:
 
 ```text
 state/frame_state_table.csv.gz
@@ -31,36 +29,42 @@ state/transition_probabilities.csv
 onset_windows/onset_window_signatures.csv
 ```
 
-Full numerical validation additionally requires the separately supplied `event_dynamics_table.csv` reference; set `SINGAPORE_EVENT_REFERENCE` to that file. Its hash is recorded in the full-data manifest. Do not substitute the ten-event examples for these inputs.
+The strict check additionally needs the event-level reference `event_dynamics_table.csv`, also supplied separately (hash in the manifest).
 
 ```bash
-export SINGAPORE_DATA_ROOT=/path/to/full/singapore/data
-export SINGAPORE_EVENT_REFERENCE=/path/to/full/event_dynamics_table.csv
+export SINGAPORE_DATA_ROOT=/path/to/singapore/data
+export SINGAPORE_EVENT_REFERENCE=/path/to/event_dynamics_table.csv
 bash singapore/run_all.sh
 python -m singapore.check_reproduction
 python paper_figures/verify_outputs.py
 ```
 
-The checker also accepts `--data-root`, `--event-reference` and `--output-dir`. It verifies full-input hashes, requires every **current** reference/output pair, compares numerical values, and checks current transition conventions and every Table 2 JSON/CSV column. Missing full data or references produce an explicit failure. Before starting any analysis or copying inputs, the wrapper checks every full-data file against its manifest size and SHA256; replacing the seven paths with examples is rejected. `--verify-inputs-only` checks these input hashes without claiming output acceptance. Set `PYTHON=/path/to/python` to choose an interpreter; `--analysis-only` and `--figures-only` select a phase. Analysis results go under `singapore/output/`; Main figure builders write under `paper_figures/output/`.
+`run_all.sh` first checks every input against the manifest, then runs:
 
-The current default analysis computes Table 2, `analysis.current_manuscript` and dwell/transition summaries. The current descriptive JSON includes class means, size and timing strata, onset-window checks, occupancy quartiles, observation lengths and joint day-bootstrap phase contrasts. It computes no event pairing, class-label significance test or P values. The 200 within-class phase-label draws remain the finite-sample baseline of Table 2.
+| Module | Manuscript item | Output under `singapore/output/` |
+|---|---|---|
+| `figures.table_irreversibility` | Table 2 | `figures/table2_irreversibility.{json,csv}` |
+| `analysis.current_manuscript` | descriptive comparisons in Results and Supplementary Notes 5 to 7: class means, size, timing and occupancy strata, onset-centred windows, state shares, meshedness summary, phase contrasts with whole-day bootstrap intervals | `dynamics/current_manuscript.json`, `dynamics/event_dynamics_table.csv` |
+| `analysis.dwell_asymmetry` | Fig. 3: dwell times, steps to S0, I_asym | `downstream/dwell_asymmetry.json` |
+| `analysis.network_configuration` | Fig. 4 data | `figures/fig4/*.csv` |
+| `analysis.k_sensitivity` | Supplementary Fig. 3b | `model_order/k_sensitivity.csv` |
+| `analysis.model_order_battery` | Supplementary Note 3, alternative model-order criteria | `model_order/model_order_battery.json` |
 
-The earlier matching, regression, exposure-adjustment and class-label-test modules and their frozen JSON files remain historical analysis sources. They can be invoked individually and are excluded from the current runner and checker. The earlier negative-binomial fit drift and undefined historical correlation failures remain recorded in [the historical validation report](../REPRODUCTION.md); they are not silently relabelled as passing reruns.
+followed by the figure scripts of Figs. 3 to 5 (`paper_figures/`) and Supplementary Figs. S1 and S3 to S5 (`python -m singapore.supplementary_figures`). `--analysis-only` and `--figures-only` select a phase; `PYTHON=/path/to/python` selects the interpreter.
 
-See [input schema](../docs/input_schema.md). Centroid coordinates are projected kilometres; spatial inference uses 2-km cells. The observation interval is five minutes. No per-road speed records are included in the examples.
+`check_reproduction` compares every output above with `reference/` (and the Fig. 4 tables with `paper_figures/data/fig4/`) at rtol 1e-6, atol 1e-9, checks the Fig. 3 transition counts and the values 0.068 and 0.029, and recomputes the Singapore values that Fig. 6 takes from `cle100_repro/singapore_ref.py`. Missing data, references or outputs fail explicitly. `--verify-inputs-only` checks the input hashes alone.
 
 ## Conventions
 
-- Dominance share is the fraction of active frames with Rmax >= 0.8, independent of clustering. Stored `repertoire` is the count of distinct states visited.
-- Current transition results include S0/self-transitions and strictly adjacent frame indices within an event. Source-frame phase defines formation/recovery; a source row requires >=50 transitions in each phase. Archived `transition_probabilities.csv` permits gaps and is not the current pooled/Table 2 estimator.
-- Current pooled asymmetry is 0.068 and empirical time-reversal distance 0.029, as recorded in `reference/downstream/dwell_asymmetry.json` (refreshed 14 December 2026 with the current code; its dwell summaries are unchanged). The checker compares the dwell summaries with this reference and checks the transition fields against the Fig. 3 transition counts and these two values.
-- Table 2 common rows are S0,S1,S3,S4. Raw estimates and paper-display strings are separate. Organic's adjusted display retains the historical four-decimal intermediate before the paper's three-decimal +0.068.
-- K=5 is a fallback (mean ARI 0.680203); no K=3–11 reaches 0.75. The conflicting historical `state_pipeline_summary.json` is excluded. Default reproduction uses frozen assignments and does not independently refit the partition.
-
-For optional refitting, follow `python -m analysis.learn_states --help`, supply external full frame features/event signatures, and write to a **new** state folder. Full model-order and algorithm-robustness refits are separate experiments.
+- Dominance share is the fraction of an event's active frames in which the largest connected cluster holds at least 80% of congested length (Rmax >= 0.8). Diversity is the number of distinct states among the event's active frames.
+- Transitions are counted between strictly adjacent frames of an event, including S0 and self-transitions; the phase of the source frame decides formation or recovery. A source row needs at least 50 transitions in each phase. The state layer's `transition_probabilities.csv` is an input file only; Table 2 and Fig. 3 count transitions themselves.
+- Pooled I_asym is 0.068 and the distance to reversed formation 0.029.
+- Table 2's common rows are S0, S1, S3 and S4. Display strings round to four decimals and then print three.
+- K = 5 is the fallback of the selection rule (ARI 0.680); no K in 3 to 11 reaches 0.75. The analyses use the state assignments of the supplied state layer. `python -m analysis.learn_states` refits the states from the frame features; write its output to a new folder.
+- Event centroids are in projected kilometres; the spatial-repetition summary uses 2 km cells. Frames are five minutes apart.
 
 ## Figures
 
-Figs.3/5 recompute transition/pathway data from frozen states. Fig.4 redraws frozen summaries, preserving non-monotonic curves. Fig.S1 uses frame descriptors; S3 uses frozen K-selection/sensitivity without P-value annotations; S4 uses current states; S5 uses all event-level raw meshedness values with the original 60 bins. The formal S1 and S5 entry points verify their respective full-input SHA256 values before creating outputs, including when invoked individually; the ten-event examples are rejected. S3 remains runnable from the packaged aggregate tables. Fig.S2 and Fig.2 raw footprint cards need external geometry/observations; see [paper_visuals](../paper_visuals/README.md).
+Figs. 3 and 5 compute transitions and pathways from the full state table. Fig. 4 draws the four tables written by `analysis.network_configuration`; copies of them are bundled in `paper_figures/data/fig4/`. Fig. S1 uses the frame descriptors, S3 the model-order sweep and the K-sensitivity table, S4 the current states, and S5 the event-level meshedness values. Figs. 1, 2 and S2 need road geometry and raw observations; see [paper_visuals](../paper_visuals/README.md).
 
-See [the 14 November alignment record](REVISION_20261114.md) for the exact current scope, fresh validation and manuscript precision/support caveats.
+See the [input schema](../docs/input_schema.md) for the table columns.

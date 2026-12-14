@@ -2,11 +2,10 @@
 
 These genuine derived samples contain Chicago and Paris, ten complete congestion events
 per city. Each event has six active frames: 20 events and 120 frames in total. Each city has
-three matching Parquet tables (`frames`, `substrate`, `substrate_skel`), alongside city metadata.
-The six Parquet files total 33,800 bytes.
+two matching Parquet tables (`frames`, `substrate`), alongside city metadata.
 
-Selection was deterministic: among complete events with matching main and alternative
-network records, choose the ten shortest per city, breaking ties by day and event ID.
+Selection was deterministic: among complete events with a network record, choose the ten
+shortest per city, breaking ties by day and event ID.
 `manifest.json` records the selection and counts. This convenience sample is not intended
 to represent either city's distribution.
 

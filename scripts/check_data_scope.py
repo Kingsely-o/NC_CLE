@@ -17,10 +17,7 @@ FORBIDDEN = (
     "singapore/reference/dynamics/event_dynamics_table.csv",
     "cle100_repro/data/frames/*",
     "cle100_repro/data/substrate/*",
-    "cle100_repro/data/substrate_skel/*",
     "paper_visuals/data/event_substrate_signatures.csv",
-    "paper_external_figures/current_fig7/data/fig8a_events.csv",
-    "paper_external_figures/legacy_20261101/current_fig7/data/fig8a_events.csv",
 )
 
 

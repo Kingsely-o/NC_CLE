@@ -34,6 +34,9 @@ if [[ "$MODE" != --figures-only ]]; then
     "$PY" -m figures.table_irreversibility
     "$PY" -m analysis.current_manuscript
     "$PY" -m analysis.dwell_asymmetry
+    "$PY" -m analysis.network_configuration
+    "$PY" -m analysis.k_sensitivity
+    "$PY" -m analysis.model_order_battery
 fi
 if [[ "$MODE" != --analysis-only ]]; then
     "$PY" paper_figures/fig3_state_dynamics.py

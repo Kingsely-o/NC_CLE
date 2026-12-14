@@ -1,5 +1,5 @@
 {
-  "scope": "13 November 2026 manuscript; observed descriptive comparisons",
+  "scope": "observed descriptive comparisons",
   "n_events": 8947,
   "class_means": {
     "grid_like": {
@@ -27,6 +27,24 @@
       "dominance_share": 0.7704218946461131,
       "distinct_states": 2.0973684210526318
     }
+  },
+  "states": {
+    "n_frames": 619197,
+    "n_active_frames": 337899,
+    "share_of_frames": {
+      "S0": 0.4542948366997902,
+      "S1": 0.06401516803214485,
+      "S2": 0.053931139847253784,
+      "S3": 0.23797272919603937,
+      "S4": 0.10030087355074395,
+      "S5": 0.08948525267402781
+    }
+  },
+  "meshedness": {
+    "n_events": 8947,
+    "median": 0.1825242718446602,
+    "mean": 0.1873675752537774,
+    "sd": 0.06091024639780989
   },
   "peak_extent_quartiles": {
     "Q1": {
@@ -409,6 +427,33 @@
       "radial": 0.035881655842602306
     }
   },
+  "disc_occupancy_above_half": {
+    "threshold": 0.5,
+    "all_events": 0.02919136561905827,
+    "by_class": {
+      "grid_like": 0.0004492362982929021,
+      "linear_corridor": 0.09984152139461172,
+      "mixed_chaotic": 0.0166358595194085,
+      "organic": 0.03505713732326167,
+      "radial": 0.018421052631578946
+    }
+  },
+  "meshedness_decile_overlap": {
+    "supported_deciles": 2,
+    "deciles": {
+      "decile_1": {
+        "n_corridor": 141,
+        "n_gridded": 28,
+        "dominance_gap": 0.03223727852222824
+      },
+      "decile_2": {
+        "n_corridor": 50,
+        "n_gridded": 183,
+        "dominance_gap": 0.0862213909859404
+      }
+    },
+    "minimum_events_per_class": 10
+  },
   "onset_windows": {
     "0.3": {
       "n_events": 8947,
@@ -719,6 +764,6 @@
     "draws": 500,
     "seed": 42,
     "unit": "whole day; same resample for both classes",
-    "rng": "historical shared stream; removed class-label-test random draws are consumed without computing test statistics"
+    "rng": "seed 42; draws that served no reported quantity are consumed between class pairs (advance_archived_rng)"
   }
 }

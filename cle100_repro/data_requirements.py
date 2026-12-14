@@ -24,7 +24,7 @@ def validate_inputs(data_root, city=None):
     expected = json.loads(MANIFEST.read_text())["files"]
     if city is not None:
         names = ["cities100.csv"] + [
-            f"{folder}/{city}.parquet" for folder in ("frames", "substrate", "substrate_skel")
+            f"{folder}/{city}.parquet" for folder in ("frames", "substrate")
         ]
         if any(name not in expected for name in names):
             raise ValueError(f"Unknown city: {city}")
